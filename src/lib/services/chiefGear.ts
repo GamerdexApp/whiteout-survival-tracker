@@ -425,26 +425,42 @@ export const summarizeLadder = (items: LadderItem[]): LadderSummary => {
   };
 };
 
+const CHARM_CONVERTER_LEVEL = 11;
+
+const reachesConverterLevel = (levelId: string | null) =>
+  (rowOf("charm", levelId)?.level ?? 0) >= CHARM_CONVERTER_LEVEL;
+
+const hasCharmAtConverterLevel = (chief: Playthrough) =>
+  charmItems(chief).some(
+    (item) =>
+      reachesConverterLevel(item.current) || reachesConverterLevel(item.goal),
+  );
+
 const CONVERTERS = {
   gear: {
     rates: gearConverter,
     rareItemIds: ["lunar-amber"],
-    area: "chiefGear",
-    unlockKey: "chief-gear-converter",
+    isUnlocked: (chief: Playthrough) =>
+      isUnlockedOnDay(
+        chief,
+        "chiefGear",
+        unlockDayOfKey("chief-gear-converter"),
+      ),
+    lockedDetail: () =>
+      translator("chiefGear")("plan.converterLocked", {
+        day: formatNumber(unlockDayOfKey("chief-gear-converter")),
+      }),
   },
   charm: {
     rates: charmConverter,
-    rareItemIds: ["charm-secrets"],
-    area: "chiefCharms",
-    unlockKey: "chief-charm-converter",
+    rareItemIds: ["charm-secrets", "charm-design"],
+    isUnlocked: hasCharmAtConverterLevel,
+    lockedDetail: () =>
+      translator("chiefGear")("plan.converterLockedLevel", {
+        level: formatNumber(CHARM_CONVERTER_LEVEL),
+      }),
   },
 } as const;
-
-export const converterUnlockDay = (kind: LadderKind) =>
-  unlockDayOfKey(CONVERTERS[kind].unlockKey);
-
-const isConverterUnlocked = (chief: Playthrough, kind: LadderKind) =>
-  isUnlockedOnDay(chief, CONVERTERS[kind].area, converterUnlockDay(kind));
 
 interface Conversion {
   fromItemId: string;
@@ -517,7 +533,8 @@ const hasSpareToConvert = (
 
 /**
  * The stock of each material the plan needs. A rare material that falls short counts what spare
- * materials convert into once the converter is unlocked.
+ * materials convert into once the converter is unlocked. The charm converter unlocks when one
+ * Chief Charm is at level 11 or has level 11 or higher as its goal.
  */
 export const ladderChecks = (
   materials: MaterialAmount[],
@@ -525,7 +542,7 @@ export const ladderChecks = (
   kind: LadderKind,
 ): StockCheck[] => {
   const t = translator("chiefGear");
-  const unlocked = isConverterUnlocked(chief, kind);
+  const unlocked = CONVERTERS[kind].isUnlocked(chief);
   const spare = spareStockOf(materials, chief);
   const rareIds: readonly string[] = CONVERTERS[kind].rareItemIds;
   const conversionsOf = new Map(
@@ -535,6 +552,8 @@ export const ladderChecks = (
             ({ itemId, amount }) =>
               rareIds.includes(itemId) && amount > ownedCount(chief, itemId),
           )
+          // Secrets come first because they also spend the spare Charm Guides that Designs would use.
+          .sort((a, b) => rareIds.indexOf(a.itemId) - rareIds.indexOf(b.itemId))
           .map(({ itemId, amount }) => [
             itemId,
             conversionsFor(
@@ -582,9 +601,7 @@ export const ladderChecks = (
     return !unlocked && isShortRare && hasSpareToConvert(kind, itemId, spare)
       ? {
           ...base,
-          detail: t("plan.converterLocked", {
-            day: formatNumber(converterUnlockDay(kind)),
-          }),
+          detail: CONVERTERS[kind].lockedDetail(),
         }
       : base;
   });

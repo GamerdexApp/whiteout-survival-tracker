@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ladderChecks } from "@/service/chiefGear";
+import { ladderChecks, withCharmLevel } from "@/service/chiefGear";
+import { chiefGearSlotList } from "@/data/game/chiefGear";
 import { emptyChief, startedDaysAgo, withInventory } from "./fixtures";
 
 const chiefWith = (inventory: Record<string, number>, ageDays: number) =>
@@ -10,6 +11,17 @@ const chiefWith = (inventory: Record<string, number>, ageDays: number) =>
 
 const amber = (checks: ReturnType<typeof ladderChecks>) =>
   checks.find((check) => check.id === "lunar-amber")!;
+
+const charmChiefWith = (
+  inventory: Record<string, number>,
+  charmLevelId: string | null,
+) =>
+  withCharmLevel(
+    chiefWith(inventory, 500),
+    chiefGearSlotList[0].id,
+    0,
+    charmLevelId,
+  );
 
 describe("chief gear plan conversions", () => {
   it("covers Lunar Amber with spare Design Plans once the converter is unlocked", () => {
@@ -95,9 +107,9 @@ describe("chief gear plan conversions", () => {
   });
 
   it("covers Charm Secrets from spare Charm Guides, then Charm Designs", () => {
-    const chief = chiefWith(
+    const chief = charmChiefWith(
       { "charm-guide": 60, "charm-design": 100, "charm-secrets": 1 },
-      500,
+      "level-11-stage-0",
     );
     const checks = ladderChecks(
       [{ itemId: "charm-secrets", amount: 4 }],
@@ -110,6 +122,56 @@ describe("chief gear plan conversions", () => {
     expect(secrets.detail).toBe(
       "1 from converting 40 Charm Guide · 2 from converting 80 Charm Design",
     );
+  });
+
+  it("covers Charm Designs from spare Charm Guides after Charm Secrets", () => {
+    const chief = charmChiefWith({ "charm-guide": 100 }, "level-11-stage-0");
+    const checks = ladderChecks(
+      [
+        { itemId: "charm-design", amount: 10 },
+        { itemId: "charm-secrets", amount: 1 },
+      ],
+      chief,
+      "charm",
+    );
+    const design = checks.find((check) => check.id === "charm-design")!;
+    const secrets = checks.find((check) => check.id === "charm-secrets")!;
+
+    expect(secrets.available).toBe(1);
+    expect(design.available).toBe(10);
+    expect(design.detail).toBe("10 from converting 20 Charm Guide");
+  });
+
+  it("counts no charm conversion until a Chief Charm reaches level 11", () => {
+    const chief = charmChiefWith({ "charm-guide": 500 }, "level-10-stage-4");
+    const [secrets] = ladderChecks(
+      [{ itemId: "charm-secrets", amount: 2 }],
+      chief,
+      "charm",
+    );
+
+    expect(secrets.available).toBe(0);
+    expect(secrets.detail).toBe(
+      "The converter unlocks when a Chief Charm reaches level 11.",
+    );
+  });
+
+  it("unlocks the charm converter when a plan goal reaches level 11", () => {
+    const slotId = chiefGearSlotList[0].id;
+    const chief = {
+      ...charmChiefWith({ "charm-guide": 100 }, "level-10-stage-4"),
+      chiefCharmsPlan: {
+        savedAt: "2026-12-05T00:00:00.000Z",
+        goals: { [slotId]: ["level-12-stage-0"] },
+      },
+    };
+    const [secrets] = ladderChecks(
+      [{ itemId: "charm-secrets", amount: 2 }],
+      chief,
+      "charm",
+    );
+
+    expect(secrets.available).toBe(2);
   });
 
   it("leaves other materials on their own count", () => {

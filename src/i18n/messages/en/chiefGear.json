@@ -123,10 +123,11 @@
             "title": "Plan Chief Charms",
             "description": "Materials, score and power from current level to goal",
             "stepWord": "Stages",
-            "conversionNote": "Spare Charm Guides and Charm Designs count toward Charm Secrets once the converter is unlocked: 40 of either make 1 Charm Secrets. The check counts no other conversion."
+            "conversionNote": "Spare Charm Guides count toward Charm Secrets and Charm Designs once the converter is unlocked. 40 Charm Guides or 40 Charm Designs make 1 Charm Secrets, and 2 Charm Guides make 1 Charm Design. Secrets come first. The check counts no other conversion."
         },
         "converted": "{covered} from converting {spend} {name}",
         "converterLocked": "The converter unlocks on server day {day}.",
+        "converterLockedLevel": "The converter unlocks when a Chief Charm reaches level {level}.",
         "setAside": "{amount} set aside for conversion",
         "saved": "Plan saved {date}",
         "close": "Close",
