@@ -17,7 +17,9 @@
         "recruited": "الخبراء المجنَّدون",
         "recruitedValue": "{count} من {total}",
         "powerNow": "قوة الخبراء الآن، المجنَّدون فقط",
+        "powerNowUnknown": "قوة الخبراء الآن، المجنَّدون فقط، {amount} غير معروفة",
         "powerAtMax": "القوة عند الحد الأقصى، كل الـ {total}",
+        "powerAtMaxUnknown": "القوة عند الحد الأقصى، كل الـ {total}، {amount} غير معروفة",
         "highest": "أعلى ألفة",
         "highestValue": "{name} بمستوى {affinity}",
         "highestNone": "لم يُجنَّد أحد"
@@ -74,9 +76,11 @@
         "talentLevel": "المستوى {level} من {max}",
         "talentFollows": "تتبع {relationship}. {effect}",
         "power": "القوة {now} من {max}",
+        "powerUnknown": "القوة غير معروفة",
         "notRecruitedHint": "غير مجنَّد. جنّد هذا الخبير في Tundra Trek ثم فعّل مجنَّد.",
         "recruitmentCost": "تكلفة التجنيد: {cost}",
         "maxPower": "أقصى قوة {max}",
+        "maxPowerUnknown": "أقصى قوة غير معروف",
         "buffs": "يعزز {stats}",
         "expEnough": "يكفي للمستوى {level}",
         "affinityEnough": "يكفي للمستوى {level}",
@@ -193,7 +197,8 @@
                 "power": "القوة"
             },
             "empty": "أضف خبيرًا وارفع هدفًا لرؤية النتيجة.",
-            "tableLabel": "جدول نتيجة الخطة"
+            "tableLabel": "جدول نتيجة الخطة",
+            "unknownPowerNote": "لا تحتوي الحزمة على القوة لجزء من هذه الخطة، لذا مكسب القوة غير معروف."
         }
     },
     "learning": {

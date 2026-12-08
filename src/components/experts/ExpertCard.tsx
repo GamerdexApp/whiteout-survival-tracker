@@ -24,7 +24,7 @@ import {
 	talentLevelOf,
 } from "@/service/experts";
 import { unlockText } from "@/service/unlocks";
-import { MAX_AFFINITY, relationshipAt } from "@/data/game/experts";
+import { hasPowerValues, MAX_AFFINITY, relationshipAt } from "@/data/game/experts";
 import { findItem } from "@/data/game/items";
 import { Badge } from "@/comps/ui/Badge";
 import { Card } from "@/comps/ui/Card";
@@ -122,8 +122,10 @@ export function ExpertCard({ view, chief, onChange }: ExpertCardProps) {
 							{t("card.recruitmentCost", { cost: t("common.unknown") })}
 						</p>
 						<p className="text-muted font-mono text-xs">
-							{t("card.maxPower", { max: formatNumber(power.max) })} ·{" "}
-							{t("card.buffs", { stats })}
+							{hasPowerValues(expert)
+								? t("card.maxPower", { max: formatNumber(power.max) })
+								: t("card.maxPowerUnknown")}{" "}
+							· {t("card.buffs", { stats })}
 						</p>
 					</div>
 				)}
@@ -374,10 +376,12 @@ function RecruitedBody({
 
 			<div className="flex items-center justify-between gap-2">
 				<span className="font-mono text-xs">
-					{t("card.power", {
-						now: formatNumber(power.now),
-						max: formatNumber(power.max),
-					})}
+					{hasPowerValues(expert)
+						? t("card.power", {
+								now: formatNumber(power.now),
+								max: formatNumber(power.max),
+							})
+						: t("card.powerUnknown")}
 				</span>
 			</div>
 		</>

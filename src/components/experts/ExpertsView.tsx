@@ -155,12 +155,25 @@ export function ExpertsView({ chief }: { chief: Playthrough }) {
 				/>
 				<StatTile
 					value={formatNumber(summary.powerNow)}
-					label={t("stats.powerNow")}
+					label={
+						summary.unknownPower === 0
+							? t("stats.powerNow")
+							: t("stats.powerNowUnknown", {
+									amount: formatNumber(summary.unknownPower),
+								})
+					}
 					emphasis
 				/>
 				<StatTile
 					value={formatNumber(summary.powerAtMax)}
-					label={t("stats.powerAtMax", { total: formatNumber(summary.total) })}
+					label={
+						summary.withoutPower === 0
+							? t("stats.powerAtMax", { total: formatNumber(summary.total) })
+							: t("stats.powerAtMaxUnknown", {
+									total: formatNumber(summary.total - summary.withoutPower),
+									amount: formatNumber(summary.withoutPower),
+								})
+					}
 				/>
 				<StatTile
 					value={

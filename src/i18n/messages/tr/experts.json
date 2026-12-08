@@ -17,7 +17,9 @@
         "recruited": "İşe alınan uzmanlar",
         "recruitedValue": "{total} içinden {count}",
         "powerNow": "Şu anki uzman gücü, yalnızca işe alınanlar",
+        "powerNowUnknown": "Şu anki uzman gücü, yalnızca işe alınanlar, {amount} bilinmiyor",
         "powerAtMax": "Maksimumdaki güç, {total} uzmanın hepsi",
+        "powerAtMaxUnknown": "Maksimumdaki güç, {total} uzmanın hepsi, {amount} bilinmiyor",
         "highest": "En yüksek yakınlık",
         "highestValue": "{name}: {affinity}",
         "highestNone": "İşe alınan yok"
@@ -74,9 +76,11 @@
         "talentLevel": "Seviye {level} / {max}",
         "talentFollows": "İzlenen: {relationship}. {effect}.",
         "power": "Güç {now} / {max}",
+        "powerUnknown": "Güç Bilinmiyor",
         "notRecruitedHint": "İşe alınmadı. Bu uzmanı Tundra Trek'te işe al, sonra İşe alındı'yı aç.",
         "recruitmentCost": "İşe alım maliyeti: {cost}",
         "maxPower": "Maks. güç {max}",
+        "maxPowerUnknown": "Maks. güç Bilinmiyor",
         "buffs": "Güçlendirir: {stats}",
         "expEnough": "Seviye {level} için yeterli",
         "affinityEnough": "Seviye {level} için yeterli",
@@ -193,7 +197,8 @@
                 "power": "Güç"
             },
             "empty": "Sonucu görmek için bir uzman ekle ve bir hedefi yükselt.",
-            "tableLabel": "Plan sonuç tablosu"
+            "tableLabel": "Plan sonuç tablosu",
+            "unknownPowerNote": "Pakette bu planın bir bölümü için güç yok, bu yüzden güç kazancı Bilinmiyor."
         }
     },
     "learning": {

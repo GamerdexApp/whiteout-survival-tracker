@@ -17,7 +17,9 @@
         "recruited": "Нанято экспертов",
         "recruitedValue": "{count} из {total}",
         "powerNow": "Мощь экспертов сейчас, только нанятые",
+        "powerNowUnknown": "Мощь экспертов сейчас, только нанятые, неизвестно: {amount}",
         "powerAtMax": "Мощь на максимуме, все {total}",
+        "powerAtMaxUnknown": "Мощь на максимуме, все {total}, неизвестно: {amount}",
         "highest": "Высшая близость",
         "highestValue": "{name}: {affinity}",
         "highestNone": "Никто не нанят"
@@ -74,9 +76,11 @@
         "talentLevel": "Уровень {level} из {max}",
         "talentFollows": "Зависит от: {relationship}. {effect}.",
         "power": "Мощь {now} из {max}",
+        "powerUnknown": "Мощь неизвестна",
         "notRecruitedHint": "Не нанят. Наймите эксперта в Tundra Trek и включите «Нанят».",
         "recruitmentCost": "Цена найма: {cost}",
         "maxPower": "Макс. мощь {max}",
+        "maxPowerUnknown": "Макс. мощь Неизвестно",
         "buffs": "Усиливает: {stats}",
         "expEnough": "Хватает на уровень {level}",
         "affinityEnough": "Хватает на уровень {level}",
@@ -193,7 +197,8 @@
                 "power": "Мощь"
             },
             "empty": "Добавьте эксперта и повысьте цель, чтобы увидеть итог.",
-            "tableLabel": "Таблица итогов плана"
+            "tableLabel": "Таблица итогов плана",
+            "unknownPowerNote": "В пакете нет мощи для части этого плана, поэтому прирост мощи неизвестен."
         }
     },
     "learning": {

@@ -17,7 +17,9 @@
         "recruited": "Experts recrutés",
         "recruitedValue": "{count} sur {total}",
         "powerNow": "Puissance des experts actuelle, recrutés seulement",
+        "powerNowUnknown": "Puissance des experts actuelle, recrutés seulement, {amount} inconnu",
         "powerAtMax": "Puissance au max, les {total}",
+        "powerAtMaxUnknown": "Puissance au max, les {total}, {amount} inconnu",
         "highest": "Meilleure affinité",
         "highestValue": "{name} à {affinity}",
         "highestNone": "Aucun recruté"
@@ -74,9 +76,11 @@
         "talentLevel": "Niveau {level} sur {max}",
         "talentFollows": "Suit {relationship}. {effect}.",
         "power": "Puissance {now} sur {max}",
+        "powerUnknown": "Puissance inconnue",
         "notRecruitedHint": "Non recruté. Recrutez cet expert dans Tundra Trek, puis activez Recruté.",
         "recruitmentCost": "Coût de recrutement : {cost}",
         "maxPower": "Puissance max {max}",
+        "maxPowerUnknown": "Puissance max Inconnu",
         "buffs": "Renforce {stats}",
         "expEnough": "Suffisant pour le niveau {level}",
         "affinityEnough": "Suffisant pour le niveau {level}",
@@ -193,7 +197,8 @@
                 "power": "Puissance"
             },
             "empty": "Ajoutez un expert et augmentez un objectif pour voir le résultat.",
-            "tableLabel": "Tableau du résultat du plan"
+            "tableLabel": "Tableau du résultat du plan",
+            "unknownPowerNote": "Les données n'ont pas de puissance pour une partie de ce plan, le gain de puissance est donc Inconnu."
         }
     },
     "learning": {

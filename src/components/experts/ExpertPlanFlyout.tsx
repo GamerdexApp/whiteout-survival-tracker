@@ -26,7 +26,7 @@ import {
 	skillGoalGateOf,
 	startingGoalFor,
 } from "@/service/experts";
-import { EXP_PER_LEARNING_MINUTE, MAX_AFFINITY } from "@/data/game/experts";
+import { EXP_PER_LEARNING_MINUTE, hasPowerValues, MAX_AFFINITY } from "@/data/game/experts";
 import { EarnablePoints } from "@/comps/export/EarnablePoints";
 import { ExportToEventFlyout } from "@/comps/export/ExportToEventFlyout";
 import { ResultStats } from "@/comps/plans/ResultStats";
@@ -37,6 +37,7 @@ import { Button } from "@/comps/ui/Button";
 import { Card } from "@/comps/ui/Card";
 import { Flyout } from "@/comps/ui/Flyout";
 import { ItemIcon } from "@/comps/ui/ItemIcon";
+import { Note } from "@/comps/ui/Note";
 import { PlanFooter } from "@/comps/ui/PlanFooter";
 import { ScrollRegion } from "@/comps/ui/ScrollRegion";
 import { SectionLabel } from "@/comps/ui/SectionLabel";
@@ -488,6 +489,8 @@ const TABLE_HEADS = [
 function PlanResult({ plan }: { plan: ExpertsPlan }) {
 	const t = useTranslations("experts.plan.result");
 	const tCommon = useTranslations("common");
+	const tExperts = useTranslations("experts.common");
+	const hasUnknownPower = plan.rows.some((row) => !hasPowerValues(row.view.expert));
 	const tiles = [
 		["books", plan.total.books],
 		["sigils", plan.total.sigils],
@@ -511,6 +514,7 @@ function PlanResult({ plan }: { plan: ExpertsPlan }) {
 					...tiles.map(([key, value]) => ({ label: t(key), value: formatNumber(value) })),
 				]}
 			/>
+			{hasUnknownPower && <Note>{t("unknownPowerNote")}</Note>}
 			<ScrollRegion label={t("tableLabel")}>
 				<table className="w-full min-w-120 text-start">
 					<thead>
@@ -534,7 +538,11 @@ function PlanResult({ plan }: { plan: ExpertsPlan }) {
 								<td className="pe-3 font-mono">{formatNumber(row.levels)}</td>
 								<td className="pe-3 font-mono">{formatNumber(row.advancements)}</td>
 								<td className="pe-3 font-mono">{formatNumber(row.affinity)}</td>
-								<td className="font-mono">{`+${formatNumber(row.powerGain)}`}</td>
+								<td className="font-mono">
+									{hasPowerValues(row.view.expert)
+										? `+${formatNumber(row.powerGain)}`
+										: tExperts("unknown")}
+								</td>
 							</tr>
 						))}
 					</tbody>

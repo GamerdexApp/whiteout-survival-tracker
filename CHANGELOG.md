@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Experts: Justus is on the Experts page with his affinity, skills and Talent, and his affinity counts on the Bonuses page like the other experts. The package has no power values for him yet, so his card shows Power Unknown, the power tiles say how many experts are left out, the Experts plan shows his power gain as Unknown, and the Overview Power card lists him as an item without a value
 - Bonuses: the talents of Natalia and Jeronimo count. Natalia adds her percent to Troops Attack and Troops Defense, and Jeronimo adds his to Troops Lethality and Troops Health. Only an owned hero counts, and only the talent levels that the hero's star has unlocked, up to the talent level saved on the Heroes page
 - Chiefs: a Count VIP in bonuses switch in the chief dialog. It is on by default. Turning it off leaves the VIP bonuses out of the Bonuses page and out of the speeds that the plans start from, and the VIP level stays saved. A backup file with a VIP switch that is not on or off is refused
 - Buildings: the Facilities tab shows the power of each facility, and the power of the facilities you have built counts in the Current power tile on the Buildings tab and in the Buildings row of the Power card on Overview. The possible power on Overview includes every facility. A facility with no power value in the package shows Unknown, and Overview lists it as an item without a value

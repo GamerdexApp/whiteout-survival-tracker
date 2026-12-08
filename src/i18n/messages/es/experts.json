@@ -17,7 +17,9 @@
         "recruited": "Expertos reclutados",
         "recruitedValue": "{count} de {total}",
         "powerNow": "Poder de expertos ahora, solo reclutados",
+        "powerNowUnknown": "Poder de expertos ahora, solo reclutados, {amount} desconocidos",
         "powerAtMax": "Poder al máximo, los {total}",
+        "powerAtMaxUnknown": "Poder al máximo, los {total}, {amount} desconocidos",
         "highest": "Mayor afinidad",
         "highestValue": "{name} con {affinity}",
         "highestNone": "Ninguno reclutado"
@@ -74,9 +76,11 @@
         "talentLevel": "Nivel {level} de {max}",
         "talentFollows": "Sigue a {relationship}. {effect}.",
         "power": "Poder {now} de {max}",
+        "powerUnknown": "Poder desconocido",
         "notRecruitedHint": "Sin reclutar. Recluta a este experto en Tundra Trek y activa Reclutado.",
         "recruitmentCost": "Coste de reclutamiento: {cost}",
         "maxPower": "Poder máx. {max}",
+        "maxPowerUnknown": "Poder máx. Desconocido",
         "buffs": "Mejora {stats}",
         "expEnough": "Suficiente para el nivel {level}",
         "affinityEnough": "Suficiente para el nivel {level}",
@@ -193,7 +197,8 @@
                 "power": "Poder"
             },
             "empty": "Añade un experto y sube un objetivo para ver el resultado.",
-            "tableLabel": "Tabla de resultados del plan"
+            "tableLabel": "Tabla de resultados del plan",
+            "unknownPowerNote": "El paquete no tiene poder para una parte de este plan, así que el poder ganado es Desconocido."
         }
     },
     "learning": {

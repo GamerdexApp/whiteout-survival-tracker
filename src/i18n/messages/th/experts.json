@@ -17,7 +17,9 @@
         "recruited": "ผู้เชี่ยวชาญที่สรรหาแล้ว",
         "recruitedValue": "{count} จาก {total}",
         "powerNow": "พลังผู้เชี่ยวชาญตอนนี้ เฉพาะที่สรรหาแล้ว",
+        "powerNowUnknown": "พลังผู้เชี่ยวชาญตอนนี้ เฉพาะที่สรรหาแล้ว ไม่ทราบ {amount}",
         "powerAtMax": "พลังที่สูงสุด ทั้ง {total} คน",
+        "powerAtMaxUnknown": "พลังที่สูงสุด ทั้ง {total} คน ไม่ทราบ {amount}",
         "highest": "ความสนิทสูงสุด",
         "highestValue": "{name} ที่ {affinity}",
         "highestNone": "ยังไม่ได้สรรหา"
@@ -74,9 +76,11 @@
         "talentLevel": "เลเวล {level} จาก {max}",
         "talentFollows": "ตาม {relationship} {effect}",
         "power": "พลัง {now} จาก {max}",
+        "powerUnknown": "ไม่ทราบพลัง",
         "notRecruitedHint": "ยังไม่ได้สรรหา สรรหาผู้เชี่ยวชาญนี้ใน Tundra Trek แล้วเปิดสรรหาแล้ว",
         "recruitmentCost": "ค่าสรรหา: {cost}",
         "maxPower": "พลังสูงสุด {max}",
+        "maxPowerUnknown": "พลังสูงสุด ไม่ทราบ",
         "buffs": "บัฟ {stats}",
         "expEnough": "เพียงพอสำหรับเลเวล {level}",
         "affinityEnough": "เพียงพอสำหรับเลเวล {level}",
@@ -193,7 +197,8 @@
                 "power": "พลัง"
             },
             "empty": "เพิ่มผู้เชี่ยวชาญและเพิ่มเป้าหมายเพื่อดูผลลัพธ์",
-            "tableLabel": "ตารางผลลัพธ์ของแผน"
+            "tableLabel": "ตารางผลลัพธ์ของแผน",
+            "unknownPowerNote": "แพ็กเกจข้อมูลไม่มีพลังสำหรับบางส่วนของแผนนี้ จึงไม่ทราบพลังที่เพิ่ม"
         }
     },
     "learning": {

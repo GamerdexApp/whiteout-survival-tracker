@@ -17,7 +17,9 @@
         "recruited": "Experts recruited",
         "recruitedValue": "{count} of {total}",
         "powerNow": "Expert power now, recruited only",
+        "powerNowUnknown": "Expert power now, recruited only, {amount} unknown",
         "powerAtMax": "Power at max, all {total}",
+        "powerAtMaxUnknown": "Power at max, all {total}, {amount} unknown",
         "highest": "Highest affinity",
         "highestValue": "{name} at {affinity}",
         "highestNone": "None recruited"
@@ -74,9 +76,11 @@
         "talentLevel": "Level {level} of {max}",
         "talentFollows": "Follows {relationship}. {effect}.",
         "power": "Power {now} of {max}",
+        "powerUnknown": "Power Unknown",
         "notRecruitedHint": "Not recruited. Recruit this expert in Tundra Trek, then switch Recruited on.",
         "recruitmentCost": "Recruitment cost: {cost}",
         "maxPower": "Max power {max}",
+        "maxPowerUnknown": "Max power Unknown",
         "buffs": "Buffs {stats}",
         "expEnough": "Enough for level {level}",
         "affinityEnough": "Enough for level {level}",
@@ -193,7 +197,8 @@
                 "power": "Power"
             },
             "empty": "Add an expert and raise a goal to see the result.",
-            "tableLabel": "Plan result table"
+            "tableLabel": "Plan result table",
+            "unknownPowerNote": "The package has no power for part of this plan, so the power gain is Unknown."
         }
     },
     "learning": {

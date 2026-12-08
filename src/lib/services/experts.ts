@@ -15,6 +15,7 @@ import {
   COMMON_SIGIL_ITEM_ID,
   EXP_PER_LEARNING_MINUTE,
   expertSkillMaxLevel,
+  hasPowerValues,
   MAX_AFFINITY,
   nextLevelCostOf,
   relationshipAt,
@@ -511,6 +512,10 @@ export interface ExpertsSummary {
   lockedByAge: number;
   powerNow: number;
   powerAtMax: number;
+  /** Recruited experts that have no power value in the package. They add nothing to `powerNow`. */
+  unknownPower: number;
+  /** Experts that have no power value in the package, recruited or not. */
+  withoutPower: number;
   highest: { name: string; affinity: number } | null;
 }
 
@@ -526,6 +531,9 @@ export const summarizeExperts = (views: ExpertView[]): ExpertsSummary => {
     lockedByAge: views.filter((view) => view.locked).length,
     powerNow: recruited.reduce((sum, view) => sum + expertPowerOf(view).now, 0),
     powerAtMax: views.reduce((sum, view) => sum + expertPowerOf(view).max, 0),
+    unknownPower: recruited.filter((view) => !hasPowerValues(view.expert))
+      .length,
+    withoutPower: views.filter((view) => !hasPowerValues(view.expert)).length,
     highest: highest
       ? { name: highest.expert.name, affinity: highest.affinity }
       : null,

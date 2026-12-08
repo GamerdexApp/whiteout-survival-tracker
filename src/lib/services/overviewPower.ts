@@ -61,6 +61,7 @@ export interface PowerSummary {
 export const summarizePower = (chief: Playthrough): PowerSummary => {
   const heroes = summarizeHeroes(buildHeroViews(chief), chief);
   const pets = summarizePets(buildPetViews(chief));
+  const experts = summarizeExperts(buildExpertViews(chief));
   const rows: PowerRow[] = [
     {
       id: "buildings",
@@ -108,9 +109,9 @@ export const summarizePower = (chief: Playthrough): PowerSummary => {
     {
       id: "experts",
       href: "/experts",
-      power: summarizeExperts(buildExpertViews(chief)).powerNow,
+      power: experts.powerNow,
       possible: expertsPossiblePower(chief),
-      withoutValue: 0,
+      withoutValue: experts.unknownPower,
     },
     {
       id: "pets",

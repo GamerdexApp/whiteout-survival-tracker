@@ -23,6 +23,10 @@ const hasStatBonuses = (expert: Expert) =>
 /** The experts that the tracker can follow, which have a stat bonus on every affinity level. */
 export const trackedExperts: Expert[] = allExperts.filter(hasStatBonuses);
 
+/** An expert has power values when its affinity rows carry power. The package has none for Justus. */
+export const hasPowerValues = (expert: Expert) =>
+  expert.affinityLevels.every((level) => level.levelPower !== undefined);
+
 /** The stat bonus of an affinity row of a tracked expert, which always has one. */
 export const statBonusOf = (row: ExpertAffinityLevel) => row.statBonus!;
 

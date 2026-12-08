@@ -17,7 +17,9 @@
         "recruited": "Ahli direkrut",
         "recruitedValue": "{count} dari {total}",
         "powerNow": "Kekuatan ahli saat ini, hanya yang direkrut",
+        "powerNowUnknown": "Kekuatan ahli saat ini, hanya yang direkrut, {amount} tidak diketahui",
         "powerAtMax": "Kekuatan di maks, semua {total}",
+        "powerAtMaxUnknown": "Kekuatan di maks, semua {total}, {amount} tidak diketahui",
         "highest": "Afinitas tertinggi",
         "highestValue": "{name} di {affinity}",
         "highestNone": "Belum ada yang direkrut"
@@ -74,9 +76,11 @@
         "talentLevel": "Level {level} dari {max}",
         "talentFollows": "Mengikuti {relationship}. {effect}.",
         "power": "Kekuatan {now} dari {max}",
+        "powerUnknown": "Kekuatan Tidak diketahui",
         "notRecruitedHint": "Belum direkrut. Rekrut ahli ini di Tundra Trek, lalu aktifkan Direkrut.",
         "recruitmentCost": "Biaya rekrutmen: {cost}",
         "maxPower": "Kekuatan maks {max}",
+        "maxPowerUnknown": "Kekuatan maks Tidak diketahui",
         "buffs": "Buff {stats}",
         "expEnough": "Cukup untuk level {level}",
         "affinityEnough": "Cukup untuk level {level}",
@@ -193,7 +197,8 @@
                 "power": "Kekuatan"
             },
             "empty": "Tambah ahli dan naikkan target untuk melihat hasil.",
-            "tableLabel": "Tabel hasil rencana"
+            "tableLabel": "Tabel hasil rencana",
+            "unknownPowerNote": "Paket data tidak punya kekuatan untuk sebagian rencana ini, jadi tambahan kekuatan Tidak diketahui."
         }
     },
     "learning": {

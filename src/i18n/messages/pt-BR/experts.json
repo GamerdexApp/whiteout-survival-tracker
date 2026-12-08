@@ -17,7 +17,9 @@
         "recruited": "Especialistas recrutados",
         "recruitedValue": "{count} de {total}",
         "powerNow": "Poder dos especialistas agora, só recrutados",
+        "powerNowUnknown": "Poder dos especialistas agora, só recrutados, {amount} desconhecidos",
         "powerAtMax": "Poder no máximo, todos os {total}",
+        "powerAtMaxUnknown": "Poder no máximo, todos os {total}, {amount} desconhecidos",
         "highest": "Maior afinidade",
         "highestValue": "{name} em {affinity}",
         "highestNone": "Nenhum recrutado"
@@ -74,9 +76,11 @@
         "talentLevel": "Nível {level} de {max}",
         "talentFollows": "Segue {relationship}. {effect}.",
         "power": "Poder {now} de {max}",
+        "powerUnknown": "Poder desconhecido",
         "notRecruitedHint": "Não recrutado. Recrute este especialista no Tundra Trek e ative Recrutado.",
         "recruitmentCost": "Custo de recrutamento: {cost}",
         "maxPower": "Poder máx. {max}",
+        "maxPowerUnknown": "Poder máx. Desconhecido",
         "buffs": "Buffs {stats}",
         "expEnough": "Suficiente para o nível {level}",
         "affinityEnough": "Suficiente para o nível {level}",
@@ -193,7 +197,8 @@
                 "power": "Poder"
             },
             "empty": "Adicione um especialista e aumente uma meta para ver o resultado.",
-            "tableLabel": "Tabela de resultado do plano"
+            "tableLabel": "Tabela de resultado do plano",
+            "unknownPowerNote": "O pacote de dados não tem poder para uma parte deste plano, então o ganho de poder é Desconhecido."
         }
     },
     "learning": {

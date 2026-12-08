@@ -17,7 +17,9 @@
         "recruited": "採用済みのエキスパート",
         "recruitedValue": "{total}人中{count}人",
         "powerNow": "現在のエキスパート戦力（採用済みのみ）",
+        "powerNowUnknown": "現在のエキスパート戦力（採用済みのみ）（不明{amount}件）",
         "powerAtMax": "最大時の戦力（全{total}人）",
+        "powerAtMaxUnknown": "最大時の戦力（全{total}人）（不明{amount}件）",
         "highest": "最高の親密度",
         "highestValue": "{name}（{affinity}）",
         "highestNone": "採用済みなし"
@@ -74,9 +76,11 @@
         "talentLevel": "レベル{level} / {max}",
         "talentFollows": "{relationship}に連動します。{effect}。",
         "power": "戦力 {now} / {max}",
+        "powerUnknown": "戦力不明",
         "notRecruitedHint": "未採用です。Tundra Trekでこのエキスパートを採用してから、「採用済み」をオンにしてください。",
         "recruitmentCost": "採用コスト: {cost}",
         "maxPower": "最大戦力 {max}",
+        "maxPowerUnknown": "最大戦力 不明",
         "buffs": "バフ {stats}",
         "expEnough": "レベル{level}に十分",
         "affinityEnough": "レベル{level}に十分",
@@ -193,7 +197,8 @@
                 "power": "戦力"
             },
             "empty": "エキスパートを追加して目標を上げると、結果が表示されます。",
-            "tableLabel": "プラン結果の表"
+            "tableLabel": "プラン結果の表",
+            "unknownPowerNote": "このプランの一部について、パッケージに戦力がないため、戦力の増加は不明です。"
         }
     },
     "learning": {

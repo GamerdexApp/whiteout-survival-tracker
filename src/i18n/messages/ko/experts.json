@@ -17,7 +17,9 @@
         "recruited": "영입한 전문가",
         "recruitedValue": "{total}명 중 {count}명",
         "powerNow": "현재 전문가 전투력, 영입한 전문가만",
+        "powerNowUnknown": "현재 전문가 전투력, 영입한 전문가만, 알 수 없음 {amount}",
         "powerAtMax": "최대 전투력, 전체 {total}명",
+        "powerAtMaxUnknown": "최대 전투력, 전체 {total}명, 알 수 없음 {amount}",
         "highest": "최고 친밀도",
         "highestValue": "{name} {affinity}",
         "highestNone": "영입한 전문가 없음"
@@ -74,9 +76,11 @@
         "talentLevel": "{max}레벨 중 {level}레벨",
         "talentFollows": "{relationship}을(를) 따라요. {effect}.",
         "power": "전투력 {max} 중 {now}",
+        "powerUnknown": "전투력 알 수 없음",
         "notRecruitedHint": "영입하지 않았어요. Tundra Trek에서 이 전문가를 영입한 뒤 영입을 켜세요.",
         "recruitmentCost": "영입 비용: {cost}",
         "maxPower": "최대 전투력 {max}",
+        "maxPowerUnknown": "최대 전투력 알 수 없음",
         "buffs": "버프 {stats}",
         "expEnough": "{level}레벨에 충분",
         "affinityEnough": "{level}레벨에 충분",
@@ -193,7 +197,8 @@
                 "power": "전투력"
             },
             "empty": "전문가를 추가하고 목표를 올리면 결과를 볼 수 있어요.",
-            "tableLabel": "계획 결과 표"
+            "tableLabel": "계획 결과 표",
+            "unknownPowerNote": "이 계획의 일부는 패키지에 전투력이 없어서 전투력 증가를 알 수 없어요."
         }
     },
     "learning": {

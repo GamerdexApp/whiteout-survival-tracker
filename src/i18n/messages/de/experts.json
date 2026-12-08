@@ -17,7 +17,9 @@
         "recruited": "Rekrutierte Experten",
         "recruitedValue": "{count} von {total}",
         "powerNow": "Expertenmacht jetzt, nur rekrutierte",
+        "powerNowUnknown": "Expertenmacht jetzt, nur rekrutierte, {amount} unbekannt",
         "powerAtMax": "Macht auf Maximum, alle {total}",
+        "powerAtMaxUnknown": "Macht auf Maximum, alle {total}, {amount} unbekannt",
         "highest": "Höchste Affinität",
         "highestValue": "{name} bei {affinity}",
         "highestNone": "Keiner rekrutiert"
@@ -74,9 +76,11 @@
         "talentLevel": "Stufe {level} von {max}",
         "talentFollows": "Folgt {relationship}. {effect}.",
         "power": "Macht {now} von {max}",
+        "powerUnknown": "Macht unbekannt",
         "notRecruitedHint": "Nicht rekrutiert. Rekrutiere diesen Experten in Tundra Trek und schalte dann Rekrutiert ein.",
         "recruitmentCost": "Rekrutierungskosten: {cost}",
         "maxPower": "Maximale Macht {max}",
+        "maxPowerUnknown": "Maximale Macht Unbekannt",
         "buffs": "Stärkt {stats}",
         "expEnough": "Genug für Stufe {level}",
         "affinityEnough": "Genug für Stufe {level}",
@@ -193,7 +197,8 @@
                 "power": "Macht"
             },
             "empty": "Füge einen Experten hinzu und erhöhe ein Ziel, um das Ergebnis zu sehen.",
-            "tableLabel": "Ergebnistabelle des Plans"
+            "tableLabel": "Ergebnistabelle des Plans",
+            "unknownPowerNote": "Das Paket hat für einen Teil dieses Plans keine Macht, daher ist der Machtgewinn unbekannt."
         }
     },
     "learning": {

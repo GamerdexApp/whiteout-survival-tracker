@@ -17,7 +17,9 @@
         "recruited": "Esperti reclutati",
         "recruitedValue": "{count} di {total}",
         "powerNow": "Potenza degli esperti ora, solo reclutati",
+        "powerNowUnknown": "Potenza degli esperti ora, solo reclutati, {amount} sconosciuti",
         "powerAtMax": "Potenza al massimo, tutti i {total}",
+        "powerAtMaxUnknown": "Potenza al massimo, tutti i {total}, {amount} sconosciuti",
         "highest": "Affinità più alta",
         "highestValue": "{name} a {affinity}",
         "highestNone": "Nessuno reclutato"
@@ -74,9 +76,11 @@
         "talentLevel": "Livello {level} di {max}",
         "talentFollows": "Segue {relationship}. {effect}.",
         "power": "Potenza {now} su {max}",
+        "powerUnknown": "Potenza sconosciuta",
         "notRecruitedHint": "Non reclutato. Recluta questo esperto in Tundra Trek, poi attiva Reclutato.",
         "recruitmentCost": "Costo di reclutamento: {cost}",
         "maxPower": "Potenza massima {max}",
+        "maxPowerUnknown": "Potenza massima Sconosciuto",
         "buffs": "Potenzia {stats}",
         "expEnough": "Sufficienti per il livello {level}",
         "affinityEnough": "Sufficienti per il livello {level}",
@@ -193,7 +197,8 @@
                 "power": "Potenza"
             },
             "empty": "Aggiungi un esperto e alza un obiettivo per vedere il risultato.",
-            "tableLabel": "Tabella del risultato del piano"
+            "tableLabel": "Tabella del risultato del piano",
+            "unknownPowerNote": "Il pacchetto non ha la potenza per una parte di questo piano, quindi il guadagno di potenza è Sconosciuto."
         }
     },
     "learning": {

@@ -17,7 +17,9 @@
         "recruited": "Pakar direkrut",
         "recruitedValue": "{count} daripada {total}",
         "powerNow": "Kuasa pakar sekarang, yang direkrut sahaja",
+        "powerNowUnknown": "Kuasa pakar sekarang, yang direkrut sahaja, {amount} tidak diketahui",
         "powerAtMax": "Kuasa pada maksimum, semua {total}",
+        "powerAtMaxUnknown": "Kuasa pada maksimum, semua {total}, {amount} tidak diketahui",
         "highest": "Afiniti tertinggi",
         "highestValue": "{name} pada {affinity}",
         "highestNone": "Tiada direkrut"
@@ -74,9 +76,11 @@
         "talentLevel": "Tahap {level} daripada {max}",
         "talentFollows": "Mengikut {relationship}. {effect}.",
         "power": "Kuasa {now} daripada {max}",
+        "powerUnknown": "Kuasa Tidak diketahui",
         "notRecruitedHint": "Tidak direkrut. Rekrut pakar ini dalam Tundra Trek, kemudian hidupkan Direkrut.",
         "recruitmentCost": "Kos rekrut: {cost}",
         "maxPower": "Kuasa maks {max}",
+        "maxPowerUnknown": "Kuasa maks Tidak diketahui",
         "buffs": "Meningkatkan {stats}",
         "expEnough": "Cukup untuk tahap {level}",
         "affinityEnough": "Cukup untuk tahap {level}",
@@ -193,7 +197,8 @@
                 "power": "Kuasa"
             },
             "empty": "Tambah pakar dan naikkan matlamat untuk melihat hasil.",
-            "tableLabel": "Jadual hasil pelan"
+            "tableLabel": "Jadual hasil pelan",
+            "unknownPowerNote": "Pakej tiada kuasa untuk sebahagian pelan ini, jadi perolehan kuasa Tidak diketahui."
         }
     },
     "learning": {

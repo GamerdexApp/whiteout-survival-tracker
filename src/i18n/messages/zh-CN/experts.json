@@ -17,7 +17,9 @@
         "recruited": "已招募专家",
         "recruitedValue": "{count} / {total}",
         "powerNow": "当前专家战力，仅已招募",
+        "powerNowUnknown": "当前专家战力，仅已招募，另有{amount}项未知",
         "powerAtMax": "满级战力，全部{total}位",
+        "powerAtMaxUnknown": "满级战力，全部{total}位，另有{amount}项未知",
         "highest": "最高亲密度",
         "highestValue": "{name}，{affinity}",
         "highestNone": "尚未招募"
@@ -74,9 +76,11 @@
         "talentLevel": "{level} / {max}级",
         "talentFollows": "跟随{relationship}。{effect}。",
         "power": "战力{now} / {max}",
+        "powerUnknown": "战力未知",
         "notRecruitedHint": "未招募。请在 Tundra Trek 中招募此专家，然后开启已招募。",
         "recruitmentCost": "招募费用：{cost}",
         "maxPower": "满级战力{max}",
+        "maxPowerUnknown": "满级战力未知",
         "buffs": "增益{stats}",
         "expEnough": "足够升到{level}级",
         "affinityEnough": "足够升到{level}级",
@@ -193,7 +197,8 @@
                 "power": "战力"
             },
             "empty": "添加专家并提高目标，即可查看结果。",
-            "tableLabel": "计划结果表"
+            "tableLabel": "计划结果表",
+            "unknownPowerNote": "数据包中没有此计划某一部分的战力，因此战力增加为未知。"
         }
     },
     "learning": {

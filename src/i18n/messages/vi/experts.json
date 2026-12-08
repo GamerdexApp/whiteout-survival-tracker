@@ -17,7 +17,9 @@
         "recruited": "Chuyên gia đã chiêu mộ",
         "recruitedValue": "{count} trên {total}",
         "powerNow": "Sức mạnh chuyên gia hiện tại, chỉ tính đã chiêu mộ",
+        "powerNowUnknown": "Sức mạnh chuyên gia hiện tại, chỉ tính đã chiêu mộ, {amount} không rõ",
         "powerAtMax": "Sức mạnh ở mức tối đa, cả {total}",
+        "powerAtMaxUnknown": "Sức mạnh ở mức tối đa, cả {total}, {amount} không rõ",
         "highest": "Độ thân thiết cao nhất",
         "highestValue": "{name} ở {affinity}",
         "highestNone": "Chưa chiêu mộ ai"
@@ -74,9 +76,11 @@
         "talentLevel": "Cấp {level} trên {max}",
         "talentFollows": "Theo {relationship}. {effect}.",
         "power": "Sức mạnh {now} trên {max}",
+        "powerUnknown": "Sức mạnh không rõ",
         "notRecruitedHint": "Chưa chiêu mộ. Hãy chiêu mộ chuyên gia này trong Tundra Trek, rồi bật Đã chiêu mộ.",
         "recruitmentCost": "Chi phí chiêu mộ: {cost}",
         "maxPower": "Sức mạnh tối đa {max}",
+        "maxPowerUnknown": "Sức mạnh tối đa Không rõ",
         "buffs": "Buff {stats}",
         "expEnough": "Đủ cho cấp {level}",
         "affinityEnough": "Đủ cho cấp {level}",
@@ -193,7 +197,8 @@
                 "power": "Sức mạnh"
             },
             "empty": "Thêm một chuyên gia và nâng mục tiêu để xem kết quả.",
-            "tableLabel": "Bảng kết quả kế hoạch"
+            "tableLabel": "Bảng kết quả kế hoạch",
+            "unknownPowerNote": "Gói dữ liệu không có sức mạnh cho một phần của kế hoạch này, nên mức tăng sức mạnh là Không rõ."
         }
     },
     "learning": {

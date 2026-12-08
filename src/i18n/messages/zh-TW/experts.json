@@ -17,7 +17,9 @@
         "recruited": "已招募專家",
         "recruitedValue": "{count} / {total}",
         "powerNow": "目前專家戰力，僅計已招募",
+        "powerNowUnknown": "目前專家戰力，僅計已招募，{amount} 項未知",
         "powerAtMax": "滿級戰力，全部 {total} 位",
+        "powerAtMaxUnknown": "滿級戰力，全部 {total} 位，{amount} 項未知",
         "highest": "最高親密度",
         "highestValue": "{name} 達 {affinity}",
         "highestNone": "尚未招募"
@@ -74,9 +76,11 @@
         "talentLevel": "等級 {level} / {max}",
         "talentFollows": "依{relationship}。{effect}。",
         "power": "戰力 {now} / {max}",
+        "powerUnknown": "戰力未知",
         "notRecruitedHint": "尚未招募。請在 Tundra Trek 招募這位專家，再開啟「已招募」。",
         "recruitmentCost": "招募花費：{cost}",
         "maxPower": "最高戰力 {max}",
+        "maxPowerUnknown": "最高戰力 未知",
         "buffs": "增益 {stats}",
         "expEnough": "足夠升到 {level} 級",
         "affinityEnough": "足夠升到 {level} 級",
@@ -193,7 +197,8 @@
                 "power": "戰力"
             },
             "empty": "新增專家並提高目標即可查看結果。",
-            "tableLabel": "規劃結果表"
+            "tableLabel": "規劃結果表",
+            "unknownPowerNote": "資料包中沒有這份規劃某一部分的戰力，所以戰力增加量為未知。"
         }
     },
     "learning": {
