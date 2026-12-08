@@ -1,6 +1,6 @@
 import type { LearningJobState, Playthrough } from "@/types/app";
 import { EXP_PER_LEARNING_MINUTE, learningSessions } from "@/data/game/experts";
-import { buildExpertViews, skillCapOf, skillExpBetween } from "./experts";
+import { buildExpertViews, skillExpToMax } from "./experts";
 import { learningJob, withLearningJob } from "./queues";
 
 export interface LearningSession {
@@ -26,7 +26,8 @@ export interface LearningTarget {
 
 /**
  * The experts and skills that can learn. A not recruited expert, a skill that is not unlocked
- * (level 0) and a skill at its top level take no EXP.
+ * (level 0) and a skill at its top level take no EXP. A skill whose next level is locked by the
+ * affinity or the total skill level can still learn, because the game lets it hold the EXP.
  */
 export const learningTargets = (chief: Playthrough): LearningTarget[] =>
   buildExpertViews(chief)
@@ -36,15 +37,14 @@ export const learningTargets = (chief: Playthrough): LearningTarget[] =>
       expertName: view.expert.name,
       skills: view.expert.skills.flatMap((skill, index) => {
         const level = view.skillLevels[index];
-        const cap = skillCapOf(view, index);
-        const room = skillExpBetween(skill, level, cap) - view.skillExp[index];
-        if (level < 1 || level >= cap || room <= 0) return [];
+        const room = skillExpToMax(skill, level) - view.skillExp[index];
+        if (level < 1 || level >= skill.maxLevel || room <= 0) return [];
         return [
           {
             index,
             name: skill.name,
             level,
-            maxLevel: cap,
+            maxLevel: skill.maxLevel,
             held: view.skillExp[index],
             room,
           },

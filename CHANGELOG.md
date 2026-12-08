@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Buildings: the Monument has no unlock level in the package, so it shows Unknown for its unlock level and is open at any Furnace level
 - Game data: the package is now 0.12.0
 
+### Fixed
+
+- Experts: Start learning lists every unlocked skill that is below its top level, including a skill whose next level is locked by the affinity level or the total skill level. The skill holds the EXP up to its top level, as in the game
+
 ## [0.4.0] - 2026-11-26
 
 ### Added

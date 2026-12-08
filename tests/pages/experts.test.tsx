@@ -120,3 +120,18 @@ describe("Experts page and an expert with no power in the package", () => {
 		expect(row?.lastElementChild?.textContent).toBe("Unknown");
 	});
 });
+
+describe("Start learning on the Experts page", () => {
+	const skillOptions = () =>
+		[...page().querySelectorAll("select option")].map((option) => option.textContent ?? "");
+
+	it("offers a skill whose next level is locked, as in the game", async () => {
+		await mountExperts(cyrille([7, 2, 4, 1]));
+
+		await click(button("Start learning"));
+
+		const options = skillOptions();
+		expect(options.some((option) => /^Weapon Master, level 4 of \d+$/.test(option))).toBe(true);
+		expect(options.some((option) => /^Entrapment, level 7 of \d+$/.test(option))).toBe(true);
+	});
+});
