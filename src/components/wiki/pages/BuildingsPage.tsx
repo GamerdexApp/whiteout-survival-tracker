@@ -168,12 +168,12 @@ function BuildingsList() {
 										<h3 className="font-semibold">{facility.name}</h3>
 										<p className="text-muted">{facility.description}</p>
 										<p className="text-xs">
-											{facility.unlockFurnaceLevel > 0 ? (
+											{facility.unlockFurnaceLevel === undefined ? (
+												<UnknownValue />
+											) : (
 												t("facilities.unlock", {
 													level: String(facility.unlockFurnaceLevel),
 												})
-											) : (
-												<UnknownValue />
 											)}
 										</p>
 									</div>
