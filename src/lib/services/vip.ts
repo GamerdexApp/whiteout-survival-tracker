@@ -119,10 +119,19 @@ export const vipRows = (chief: Playthrough): VipRow[] => {
   }));
 };
 
-/** The input of `BuffProfile.vipLevel`. Empty when the chief has no saved VIP XP. */
-export const vipBuffInputs = (chief: Playthrough): { vipLevel?: number } => {
+/** A chief counts VIP in the bonuses unless the chief turned it off. */
+export const isVipActive = (chief: Playthrough) => chief.vipActive !== false;
+
+/**
+ * The input of `BuffProfile.vipLevel` and `vipActive`. Empty when the chief has no saved VIP XP.
+ */
+export const vipBuffInputs = (
+  chief: Playthrough,
+): { vipLevel?: number; vipActive?: boolean } => {
   const level = vipLevelOf(chief);
-  return level === undefined || level < 1 ? {} : { vipLevel: level };
+  return level === undefined || level < 1
+    ? {}
+    : { vipLevel: level, vipActive: isVipActive(chief) };
 };
 
 export interface VipSignIn {

@@ -95,6 +95,7 @@ function ChiefForm({
 	);
 	const [marchQueuePack, setMarchQueuePack] = useState(initial?.marchQueuePack ?? false);
 	const [constructionPack, setConstructionPack] = useState(initial?.constructionPack ?? false);
+	const [vipActive, setVipActive] = useState(initial?.vipActive ?? true);
 	const [notes, setNotes] = useState(initial?.notes ?? "");
 	const [submitted, setSubmitted] = useState(false);
 
@@ -139,6 +140,7 @@ function ChiefForm({
 			unlockOverrides: Object.keys(unlockOverrides).length > 0 ? unlockOverrides : undefined,
 			marchQueuePack,
 			constructionPack,
+			vipActive,
 			notes: notes.trim() || undefined,
 		});
 	};
@@ -238,6 +240,15 @@ function ChiefForm({
 						onChange={setMarchQueuePack}
 					/>
 				</div>
+			</fieldset>
+			<fieldset className="flex flex-col gap-1 lg:col-span-2">
+				<legend className="font-medium">{t("bonuses.legend")}</legend>
+				<SwitchRow
+					label={t("bonuses.vipLabel")}
+					description={t("bonuses.vipHint")}
+					checked={vipActive}
+					onChange={setVipActive}
+				/>
 			</fieldset>
 			<fieldset className="flex flex-col gap-1.5 lg:col-span-2">
 				<legend className="flex w-full items-center gap-2 font-medium">

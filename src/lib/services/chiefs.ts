@@ -73,6 +73,7 @@ export const toChiefValues = (chief: Playthrough): ChiefValues => ({
   unlockOverrides: chief.unlockOverrides,
   marchQueuePack: chief.marchQueuePack,
   constructionPack: constructionPackOf(chief),
+  vipActive: chief.vipActive,
   notes: chief.notes,
 });
 

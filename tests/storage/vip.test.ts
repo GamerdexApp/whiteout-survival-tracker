@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { msUntilNextUtcDay, utcDayBefore, utcDayOf } from "@/service/utcDay";
 import {
+  isVipActive,
   MAX_STREAK_DAY,
   totalXpOf,
+  vipBuffInputs,
   vipSignInOf,
+  withVipLevel,
   withVipSignIn,
   withVipStreakDay,
   withVipXp,
@@ -101,5 +104,32 @@ describe("VIP streak day", () => {
     expect(
       vipSignInOf(withVipStreakDay(withXp, 99_999, at), at.getTime()).streak,
     ).toBe(MAX_STREAK_DAY);
+  });
+});
+
+describe("VIP in the buff profile", () => {
+  it("counts VIP unless the chief turned it off", () => {
+    expect(isVipActive(emptyChief())).toBe(true);
+    expect(isVipActive({ ...emptyChief(), vipActive: true })).toBe(true);
+    expect(isVipActive({ ...emptyChief(), vipActive: false })).toBe(false);
+  });
+
+  it("gives the level and the active flag when the chief has VIP XP, on by default", () => {
+    expect(vipBuffInputs(withVipLevel(emptyChief(), 12))).toEqual({
+      vipLevel: 12,
+      vipActive: true,
+    });
+  });
+
+  it("keeps the level and turns the flag off, so the level stays saved", () => {
+    const chief = { ...withVipLevel(emptyChief(), 7), vipActive: false };
+
+    expect(vipBuffInputs(chief)).toEqual({ vipLevel: 7, vipActive: false });
+    expect(chief.vip?.totalXp).toBeGreaterThan(0);
+  });
+
+  it("gives nothing when the chief has no VIP XP, whatever the switch says", () => {
+    expect(vipBuffInputs(emptyChief())).toEqual({});
+    expect(vipBuffInputs({ ...emptyChief(), vipActive: false })).toEqual({});
   });
 });

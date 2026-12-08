@@ -204,6 +204,8 @@ export interface Playthrough {
   marchQueuePack?: boolean;
   /** The Construction Pack opens the second builder. */
   constructionPack?: boolean;
+  /** Counts the VIP bonuses on the Bonuses page. A chief that does not have it counts VIP. */
+  vipActive?: boolean;
   notes?: string;
   buildings?: Record<string, BuildingState>;
   facilities?: Record<string, { built?: boolean }>;
@@ -265,6 +267,7 @@ export interface ChiefValues {
   unlockOverrides?: UnlockOverrides;
   marchQueuePack?: boolean;
   constructionPack?: boolean;
+  vipActive?: boolean;
   notes?: string;
 }
 

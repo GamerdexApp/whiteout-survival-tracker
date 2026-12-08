@@ -28,6 +28,28 @@ describe("chiefs", () => {
     expect(toChiefValues(chief)).toMatchObject(values("Frost"));
   });
 
+  it("saves the VIP switch with the chief and reads it back", () => {
+    let data = addChief(emptyAppData(), {
+      ...values("Frost"),
+      vipActive: false,
+    });
+    const [chief] = data.playthroughs;
+
+    expect(chief.vipActive).toBe(false);
+    expect(toChiefValues(chief).vipActive).toBe(false);
+
+    data = updateChief(data, chief.id, { ...values("Frost"), vipActive: true });
+
+    expect(data.playthroughs[0].vipActive).toBe(true);
+  });
+
+  it("leaves the VIP switch unset for a chief saved before it existed", () => {
+    const chief = addChief(emptyAppData(), values("Old")).playthroughs[0];
+
+    expect(chief.vipActive).toBeUndefined();
+    expect(toChiefValues(chief).vipActive).toBeUndefined();
+  });
+
   it("keeps the other chiefs when one changes", () => {
     let data = addChief(emptyAppData(), values("First"));
     data = addChief(data, values("Second"));

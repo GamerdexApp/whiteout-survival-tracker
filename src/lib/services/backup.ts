@@ -55,6 +55,9 @@ const parseChief = (value: unknown, position: number): Playthrough | string => {
       return t("backup.chief.badPack", values);
     }
   }
+  if (value.vipActive !== undefined && typeof value.vipActive !== "boolean") {
+    return t("backup.chief.badVip", values);
+  }
   if (value.unlockOverrides !== undefined) {
     const valid =
       isRecord(value.unlockOverrides) &&
