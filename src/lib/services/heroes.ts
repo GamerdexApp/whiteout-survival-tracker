@@ -149,6 +149,17 @@ export const withHeroTag = (
   );
 };
 
+/**
+ * The talent level that counts for the bonuses: the saved level, held to the levels that the
+ * star of the hero has unlocked. A hero with no talent, or no unlocked talent level, gives 0.
+ */
+export const countedTalentLevel = (view: HeroView) => {
+  const { talent } = view.hero.skills;
+  return talent
+    ? Math.min(view.talent, skillLevelRange(talent, view.stars.star).max)
+    : 0;
+};
+
 export const buildHeroView = (chief: Playthrough, hero: Hero): HeroView => {
   const state = chief.heroes?.[hero.id];
   const stars = savedStars(state);

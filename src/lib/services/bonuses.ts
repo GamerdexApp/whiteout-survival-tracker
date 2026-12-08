@@ -19,7 +19,7 @@ import { levelledBuildingLevels } from "./buildings";
 import { charmItems, gearItems } from "./chiefGear";
 import { daybreakBuffInputs } from "./daybreak";
 import { expertBuffInputs } from "./experts";
-import { buildHeroViews } from "./heroes";
+import { buildHeroViews, countedTalentLevel } from "./heroes";
 import { petBuffInputs } from "./pets";
 import { levelOfNode } from "./research";
 import { skinBuffInputs } from "./skins";
@@ -48,12 +48,20 @@ const researchLevelsOf = (chief: Playthrough) =>
 const heroSkillsOf = (chief: Playthrough) =>
   buildHeroViews(chief)
     .filter((view) => view.owned)
-    .map((view) => ({
-      heroId: view.hero.id,
-      skills: Object.fromEntries(
-        Object.entries(view.skillLevels).filter(([, level]) => level > 0),
-      ),
-    }));
+    .map((view) => {
+      const talentLevel = countedTalentLevel(view);
+      return {
+        heroId: view.hero.id,
+        skills: {
+          ...Object.fromEntries(
+            Object.entries(view.skillLevels).filter(([, level]) => level > 0),
+          ),
+          ...(view.hero.skills.talent && talentLevel > 0
+            ? { [view.hero.skills.talent.name]: talentLevel }
+            : {}),
+        },
+      };
+    });
 
 const chiefGearOf = (chief: Playthrough) =>
   Object.fromEntries(
