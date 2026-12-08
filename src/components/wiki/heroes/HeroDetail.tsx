@@ -373,6 +373,11 @@ function HeroLevels({ hero }: { hero: Hero }) {
 				</span>
 			),
 		},
+		{
+			id: "troopCapacity",
+			header: t("columns.troopCapacity"),
+			cell: (row) => <span className="font-mono">{formatNumber(row.troopCapacity)}</span>,
+		},
 	];
 
 	return (

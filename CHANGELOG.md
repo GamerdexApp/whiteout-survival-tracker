@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Chiefs: a Count VIP in bonuses switch in the chief dialog. It is on by default. Turning it off leaves the VIP bonuses out of the Bonuses page and out of the speeds that the plans start from, and the VIP level stays saved. A backup file with a VIP switch that is not on or off is refused
 - Buildings: the Facilities tab shows the power of each facility, and the power of the facilities you have built counts in the Current power tile on the Buildings tab and in the Buildings row of the Power card on Overview. The possible power on Overview includes every facility. A facility with no power value in the package shows Unknown, and Overview lists it as an item without a value
 - Wiki: the Buildings page shows the power of each facility, and the Monument facility is listed
+- Wiki: the Heroes page shows the troop capacity of each hero level next to the power
 
 ### Changed
 
