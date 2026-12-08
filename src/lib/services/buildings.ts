@@ -3,10 +3,12 @@ import type {
   Building,
   BuildingCategory,
   BuildingLevel,
+  Facility,
 } from "whiteout-survival-data";
 import type { BuildingState, Playthrough } from "@/types/app";
 import {
   allBuildings,
+  allFacilities,
   entertainmentBuildings,
   furnace,
   FURNACE_ID,
@@ -458,6 +460,29 @@ export const withFacilityBuilt = (
   ...chief,
   facilities: { ...chief.facilities, [facilityId]: { built } },
 });
+
+/** A facility with no unlock level in the package has no Furnace gate, so it counts as unlocked. */
+export const isFacilityUnlocked = (chief: Playthrough, facility: Facility) =>
+  facility.unlockFurnaceLevel === undefined ||
+  levelOrder(furnace, chief.buildings?.furnace?.level) >=
+    levelOrder(furnace, String(facility.unlockFurnaceLevel));
+
+const builtFacilities = (chief: Playthrough) =>
+  allFacilities.filter(
+    (facility) => chief.facilities?.[facility.id]?.built === true,
+  );
+
+/** The power of the facilities the chief has built. A facility with no power value adds nothing. */
+export const facilitiesPower = (chief: Playthrough) =>
+  builtFacilities(chief).reduce(
+    (sum, facility) => sum + (facility.power ?? 0),
+    0,
+  );
+
+/** The built facilities that have no power value in the package. */
+export const facilitiesWithoutPower = (chief: Playthrough) =>
+  builtFacilities(chief).filter((facility) => facility.power === undefined)
+    .length;
 
 export const levelledBuildingLevels = (chief: Playthrough) =>
   Object.fromEntries(

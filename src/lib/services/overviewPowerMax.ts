@@ -1,5 +1,5 @@
 import type { Playthrough } from "@/types/app";
-import { allBuildings } from "@/data/game/buildings";
+import { allBuildings, allFacilities, furnace } from "@/data/game/buildings";
 import {
   charmLevels,
   chiefGearSlotList,
@@ -7,7 +7,7 @@ import {
 } from "@/data/game/chiefGear";
 import { petRefiningPower } from "@/data/game/pets";
 import { allResearch, researchTabs } from "@/data/game/research";
-import { highestUnlockedLabel } from "./buildings";
+import { highestUnlockedLabel, levelOrder } from "./buildings";
 import { CHARMS_PER_PIECE } from "./chiefGear";
 import { buildExpertViews, expertPowerOf } from "./experts";
 import {
@@ -22,14 +22,35 @@ import { isCharmLevelUnlocked, isGearTierUnlocked } from "./unlocks";
 
 const PET_REFINE_STATS = 6;
 
-/** Buildings at the highest level the server age unlocks. A level with no power value adds 0. */
-export const buildingsPossiblePower = (chief: Playthrough) =>
+/**
+ * The facilities that the Furnace level the server age unlocks opens. A facility with no unlock
+ * level has no gate, so it counts. A facility with no power value adds 0.
+ */
+export const facilitiesPossiblePower = (chief: Playthrough) => {
+  const reach = levelOrder(furnace, highestUnlockedLabel(furnace, chief));
+  return allFacilities
+    .filter(
+      (facility) =>
+        facility.unlockFurnaceLevel === undefined ||
+        levelOrder(furnace, String(facility.unlockFurnaceLevel)) <= reach,
+    )
+    .reduce((sum, facility) => sum + (facility.power ?? 0), 0);
+};
+
+const everyBuildingPossiblePower = (chief: Playthrough) =>
   allBuildings.reduce((sum, building) => {
     const label = highestUnlockedLabel(building, chief);
     return (
       sum + (building.levels.find((level) => level.label === label)?.power ?? 0)
     );
   }, 0);
+
+/**
+ * Buildings at the highest level the server age unlocks, and the facilities that opens. A level
+ * with no power value adds 0.
+ */
+export const buildingsPossiblePower = (chief: Playthrough) =>
+  everyBuildingPossiblePower(chief) + facilitiesPossiblePower(chief);
 
 /** Every research node at its top level, in the tabs the server age has opened. */
 export const researchPossiblePower = (chief: Playthrough) => {

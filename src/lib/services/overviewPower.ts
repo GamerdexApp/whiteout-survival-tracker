@@ -1,5 +1,10 @@
 import type { Playthrough } from "@/types/app";
-import { buildViews, summarize as summarizeBuildings } from "./buildings";
+import {
+  buildViews,
+  facilitiesPower,
+  facilitiesWithoutPower,
+  summarize as summarizeBuildings,
+} from "./buildings";
 import { charmItems, gearItems, powerNow } from "./chiefGear";
 import { buildExpertViews, summarizeExperts } from "./experts";
 import { buildHeroViews, summarizeHeroes } from "./heroes";
@@ -60,9 +65,10 @@ export const summarizePower = (chief: Playthrough): PowerSummary => {
     {
       id: "buildings",
       href: "/buildings",
-      power: summarizeBuildings(buildViews(chief)).power,
+      power:
+        summarizeBuildings(buildViews(chief)).power + facilitiesPower(chief),
       possible: buildingsPossiblePower(chief),
-      withoutValue: 0,
+      withoutValue: facilitiesWithoutPower(chief),
     },
     {
       id: "research",

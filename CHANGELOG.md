@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Buildings: the Facilities tab shows the power of each facility, and the power of the facilities you have built counts in the Current power tile on the Buildings tab and in the Buildings row of the Power card on Overview. The possible power on Overview includes every facility. A facility with no power value in the package shows Unknown, and Overview lists it as an item without a value
+- Wiki: the Buildings page shows the power of each facility, and the Monument facility is listed
+
+### Changed
+
+- Buildings: the Monument has no unlock level in the package, so it shows Unknown for its unlock level and is open at any Furnace level
+- Game data: the package is now 0.12.0
+
 ## [0.4.0] - 2026-11-26
 
 ### Added

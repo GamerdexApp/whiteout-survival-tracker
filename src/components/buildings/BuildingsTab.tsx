@@ -18,6 +18,7 @@ import {
 	buildViews,
 	countActiveFilters,
 	defaultBuildingFilters,
+	facilitiesPower,
 	filterViews,
 	lockedFcHints,
 	summarize,
@@ -277,7 +278,7 @@ export function BuildingsTab({ chief }: { chief: Playthrough }) {
 					label={t("tab.stats.furnace")}
 				/>
 				<StatTile
-					value={formatNumber(summary.power)}
+					value={formatNumber(summary.power + facilitiesPower(chief))}
 					label={t("tab.stats.power")}
 					emphasis
 				/>

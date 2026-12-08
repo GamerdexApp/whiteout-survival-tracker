@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import type { Playthrough } from "@/types/app";
 import { usePlaythrough } from "@/lib/contexts/PlaythroughContext";
 import { formatNumber } from "@/lib/format";
-import { levelOrder, withFacilityBuilt } from "@/service/buildings";
+import { isFacilityUnlocked, withFacilityBuilt } from "@/service/buildings";
 import { updateChiefById } from "@/service/chiefs";
-import { allFacilities, furnace } from "@/data/game/buildings";
+import { allFacilities } from "@/data/game/buildings";
 import { Card } from "@/comps/ui/Card";
 import { StatTile } from "@/comps/ui/StatTile";
 import { Switch } from "@/comps/ui/Switch";
@@ -14,11 +14,9 @@ import { Switch } from "@/comps/ui/Switch";
 export function FacilitiesTab({ chief }: { chief: Playthrough }) {
 	const t = useTranslations("buildings");
 	const { updateData } = usePlaythrough();
-	const furnaceOrder = levelOrder(furnace, chief.buildings?.furnace?.level);
-
 	const facilities = allFacilities.map((facility) => {
 		const built = chief.facilities?.[facility.id]?.built === true;
-		const unlocked = furnaceOrder >= levelOrder(furnace, String(facility.unlockFurnaceLevel));
+		const unlocked = isFacilityUnlocked(chief, facility);
 		return { facility, built, unlocked };
 	});
 	const builtCount = facilities.filter((item) => item.built).length;
@@ -70,12 +68,26 @@ export function FacilitiesTab({ chief }: { chief: Playthrough }) {
 								</div>
 								<p className="text-muted">{facility.description}</p>
 								<div className="flex items-center justify-between gap-3 text-xs">
+									<span className="text-muted">{t("columns.power")}</span>
+									<span className="font-mono">
+										{facility.power === undefined ? (
+											<span className="text-muted">{t("unknown")}</span>
+										) : (
+											formatNumber(facility.power)
+										)}
+									</span>
+								</div>
+								<div className="flex items-center justify-between gap-3 text-xs">
 									<span>
-										{t(
-											locked ? "facilities.requires" : "facilities.unlocksAt",
-											{
-												level: String(facility.unlockFurnaceLevel),
-											}
+										{facility.unlockFurnaceLevel === undefined ? (
+											<span className="text-muted">{t("unknown")}</span>
+										) : (
+											t(
+												locked
+													? "facilities.requires"
+													: "facilities.unlocksAt",
+												{ level: String(facility.unlockFurnaceLevel) }
+											)
 										)}
 									</span>
 									<span className="text-muted font-mono">

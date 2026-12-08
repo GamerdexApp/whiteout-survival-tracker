@@ -168,6 +168,16 @@ function BuildingsList() {
 										<h3 className="font-semibold">{facility.name}</h3>
 										<p className="text-muted">{facility.description}</p>
 										<p className="text-xs">
+											<span className="text-muted">{t("columns.power")}</span>{" "}
+											{facility.power === undefined ? (
+												<UnknownValue />
+											) : (
+												<span className="font-mono">
+													{formatNumber(facility.power)}
+												</span>
+											)}
+										</p>
+										<p className="text-xs">
 											{facility.unlockFurnaceLevel === undefined ? (
 												<UnknownValue />
 											) : (
