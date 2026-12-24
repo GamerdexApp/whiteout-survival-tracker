@@ -18,6 +18,14 @@ export function BuildingIcon({ view }: { view: BuildingView }) {
 	}
 
 	return (
-		<img src={image} alt="" width={40} height={40} className="size-10 shrink-0 rounded-md" />
+		<img
+			src={image}
+			alt=""
+			width={40}
+			height={40}
+			loading="lazy"
+			decoding="async"
+			className="size-10 shrink-0 rounded-md"
+		/>
 	);
 }

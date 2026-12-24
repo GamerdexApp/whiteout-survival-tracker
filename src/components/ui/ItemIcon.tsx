@@ -25,6 +25,8 @@ export function ItemIcon({ src, size = 32, className = "" }: ItemIconProps) {
 			alt=""
 			width={size}
 			height={size}
+			loading="lazy"
+			decoding="async"
 			style={{ width: size, height: size }}
 			className={`shrink-0 rounded-md ${className}`}
 		/>

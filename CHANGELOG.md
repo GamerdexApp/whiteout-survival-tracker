@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CDN usage: game images, landing screenshots and the app icon are cached in the browser for 30 days, so returning visitors no longer ask the CDN for every image on each page view
+- CDN usage: wiki record pages and history entry pages are generated once per address and then served from the CDN instead of running a function on every request
+- Images: icons, expert portraits and Tundra Album pieces load lazily and decode asynchronously, so images outside the screen are not fetched at page load
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

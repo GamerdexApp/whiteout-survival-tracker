@@ -27,3 +27,5 @@ export default async function WikiRecordPage({ params }: PageProps) {
 
 	return <WikiPageView id={info.id} recordId={decodeURIComponent(record)} />;
 }
+
+export const generateStaticParams = () => [];

@@ -189,6 +189,7 @@ function PieceTile({ piece }: { piece: TundraAlbumPiece }) {
 					src={piece.img}
 					alt=""
 					loading="lazy"
+					decoding="async"
 					className="aspect-220/198 w-full object-contain"
 				/>
 			) : (

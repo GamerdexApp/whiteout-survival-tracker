@@ -80,6 +80,8 @@ export function ExpertRoster() {
 									<img
 										src={expert.img}
 										alt=""
+										loading="lazy"
+										decoding="async"
 										className="w-28 shrink-0 self-stretch object-cover"
 									/>
 								) : (
@@ -121,6 +123,8 @@ export function ExpertRoster() {
 									<img
 										src={expert.img}
 										alt=""
+										loading="lazy"
+										decoding="async"
 										className="w-28 shrink-0 self-stretch object-cover grayscale"
 									/>
 								) : (

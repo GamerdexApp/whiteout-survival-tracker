@@ -50,6 +50,8 @@ export function FacilitiesTab({ chief }: { chief: Playthrough }) {
 										alt=""
 										width={40}
 										height={40}
+										loading="lazy"
+										decoding="async"
 										className="size-10 shrink-0 rounded-md"
 									/>
 									<h3 className="flex-1 font-semibold">{facility.name}</h3>
