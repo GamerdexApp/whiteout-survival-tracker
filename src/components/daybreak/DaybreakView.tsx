@@ -36,7 +36,7 @@ import { Input } from "@/comps/ui/Input";
 import { Note } from "@/comps/ui/Note";
 import { DaybreakFiltersFlyout } from "./DaybreakFiltersFlyout";
 import { DecorationCard } from "./DecorationCard";
-import { LumberCampCard, TreeOfLifeCard } from "./IslandCards";
+import { LumberCampCard, TimbermillCard, TreeOfLifeCard } from "./IslandCards";
 import { LifeEssenceCard } from "./LifeEssenceCard";
 import { LockedBanner } from "./LockedBanner";
 import { ProsperityTile } from "./ProsperityTile";
@@ -55,6 +55,7 @@ export function DaybreakView({ chief }: { chief: Playthrough }) {
 	const campView = buildLumberCampView(chief);
 	const treeView = buildTreeOfLifeView(chief);
 	const views = useMemo(() => buildDecorationViews(chief), [chief]);
+	const timbermillView = views.find((view) => view.decoration.id === "timbermill");
 	const prosperity = useMemo(() => summarizeProsperity(views), [views]);
 	const visible = useMemo(() => filterDecorationViews(views, filters), [views, filters]);
 	const shown = isDesktop ? visible : visible.slice(0, mobileShown);
@@ -104,12 +105,19 @@ export function DaybreakView({ chief }: { chief: Playthrough }) {
 				}
 			/>
 
-			<div className="grid gap-3 lg:grid-cols-2">
+			<div className="grid gap-3 lg:grid-cols-3">
 				<LumberCampCard
 					view={campView}
 					locked={!unlocked}
 					onLevel={(level) => change((current) => withLumberCamp(current, level))}
 				/>
+				{timbermillView && (
+					<TimbermillCard
+						view={timbermillView}
+						locked={!unlocked}
+						onOwned={(owned) => setOwned(timbermillView, owned)}
+					/>
+				)}
 				<TreeOfLifeCard
 					view={treeView}
 					locked={!unlocked}

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { DaybreakView } from "@/comps/daybreak/DaybreakView";
 import { emptyChief, withInventory } from "../storage/fixtures";
-import { field, mount, savedChief, seed, type, unmount } from "./harness";
+import { button, click, field, mount, page, savedChief, seed, type, unmount } from "./harness";
 
 afterEach(unmount);
 
@@ -22,5 +22,32 @@ describe("Daybreak Island page", () => {
 		await mount(<DaybreakView chief={chief} />);
 
 		expect(field("Life Essence owned")?.value).toBe("4,200");
+	});
+
+	it("shows the Timbermill card between the Lumber Camp and the Tree of Life", async () => {
+		const chief = emptyChief();
+		seed(chief);
+		await mount(<DaybreakView chief={chief} />);
+
+		const titles = [...page().querySelectorAll("h2")].map((heading) => heading.textContent);
+		const camp = titles.indexOf("Lumber Camp");
+
+		expect(titles.slice(camp, camp + 3)).toEqual(["Lumber Camp", "Timbermill", "Tree of Life"]);
+		expect(
+			page().querySelector('img[src="/images/daybreak-island/lumber-camp.png"]')
+		).not.toBeNull();
+		expect(
+			page().querySelector('img[src="/images/daybreak-island/timbermill.png"]')
+		).not.toBeNull();
+	});
+
+	it("saves that the Timbermill is owned once the island is unlocked", async () => {
+		const chief = { ...emptyChief(), buildings: { furnace: { level: "19" } } };
+		seed(chief);
+		await mount(<DaybreakView chief={chief} />);
+
+		await click(button("Timbermill owned"));
+
+		expect(savedChief().daybreak?.decorations?.timbermill).toEqual({ owned: true });
 	});
 });

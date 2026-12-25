@@ -20,6 +20,9 @@ export const treeOfLifeLevels: TreeOfLifeLevel[] = treeOfLife().get();
 
 export const findDecoration = (id: string) => decoration().find(id);
 
+export const lumberCampDecoration = findDecoration("lumber-camp");
+export const timbermillDecoration = findDecoration("timbermill");
+
 export const decorationCategories: DecorationCategory[] = [
   "Basic",
   "Vegetation",

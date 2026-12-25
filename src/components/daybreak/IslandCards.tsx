@@ -3,11 +3,13 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { formatNumber } from "@/lib/format";
-import type { LumberCampView, TreeOfLifeView } from "@/service/daybreak";
+import type { DecorationView, LumberCampView, TreeOfLifeView } from "@/service/daybreak";
 import { MAX_ISLAND_LEVEL, MAX_TREE_LEVEL } from "@/service/daybreak";
+import { DAYBREAK_ISLAND_TIMBERMILL, lumberCampDecoration } from "@/data/game/daybreak";
 import { Card } from "@/comps/ui/Card";
 import { ItemIcon } from "@/comps/ui/ItemIcon";
 import { Note } from "@/comps/ui/Note";
+import { Switch } from "@/comps/ui/Switch";
 import { ValueStepper } from "@/comps/ui/ValueStepper";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -21,15 +23,16 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 interface CardFrameProps {
 	title: string;
+	img?: string;
 	stepper: ReactNode;
 	children: ReactNode;
 }
 
-function CardFrame({ title, stepper, children }: CardFrameProps) {
+function CardFrame({ title, img, stepper, children }: CardFrameProps) {
 	return (
 		<Card className="flex flex-col gap-3 p-3">
 			<div className="flex items-center gap-3">
-				<ItemIcon size={44} />
+				<ItemIcon src={img} size={44} />
 				<h2 className="min-w-0 flex-1 font-semibold">{title}</h2>
 				{stepper}
 			</div>
@@ -51,6 +54,7 @@ export function LumberCampCard({ view, locked, onLevel }: LumberCampCardProps) {
 	return (
 		<CardFrame
 			title={t("camp.title")}
+			img={lumberCampDecoration?.img}
 			stepper={
 				<ValueStepper
 					label={t("camp.levelLabel")}
@@ -93,6 +97,42 @@ export function LumberCampCard({ view, locked, onLevel }: LumberCampCardProps) {
 							tree: formatNumber(next.treeOfLifeLevelRequired),
 						})
 					: t("camp.highest")}
+			</span>
+		</CardFrame>
+	);
+}
+
+interface TimbermillCardProps {
+	view: DecorationView;
+	locked: boolean;
+	onOwned: (owned: boolean) => void;
+}
+
+export function TimbermillCard({ view, locked, onOwned }: TimbermillCardProps) {
+	const t = useTranslations("daybreak");
+	const { decoration, owned } = view;
+
+	return (
+		<CardFrame
+			title={t("timbermill.title")}
+			img={decoration.img}
+			stepper={
+				<Switch
+					label={t("card.ownedLabel", { name: decoration.name })}
+					checked={owned}
+					disabled={locked}
+					onChange={onOwned}
+				/>
+			}
+		>
+			<Row label={t("timbermill.perWorker")}>
+				{formatNumber(DAYBREAK_ISLAND_TIMBERMILL.lifeEssencePerHourPerWorker)}
+			</Row>
+			<Row label={t("timbermill.capacity")}>
+				{formatNumber(DAYBREAK_ISLAND_TIMBERMILL.capacity)}
+			</Row>
+			<span className={owned ? "" : "text-muted"}>
+				{owned ? t("card.owned") : t("card.notOwned")}
 			</span>
 		</CardFrame>
 	);
