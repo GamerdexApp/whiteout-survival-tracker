@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} أمنية، وWish Shop بـ {sections} أقسام، ومكافآت Development Index، وحاسبة Wish Sigils.",
+    "wishes": {
+        "title": "الأمنيات",
+        "count": "{count, plural, one {أمنية {amount}} other {{amount} أمنيات}}",
+        "table": "الأمنيات",
+        "wish": "الأمنية",
+        "name": "{number}. {name}",
+        "task": "المهمة",
+        "unlocks": "تُفتح عند",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "تُفتح بعد",
+        "afterWishes": "الأمنيات {from} إلى {to}، بعد {count, plural, one {يوم} other {{amount} أيام}}",
+        "fromStart": "من البداية",
+        "rewards": "المكافآت"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "قسم المتجر",
+        "table": "بضائع {section}",
+        "item": "العنصر",
+        "cost": "Wish Sigils",
+        "limit": "الحد",
+        "refreshWeekly": "تعود الحدود كل أسبوع.",
+        "refreshNever": "تُشترى هذه البضائع مرة واحدة حتى الحد.",
+        "buildingNote": "هي أثاث المستوى الأول من {building}."
+    },
+    "index": {
+        "title": "مكافآت Development Index",
+        "note": "تأتي Wish Sigils من المكافأة اليومية لـ Development Index. تتبع الفئة Development Index للزعيم، وهو مجموع مؤشر مبانيه.",
+        "table": "فئات مكافآت Development Index",
+        "range": "Development Index",
+        "rewards": "المكافأة اليومية"
+    },
+    "calculator": {
+        "title": "Wish Sigils كل يوم",
+        "description": "أدخل Development Index للزعيم وفعّل Farm إذا كانت مفتوحة.",
+        "index": "Development Index",
+        "farm": "Farm مفتوحة",
+        "chief": "الزعيم",
+        "load": "تحميل من {name}",
+        "perDay": "كل يوم",
+        "perWeek": "كل أسبوع",
+        "range": "{min} إلى {max}",
+        "tier": "فئة المكافأة: {name}",
+        "fromIndex": "من Development Index: {amount} كل يوم",
+        "fromFarm": "من Farm: {range} كل يوم",
+        "farmNote": "تعطي Farm {collections} عمليات جمع كل يوم، في كل منها {min} إلى {max} Wish Sigils."
+    }
+}

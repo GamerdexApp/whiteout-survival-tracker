@@ -1,0 +1,50 @@
+{
+    "line": "Die {wishes} Wünsche, der Wish Shop mit {sections} Bereichen, die Development-Index-Belohnungen und ein Wish-Sigils-Rechner.",
+    "wishes": {
+        "title": "Wünsche",
+        "count": "{count, plural, one {{amount} Wunsch} other {{amount} Wünsche}}",
+        "table": "Wünsche",
+        "wish": "Wunsch",
+        "name": "{number}. {name}",
+        "task": "Aufgabe",
+        "unlocks": "Öffnet bei",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Öffnet nach",
+        "afterWishes": "Wünsche {from} bis {to}, {count, plural, one {{amount} Tag} other {{amount} Tage}} später",
+        "fromStart": "Von Anfang an",
+        "rewards": "Belohnungen"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Shop-Bereich",
+        "table": "Waren von {section}",
+        "item": "Gegenstand",
+        "cost": "Wish Sigils",
+        "limit": "Limit",
+        "refreshWeekly": "Die Limits kommen jede Woche zurück.",
+        "refreshNever": "Diese Waren kauft man einmal, bis zum Limit.",
+        "buildingNote": "Es sind die Möbel der ersten Stufe von {building}."
+    },
+    "index": {
+        "title": "Development-Index-Belohnungen",
+        "note": "Wish Sigils kommen von der täglichen Belohnung des Development Index. Die Stufe folgt dem Development Index des Chiefs, also der Summe der Indizes seiner Gebäude.",
+        "table": "Belohnungsstufen des Development Index",
+        "range": "Development Index",
+        "rewards": "Tägliche Belohnung"
+    },
+    "calculator": {
+        "title": "Wish Sigils pro Tag",
+        "description": "Gib den Development Index des Chiefs ein und aktiviere die Farm, wenn sie freigeschaltet ist.",
+        "index": "Development Index",
+        "farm": "Farm freigeschaltet",
+        "chief": "Chief",
+        "load": "Von {name} laden",
+        "perDay": "Pro Tag",
+        "perWeek": "Pro Woche",
+        "range": "{min} bis {max}",
+        "tier": "Belohnungsstufe: {name}",
+        "fromIndex": "Vom Development Index: {amount} pro Tag",
+        "fromFarm": "Von der Farm: {range} pro Tag",
+        "farmNote": "Die Farm gibt {collections} Einsammlungen pro Tag mit je {min} bis {max} Wish Sigils."
+    }
+}

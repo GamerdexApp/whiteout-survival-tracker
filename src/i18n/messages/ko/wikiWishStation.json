@@ -1,0 +1,50 @@
+{
+    "line": "{wishes}개의 소원, {sections}개 구역의 Wish Shop, Development Index 보상, Wish Sigils 계산기.",
+    "wishes": {
+        "title": "소원",
+        "count": "{count, plural, other {소원 {amount}개}}",
+        "table": "소원",
+        "wish": "소원",
+        "name": "{number}. {name}",
+        "task": "과제",
+        "unlocks": "열리는 때",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "열리는 조건",
+        "afterWishes": "소원 {from}부터 {to}까지 {count, plural, other {{amount}일}} 뒤",
+        "fromStart": "처음부터",
+        "rewards": "보상"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "상점 구역",
+        "table": "{section}의 상품",
+        "item": "아이템",
+        "cost": "Wish Sigils",
+        "limit": "한도",
+        "refreshWeekly": "한도는 매주 돌아와요.",
+        "refreshNever": "이 상품은 한도까지 한 번만 살 수 있어요.",
+        "buildingNote": "{building}의 1레벨 가구예요."
+    },
+    "index": {
+        "title": "Development Index 보상",
+        "note": "Wish Sigils는 Development Index 일일 보상으로 얻어요. 단계는 치프의 Development Index, 즉 건물 지수의 합을 따라요.",
+        "table": "Development Index 보상 단계",
+        "range": "Development Index",
+        "rewards": "일일 보상"
+    },
+    "calculator": {
+        "title": "하루 Wish Sigils",
+        "description": "치프의 Development Index를 입력하고 Farm이 해금됐으면 켜세요.",
+        "index": "Development Index",
+        "farm": "Farm 해금됨",
+        "chief": "치프",
+        "load": "{name}에서 불러오기",
+        "perDay": "하루",
+        "perWeek": "일주일",
+        "range": "{min}~{max}",
+        "tier": "보상 단계: {name}",
+        "fromIndex": "Development Index에서: 하루 {amount}",
+        "fromFarm": "Farm에서: 하루 {range}",
+        "farmNote": "Farm은 하루 {collections}번 수확하고, 한 번에 Wish Sigils {min}~{max}개를 줘요."
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} điều ước, Wish Shop có {sections} mục, phần thưởng Development Index và máy tính Wish Sigils.",
+    "wishes": {
+        "title": "Điều ước",
+        "count": "{count, plural, other {{amount} điều ước}}",
+        "table": "Điều ước",
+        "wish": "Điều ước",
+        "name": "{number}. {name}",
+        "task": "Nhiệm vụ",
+        "unlocks": "Mở ở",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Mở sau",
+        "afterWishes": "Điều ước {from} đến {to}, {count, plural, other {{amount} ngày}} sau",
+        "fromStart": "Từ đầu",
+        "rewards": "Phần thưởng"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Mục cửa hàng",
+        "table": "Hàng của {section}",
+        "item": "Vật phẩm",
+        "cost": "Wish Sigils",
+        "limit": "Giới hạn",
+        "refreshWeekly": "Giới hạn trở lại mỗi tuần.",
+        "refreshNever": "Các món này mua một lần, tối đa theo giới hạn.",
+        "buildingNote": "Đó là đồ nội thất của cấp đầu tiên của {building}."
+    },
+    "index": {
+        "title": "Phần thưởng Development Index",
+        "note": "Wish Sigils đến từ Phần thưởng hằng ngày của Development Index. Bậc theo Development Index của thủ lĩnh, là tổng chỉ số các công trình.",
+        "table": "Các bậc thưởng Development Index",
+        "range": "Development Index",
+        "rewards": "Thưởng hằng ngày"
+    },
+    "calculator": {
+        "title": "Wish Sigils mỗi ngày",
+        "description": "Nhập Development Index của thủ lĩnh và bật Farm nếu đã mở khóa.",
+        "index": "Development Index",
+        "farm": "Đã mở khóa Farm",
+        "chief": "Thủ lĩnh",
+        "load": "Tải từ {name}",
+        "perDay": "Mỗi ngày",
+        "perWeek": "Mỗi tuần",
+        "range": "{min} đến {max}",
+        "tier": "Bậc thưởng: {name}",
+        "fromIndex": "Từ Development Index: {amount} mỗi ngày",
+        "fromFarm": "Từ Farm: {range} mỗi ngày",
+        "farmNote": "Farm cho {collections} lần thu mỗi ngày, mỗi lần {min} đến {max} Wish Sigils."
+    }
+}

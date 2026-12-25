@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} คำอธิษฐาน, Wish Shop {sections} หมวด, รางวัล Development Index และเครื่องคำนวณ Wish Sigils",
+    "wishes": {
+        "title": "คำอธิษฐาน",
+        "count": "{count, plural, other {{amount} คำอธิษฐาน}}",
+        "table": "คำอธิษฐาน",
+        "wish": "คำอธิษฐาน",
+        "name": "{number}. {name}",
+        "task": "ภารกิจ",
+        "unlocks": "เปิดที่",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "เปิดหลังจาก",
+        "afterWishes": "คำอธิษฐาน {from} ถึง {to} หลังจากนั้น {count, plural, other {{amount} วัน}}",
+        "fromStart": "ตั้งแต่เริ่ม",
+        "rewards": "รางวัล"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "หมวดร้านค้า",
+        "table": "สินค้าของ {section}",
+        "item": "ไอเทม",
+        "cost": "Wish Sigils",
+        "limit": "ขีดจำกัด",
+        "refreshWeekly": "ขีดจำกัดกลับมาทุกสัปดาห์",
+        "refreshNever": "สินค้านี้ซื้อได้ครั้งเดียว ตามขีดจำกัด",
+        "buildingNote": "เป็นเฟอร์นิเจอร์ของเลเวลแรกของ {building}"
+    },
+    "index": {
+        "title": "รางวัล Development Index",
+        "note": "Wish Sigils มาจากรางวัลรายวันของ Development Index ระดับรางวัลตาม Development Index ของหัวหน้า ซึ่งคือผลรวมดัชนีของอาคาร",
+        "table": "ระดับรางวัล Development Index",
+        "range": "Development Index",
+        "rewards": "รางวัลรายวัน"
+    },
+    "calculator": {
+        "title": "Wish Sigils ต่อวัน",
+        "description": "ใส่ Development Index ของหัวหน้า และเปิด Farm หากปลดล็อกแล้ว",
+        "index": "Development Index",
+        "farm": "ปลดล็อก Farm แล้ว",
+        "chief": "หัวหน้า",
+        "load": "โหลดจาก {name}",
+        "perDay": "ต่อวัน",
+        "perWeek": "ต่อสัปดาห์",
+        "range": "{min} ถึง {max}",
+        "tier": "ระดับรางวัล: {name}",
+        "fromIndex": "จาก Development Index: {amount} ต่อวัน",
+        "fromFarm": "จาก Farm: {range} ต่อวัน",
+        "farmNote": "Farm ให้เก็บ {collections} ครั้งต่อวัน ครั้งละ {min} ถึง {max} Wish Sigils"
+    }
+}

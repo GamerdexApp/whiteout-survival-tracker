@@ -67,6 +67,7 @@ import wikiTimeline from "./en/wikiTimeline.json";
 import wikiTroops from "./en/wikiTroops.json";
 import wikiTundraAlbum from "./en/wikiTundraAlbum.json";
 import wikiVip from "./en/wikiVip.json";
+import wikiWishStation from "./en/wikiWishStation.json";
 
 /**
  * The English catalog is the source of truth for the key names and their types. One file for each
@@ -139,6 +140,7 @@ const en = {
   wikiItems,
   wikiSkins,
   wikiVip,
+  wikiWishStation,
   wikiTundraAlbum,
   wikiDailies,
   wikiTimeline,

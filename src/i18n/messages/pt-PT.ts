@@ -68,6 +68,7 @@ import wikiTimeline from "./pt-PT/wikiTimeline.json";
 import wikiTroops from "./pt-PT/wikiTroops.json";
 import wikiTundraAlbum from "./pt-PT/wikiTundraAlbum.json";
 import wikiVip from "./pt-PT/wikiVip.json";
+import wikiWishStation from "./pt-PT/wikiWishStation.json";
 
 const ptPT: PartialMessages = {
   alliance,
@@ -139,6 +140,7 @@ const ptPT: PartialMessages = {
   wikiTroops,
   wikiTundraAlbum,
   wikiVip,
+  wikiWishStation,
 };
 
 export default ptPT;

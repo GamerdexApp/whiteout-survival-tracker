@@ -24,6 +24,7 @@ import { SkinsPage } from "./pages/SkinsPage";
 import { TroopsPage } from "./pages/TroopsPage";
 import { TundraAlbumPage } from "./pages/TundraAlbumPage";
 import { VipPage } from "./pages/VipPage";
+import { WishStationPage } from "./pages/WishStationPage";
 import type { WikiPageProps } from "./WikiPageProps";
 
 export const wikiPageComponents: Record<WikiPageId, ComponentType<WikiPageProps>> = {
@@ -41,6 +42,7 @@ export const wikiPageComponents: Record<WikiPageId, ComponentType<WikiPageProps>
 	allianceTech: AllianceTechPage,
 	allianceStructures: AllianceStructuresPage,
 	daybreak: DaybreakPage,
+	wishStation: WishStationPage,
 	events: EventsPage,
 	eventBuffs: EventBuffsPage,
 	items: ItemsPage,

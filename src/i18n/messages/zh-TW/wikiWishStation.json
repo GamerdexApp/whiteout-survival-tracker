@@ -1,0 +1,50 @@
+{
+    "line": "{wishes}個願望、{sections}個分區的Wish Shop、Development Index獎勵和Wish Sigils計算器。",
+    "wishes": {
+        "title": "願望",
+        "count": "{count, plural, other {{amount}個願望}}",
+        "table": "願望",
+        "wish": "願望",
+        "name": "{number}. {name}",
+        "task": "任務",
+        "unlocks": "開啟於",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "開啟時間",
+        "afterWishes": "願望{from}至{to}完成{count, plural, other {{amount}天}}後",
+        "fromStart": "從開始",
+        "rewards": "獎勵"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "商店分區",
+        "table": "{section}的商品",
+        "item": "物品",
+        "cost": "Wish Sigils",
+        "limit": "限購",
+        "refreshWeekly": "限購每週恢復。",
+        "refreshNever": "這些商品只能購買一次，直到限購數量。",
+        "buildingNote": "它們是{building}1級的家具。"
+    },
+    "index": {
+        "title": "Development Index獎勵",
+        "note": "Wish Sigils來自Development Index每日獎勵。檔位按酋長的Development Index決定，即其建築指數之和。",
+        "table": "Development Index獎勵檔位",
+        "range": "Development Index",
+        "rewards": "每日獎勵"
+    },
+    "calculator": {
+        "title": "每日Wish Sigils",
+        "description": "輸入酋長的Development Index，如果Farm已解鎖就打開。",
+        "index": "Development Index",
+        "farm": "Farm已解鎖",
+        "chief": "酋長",
+        "load": "從{name}載入",
+        "perDay": "每日",
+        "perWeek": "每週",
+        "range": "{min}至{max}",
+        "tier": "獎勵檔位：{name}",
+        "fromIndex": "來自Development Index：每日{amount}",
+        "fromFarm": "來自Farm：每日{range}",
+        "farmNote": "Farm每日有{collections}次收集，每次{min}至{max}個Wish Sigils。"
+    }
+}

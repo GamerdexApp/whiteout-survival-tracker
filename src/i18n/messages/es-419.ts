@@ -68,6 +68,7 @@ import wikiTimeline from "./es-419/wikiTimeline.json";
 import wikiTroops from "./es-419/wikiTroops.json";
 import wikiTundraAlbum from "./es-419/wikiTundraAlbum.json";
 import wikiVip from "./es-419/wikiVip.json";
+import wikiWishStation from "./es-419/wikiWishStation.json";
 
 const es419: PartialMessages = {
   alliance,
@@ -139,6 +140,7 @@ const es419: PartialMessages = {
   wikiTroops,
   wikiTundraAlbum,
   wikiVip,
+  wikiWishStation,
 };
 
 export default es419;

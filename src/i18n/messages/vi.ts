@@ -68,6 +68,7 @@ import wikiTimeline from "./vi/wikiTimeline.json";
 import wikiTroops from "./vi/wikiTroops.json";
 import wikiTundraAlbum from "./vi/wikiTundraAlbum.json";
 import wikiVip from "./vi/wikiVip.json";
+import wikiWishStation from "./vi/wikiWishStation.json";
 
 const vi: PartialMessages = {
   alliance,
@@ -139,6 +140,7 @@ const vi: PartialMessages = {
   wikiTroops,
   wikiTundraAlbum,
   wikiVip,
+  wikiWishStation,
 };
 
 export default vi;

@@ -1,0 +1,50 @@
+{
+    "line": "Les {wishes} souhaits, la Wish Shop de {sections} sections, les récompenses du Development Index et un calculateur de Wish Sigils.",
+    "wishes": {
+        "title": "Souhaits",
+        "count": "{count, plural, one {{amount} souhait} other {{amount} souhaits}}",
+        "table": "Souhaits",
+        "wish": "Souhait",
+        "name": "{number}. {name}",
+        "task": "Tâche",
+        "unlocks": "S'ouvre à",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "S'ouvre après",
+        "afterWishes": "Souhaits {from} à {to}, {count, plural, one {{amount} jour} other {{amount} jours}} plus tard",
+        "fromStart": "Dès le début",
+        "rewards": "Récompenses"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Section de la boutique",
+        "table": "Articles de {section}",
+        "item": "Objet",
+        "cost": "Wish Sigils",
+        "limit": "Limite",
+        "refreshWeekly": "Les limites reviennent chaque semaine.",
+        "refreshNever": "Ces articles s'achètent une seule fois, jusqu'à la limite.",
+        "buildingNote": "Ce sont les meubles du premier niveau de {building}."
+    },
+    "index": {
+        "title": "Récompenses du Development Index",
+        "note": "Les Wish Sigils viennent de la récompense quotidienne du Development Index. Le palier suit le Development Index du chef, la somme de l'indice de ses bâtiments.",
+        "table": "Paliers de récompense du Development Index",
+        "range": "Development Index",
+        "rewards": "Récompense quotidienne"
+    },
+    "calculator": {
+        "title": "Wish Sigils par jour",
+        "description": "Saisissez le Development Index du chef et activez la Farm si elle est débloquée.",
+        "index": "Development Index",
+        "farm": "Farm débloquée",
+        "chief": "Chef",
+        "load": "Charger depuis {name}",
+        "perDay": "Par jour",
+        "perWeek": "Par semaine",
+        "range": "{min} à {max}",
+        "tier": "Palier de récompense : {name}",
+        "fromIndex": "Du Development Index : {amount} par jour",
+        "fromFarm": "De la Farm : {range} par jour",
+        "farmNote": "La Farm donne {collections} collectes par jour de {min} à {max} Wish Sigils chacune."
+    }
+}

@@ -16,6 +16,7 @@ import {
   LuShapes,
   LuShield,
   LuShirt,
+  LuSparkles,
   LuSwords,
   LuTreePine,
   LuTrendingUp,
@@ -39,6 +40,7 @@ export const WIKI_PAGE_IDS = [
   "allianceTech",
   "allianceStructures",
   "daybreak",
+  "wishStation",
   "events",
   "eventBuffs",
   "items",
@@ -124,6 +126,7 @@ export const wikiPages: WikiPageInfo[] = [
     icon: LuTreePine,
     trackerHref: "/daybreak-island",
   },
+  { id: "wishStation", slug: "wish-station", icon: LuSparkles },
   {
     id: "events",
     slug: "events",

@@ -1,0 +1,50 @@
+{
+    "line": "The {wishes} Wishes, the Wish Shop with {sections} sections, the Development Index rewards and a Wish Sigils calculator.",
+    "wishes": {
+        "title": "Wishes",
+        "count": "{count, plural, one {{amount} wish} other {{amount} wishes}}",
+        "table": "Wishes",
+        "wish": "Wish",
+        "name": "{number}. {name}",
+        "task": "Task",
+        "unlocks": "Opens at",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Opens after",
+        "afterWishes": "Wishes {from} to {to}, {count, plural, one {{amount} day} other {{amount} days}} later",
+        "fromStart": "From the start",
+        "rewards": "Rewards"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Shop section",
+        "table": "Goods of {section}",
+        "item": "Item",
+        "cost": "Wish Sigils",
+        "limit": "Limit",
+        "refreshWeekly": "The limits come back every week.",
+        "refreshNever": "These goods are bought once, up to the limit.",
+        "buildingNote": "They are the furniture of the first level of {building}."
+    },
+    "index": {
+        "title": "Development Index rewards",
+        "note": "Wish Sigils come from the Development Index Daily Reward. The tier follows the Development Index of the chief, which is the sum of the index of its buildings.",
+        "table": "Development Index reward tiers",
+        "range": "Development Index",
+        "rewards": "Daily reward"
+    },
+    "calculator": {
+        "title": "Wish Sigils each day",
+        "description": "Enter the Development Index of the chief and turn on the Farm if it is unlocked.",
+        "index": "Development Index",
+        "farm": "Farm unlocked",
+        "chief": "Chief",
+        "load": "Load from {name}",
+        "perDay": "Each day",
+        "perWeek": "Each week",
+        "range": "{min} to {max}",
+        "tier": "Reward tier: {name}",
+        "fromIndex": "From the Development Index: {amount} each day",
+        "fromFarm": "From the Farm: {range} each day",
+        "farmNote": "The Farm gives {collections} collections each day of {min} to {max} Wish Sigils each."
+    }
+}

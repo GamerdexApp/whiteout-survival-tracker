@@ -68,6 +68,7 @@ import wikiTimeline from "./zh-CN/wikiTimeline.json";
 import wikiTroops from "./zh-CN/wikiTroops.json";
 import wikiTundraAlbum from "./zh-CN/wikiTundraAlbum.json";
 import wikiVip from "./zh-CN/wikiVip.json";
+import wikiWishStation from "./zh-CN/wikiWishStation.json";
 
 const zhCN: PartialMessages = {
   alliance,
@@ -139,6 +140,7 @@ const zhCN: PartialMessages = {
   wikiTroops,
   wikiTundraAlbum,
   wikiVip,
+  wikiWishStation,
 };
 
 export default zhCN;

@@ -1,0 +1,50 @@
+{
+    "line": "Los {wishes} deseos, la Wish Shop con {sections} secciones, las recompensas del Development Index y una calculadora de Wish Sigils.",
+    "wishes": {
+        "title": "Deseos",
+        "count": "{count, plural, one {{amount} deseo} other {{amount} deseos}}",
+        "table": "Deseos",
+        "wish": "Deseo",
+        "name": "{number}. {name}",
+        "task": "Tarea",
+        "unlocks": "Se abre en",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Se abre después de",
+        "afterWishes": "Deseos {from} a {to}, {count, plural, one {{amount} día} other {{amount} días}} después",
+        "fromStart": "Desde el inicio",
+        "rewards": "Recompensas"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Sección de la tienda",
+        "table": "Artículos de {section}",
+        "item": "Objeto",
+        "cost": "Wish Sigils",
+        "limit": "Límite",
+        "refreshWeekly": "Los límites vuelven cada semana.",
+        "refreshNever": "Estos artículos se compran una vez, hasta el límite.",
+        "buildingNote": "Son los muebles del primer nivel de {building}."
+    },
+    "index": {
+        "title": "Recompensas del Development Index",
+        "note": "Los Wish Sigils vienen de la recompensa diaria del Development Index. El nivel sigue el Development Index del jefe, que es la suma del índice de sus edificios.",
+        "table": "Niveles de recompensa del Development Index",
+        "range": "Development Index",
+        "rewards": "Recompensa diaria"
+    },
+    "calculator": {
+        "title": "Wish Sigils por día",
+        "description": "Escribe el Development Index del jefe y activa la Farm si está desbloqueada.",
+        "index": "Development Index",
+        "farm": "Farm desbloqueada",
+        "chief": "Jefe",
+        "load": "Cargar de {name}",
+        "perDay": "Por día",
+        "perWeek": "Por semana",
+        "range": "{min} a {max}",
+        "tier": "Nivel de recompensa: {name}",
+        "fromIndex": "Del Development Index: {amount} por día",
+        "fromFarm": "De la Farm: {range} por día",
+        "farmNote": "La Farm da {collections} recolecciones por día de {min} a {max} Wish Sigils cada una."
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} желаний, Wish Shop с {sections} разделами, награды Development Index и калькулятор Wish Sigils.",
+    "wishes": {
+        "title": "Желания",
+        "count": "{count, plural, one {{amount} желание} few {{amount} желания} many {{amount} желаний} other {{amount} желания}}",
+        "table": "Желания",
+        "wish": "Желание",
+        "name": "{number}. {name}",
+        "task": "Задача",
+        "unlocks": "Открывается на",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Открывается после",
+        "afterWishes": "Желания с {from} по {to}, через {count, plural, one {{amount} день} few {{amount} дня} many {{amount} дней} other {{amount} дня}}",
+        "fromStart": "С самого начала",
+        "rewards": "Награды"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Раздел магазина",
+        "table": "Товары: {section}",
+        "item": "Предмет",
+        "cost": "Wish Sigils",
+        "limit": "Лимит",
+        "refreshWeekly": "Лимиты возвращаются каждую неделю.",
+        "refreshNever": "Эти товары покупаются один раз, до лимита.",
+        "buildingNote": "Это мебель первого уровня здания {building}."
+    },
+    "index": {
+        "title": "Награды Development Index",
+        "note": "Wish Sigils приходят из ежедневной награды Development Index. Ступень зависит от Development Index вождя, то есть от суммы индексов его зданий.",
+        "table": "Ступени наград Development Index",
+        "range": "Development Index",
+        "rewards": "Ежедневная награда"
+    },
+    "calculator": {
+        "title": "Wish Sigils в день",
+        "description": "Введите Development Index вождя и включите Farm, если она открыта.",
+        "index": "Development Index",
+        "farm": "Farm открыта",
+        "chief": "Вождь",
+        "load": "Загрузить у {name}",
+        "perDay": "В день",
+        "perWeek": "В неделю",
+        "range": "от {min} до {max}",
+        "tier": "Ступень награды: {name}",
+        "fromIndex": "От Development Index: {amount} в день",
+        "fromFarm": "От Farm: {range} в день",
+        "farmNote": "Farm даёт {collections} сборов в день, по {min}–{max} Wish Sigils каждый."
+    }
+}

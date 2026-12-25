@@ -1,0 +1,50 @@
+{
+    "line": "Os {wishes} desejos, a Wish Shop com {sections} seções, as recompensas do Development Index e uma calculadora de Wish Sigils.",
+    "wishes": {
+        "title": "Desejos",
+        "count": "{count, plural, one {{amount} desejo} other {{amount} desejos}}",
+        "table": "Desejos",
+        "wish": "Desejo",
+        "name": "{number}. {name}",
+        "task": "Tarefa",
+        "unlocks": "Abre em",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Abre depois de",
+        "afterWishes": "Desejos {from} a {to}, {count, plural, one {{amount} dia} other {{amount} dias}} depois",
+        "fromStart": "Desde o início",
+        "rewards": "Recompensas"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Seção da loja",
+        "table": "Itens de {section}",
+        "item": "Item",
+        "cost": "Wish Sigils",
+        "limit": "Limite",
+        "refreshWeekly": "Os limites voltam toda semana.",
+        "refreshNever": "Estes itens são comprados uma vez, até o limite.",
+        "buildingNote": "São os móveis do primeiro nível de {building}."
+    },
+    "index": {
+        "title": "Recompensas do Development Index",
+        "note": "Os Wish Sigils vêm da recompensa diária do Development Index. A faixa segue o Development Index do chefe, que é a soma do índice de suas construções.",
+        "table": "Faixas de recompensa do Development Index",
+        "range": "Development Index",
+        "rewards": "Recompensa diária"
+    },
+    "calculator": {
+        "title": "Wish Sigils por dia",
+        "description": "Informe o Development Index do chefe e ative a Farm se ela estiver desbloqueada.",
+        "index": "Development Index",
+        "farm": "Farm desbloqueada",
+        "chief": "Chefe",
+        "load": "Carregar de {name}",
+        "perDay": "Por dia",
+        "perWeek": "Por semana",
+        "range": "{min} a {max}",
+        "tier": "Faixa de recompensa: {name}",
+        "fromIndex": "Do Development Index: {amount} por dia",
+        "fromFarm": "Da Farm: {range} por dia",
+        "farmNote": "A Farm dá {collections} coletas por dia de {min} a {max} Wish Sigils cada."
+    }
+}

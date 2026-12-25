@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} Wish, Wish Shop dengan {sections} bagian, hadiah Development Index, dan kalkulator Wish Sigils.",
+    "wishes": {
+        "title": "Wish",
+        "count": "{count, plural, other {{amount} wish}}",
+        "table": "Wish",
+        "wish": "Wish",
+        "name": "{number}. {name}",
+        "task": "Tugas",
+        "unlocks": "Terbuka di",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Terbuka setelah",
+        "afterWishes": "Wish {from} sampai {to}, {count, plural, other {{amount} hari}} kemudian",
+        "fromStart": "Sejak awal",
+        "rewards": "Hadiah"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Bagian toko",
+        "table": "Barang {section}",
+        "item": "Barang",
+        "cost": "Wish Sigils",
+        "limit": "Batas",
+        "refreshWeekly": "Batas kembali setiap minggu.",
+        "refreshNever": "Barang ini dibeli sekali, sampai batasnya.",
+        "buildingNote": "Ini adalah furnitur level pertama {building}."
+    },
+    "index": {
+        "title": "Hadiah Development Index",
+        "note": "Wish Sigils berasal dari Hadiah Harian Development Index. Tingkatnya mengikuti Development Index chief, yaitu jumlah indeks bangunannya.",
+        "table": "Tingkat hadiah Development Index",
+        "range": "Development Index",
+        "rewards": "Hadiah harian"
+    },
+    "calculator": {
+        "title": "Wish Sigils per hari",
+        "description": "Masukkan Development Index chief dan aktifkan Farm jika sudah terbuka.",
+        "index": "Development Index",
+        "farm": "Farm terbuka",
+        "chief": "Chief",
+        "load": "Muat dari {name}",
+        "perDay": "Per hari",
+        "perWeek": "Per minggu",
+        "range": "{min} sampai {max}",
+        "tier": "Tingkat hadiah: {name}",
+        "fromIndex": "Dari Development Index: {amount} per hari",
+        "fromFarm": "Dari Farm: {range} per hari",
+        "farmNote": "Farm memberi {collections} pengumpulan per hari, masing-masing {min} sampai {max} Wish Sigils."
+    }
+}

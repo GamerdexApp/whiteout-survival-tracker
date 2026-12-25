@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} Dilek, {sections} bölümlü Wish Shop, Development Index ödülleri ve bir Wish Sigils hesaplayıcısı.",
+    "wishes": {
+        "title": "Dilekler",
+        "count": "{count, plural, one {{amount} dilek} other {{amount} dilek}}",
+        "table": "Dilekler",
+        "wish": "Dilek",
+        "name": "{number}. {name}",
+        "task": "Görev",
+        "unlocks": "Açılış",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Şundan sonra açılır",
+        "afterWishes": "{from} ile {to} arası dilekler, {count, plural, one {{amount} gün} other {{amount} gün}} sonra",
+        "fromStart": "Baştan",
+        "rewards": "Ödüller"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Mağaza bölümü",
+        "table": "{section} ürünleri",
+        "item": "Eşya",
+        "cost": "Wish Sigils",
+        "limit": "Limit",
+        "refreshWeekly": "Limitler her hafta geri gelir.",
+        "refreshNever": "Bu ürünler bir kez, limite kadar satın alınır.",
+        "buildingNote": "{building} yapısının ilk seviyesinin mobilyalarıdır."
+    },
+    "index": {
+        "title": "Development Index ödülleri",
+        "note": "Wish Sigils, Development Index Günlük Ödülü'nden gelir. Kademe, şefin Development Index değerini izler; bu değer binalarının endekslerinin toplamıdır.",
+        "table": "Development Index ödül kademeleri",
+        "range": "Development Index",
+        "rewards": "Günlük ödül"
+    },
+    "calculator": {
+        "title": "Günlük Wish Sigils",
+        "description": "Şefin Development Index değerini girin ve Farm açıldıysa açın.",
+        "index": "Development Index",
+        "farm": "Farm açık",
+        "chief": "Şef",
+        "load": "{name} değerini yükle",
+        "perDay": "Günlük",
+        "perWeek": "Haftalık",
+        "range": "{min} ile {max}",
+        "tier": "Ödül kademesi: {name}",
+        "fromIndex": "Development Index'ten: günde {amount}",
+        "fromFarm": "Farm'dan: günde {range}",
+        "farmNote": "Farm günde {collections} toplama verir, her biri {min} ile {max} Wish Sigils."
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "line": "{wishes} Wish, Wish Shop dengan {sections} bahagian, ganjaran Development Index dan kalkulator Wish Sigils.",
+    "wishes": {
+        "title": "Wish",
+        "count": "{count, plural, other {{amount} wish}}",
+        "table": "Wish",
+        "wish": "Wish",
+        "name": "{number}. {name}",
+        "task": "Tugas",
+        "unlocks": "Dibuka pada",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "Dibuka selepas",
+        "afterWishes": "Wish {from} hingga {to}, {count, plural, other {{amount} hari}} kemudian",
+        "fromStart": "Dari awal",
+        "rewards": "Ganjaran"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "Bahagian kedai",
+        "table": "Barangan {section}",
+        "item": "Item",
+        "cost": "Wish Sigils",
+        "limit": "Had",
+        "refreshWeekly": "Had kembali setiap minggu.",
+        "refreshNever": "Barangan ini dibeli sekali, sehingga had.",
+        "buildingNote": "Ia ialah perabot tahap pertama {building}."
+    },
+    "index": {
+        "title": "Ganjaran Development Index",
+        "note": "Wish Sigils datang daripada Ganjaran Harian Development Index. Peringkat mengikut Development Index chief, iaitu jumlah indeks bangunannya.",
+        "table": "Peringkat ganjaran Development Index",
+        "range": "Development Index",
+        "rewards": "Ganjaran harian"
+    },
+    "calculator": {
+        "title": "Wish Sigils setiap hari",
+        "description": "Masukkan Development Index chief dan hidupkan Farm jika sudah dibuka.",
+        "index": "Development Index",
+        "farm": "Farm dibuka",
+        "chief": "Chief",
+        "load": "Muat daripada {name}",
+        "perDay": "Setiap hari",
+        "perWeek": "Setiap minggu",
+        "range": "{min} hingga {max}",
+        "tier": "Peringkat ganjaran: {name}",
+        "fromIndex": "Daripada Development Index: {amount} setiap hari",
+        "fromFarm": "Daripada Farm: {range} setiap hari",
+        "farmNote": "Farm memberi {collections} kutipan setiap hari, setiap satu {min} hingga {max} Wish Sigils."
+    }
+}

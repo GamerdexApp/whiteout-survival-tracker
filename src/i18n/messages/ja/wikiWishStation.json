@@ -1,0 +1,50 @@
+{
+    "line": "{wishes}個のウィッシュ、{sections}区分のWish Shop、Development Indexの報酬、Wish Sigilsの計算機。",
+    "wishes": {
+        "title": "ウィッシュ",
+        "count": "{count, plural, other {{amount}件のウィッシュ}}",
+        "table": "ウィッシュ",
+        "wish": "ウィッシュ",
+        "name": "{number}. {name}",
+        "task": "内容",
+        "unlocks": "解放条件",
+        "fireCrystal": "Fire Crystal {level}",
+        "opensAfter": "解放のタイミング",
+        "afterWishes": "ウィッシュ{from}から{to}の{count, plural, other {{amount}日後}}",
+        "fromStart": "最初から",
+        "rewards": "報酬"
+    },
+    "shop": {
+        "title": "Wish Shop",
+        "sectionLabel": "ショップの区分",
+        "table": "{section}の商品",
+        "item": "アイテム",
+        "cost": "Wish Sigils",
+        "limit": "上限",
+        "refreshWeekly": "上限は毎週戻ります。",
+        "refreshNever": "この商品は上限まで一度だけ購入できます。",
+        "buildingNote": "{building}のレベル1の家具です。"
+    },
+    "index": {
+        "title": "Development Indexの報酬",
+        "note": "Wish SigilsはDevelopment Indexのデイリー報酬で入手します。段階はチーフのDevelopment Index、つまり建物の指数の合計で決まります。",
+        "table": "Development Indexの報酬の段階",
+        "range": "Development Index",
+        "rewards": "デイリー報酬"
+    },
+    "calculator": {
+        "title": "1日のWish Sigils",
+        "description": "チーフのDevelopment Indexを入力し、Farmが解放済みならオンにします。",
+        "index": "Development Index",
+        "farm": "Farm解放済み",
+        "chief": "チーフ",
+        "load": "{name}から読み込む",
+        "perDay": "1日",
+        "perWeek": "1週間",
+        "range": "{min}から{max}",
+        "tier": "報酬の段階：{name}",
+        "fromIndex": "Development Indexから：1日{amount}",
+        "fromFarm": "Farmから：1日{range}",
+        "farmNote": "Farmは1日に{collections}回の回収があり、1回あたり{min}から{max}のWish Sigilsです。"
+    }
+}
