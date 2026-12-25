@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-25
+
 ### Added
 
+- Wiki: a Wish Station page with the 16 Wishes (task, Fire Crystal level, when each opens and its rewards), the Wish Shop by section with costs in Wish Sigils and limits, the six Development Index reward tiers, and a Wish Sigils calculator that gives the minimum and maximum for each day and week from the Development Index and the Farm. A button loads the Development Index of your chief from its buildings, and a chief picker shows when there is more than one
 - Heroes: Jordan, Nikola and Aisha, the Generation 18 heroes, with their stats, skills, exclusive weapons and shard sources. The unlocked hero generation goes up to 18 in the chief dialog and in backup files
 - Daybreak Island: the Lumber Camp card shows its icon, and a Timbermill card sits between the Lumber Camp and the Tree of Life. It has the icon, an owned switch, the Life Essence per hour for each worker and the capacity
 - Hero Gear: the piece cards in the Plan flyout are grouped by gear set. A set linked to a hero shows the hero name and the set name above its pieces, and the sets are ordered by hero name, with sets that have no hero last. Each group lists its pieces in the game order: Goggles, Gloves, Belt, Boots. The note about speed controls under the result is gone
@@ -20,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Game data: the package is now 0.13.0
+- Overview: the planner shortages for Meat, Wood, Coal and Iron count the loose stock, the packs, the Secured packs and the Custom Resource chests, the same as the plan checks on every other page. Before, they counted only the loose stock
 - Core Events: the King of Icefield days no longer show the day note, such as the Chief Charm score list on day 1
 - Core Events: the King of Icefield Event log and history have no alliance rank, since the event scores players alone, and its days no longer show the plan line under the day name
 - Core Events: the SvS Total Points card counts days 1 to 5 only, and the Battle Phase stays in its own line below it
