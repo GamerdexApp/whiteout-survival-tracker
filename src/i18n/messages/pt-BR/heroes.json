@@ -236,6 +236,7 @@
             "message": "{items}. Aumente a meta de estrela ou reduza a meta de habilidade."
         },
         "shardsUsed": "Fragmentos usados: {own} do herói e {general} gerais, {total} no total. Um herói usa primeiro os próprios fragmentos.",
+        "shardsUsedWithChests": "Fragmentos usados: {own} do herói, {chests} de baús e {general} gerais, {total} no total. Um herói usa primeiro os próprios fragmentos e depois os baús da sua geração.",
         "result": {
             "title": "Resultado, {steps} passos",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "O disponível inclui {list}."
     }
 }

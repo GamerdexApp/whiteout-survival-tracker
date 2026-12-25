@@ -7,12 +7,16 @@ import {
   heroPlanChecks,
   heroShardRarityOf,
   runHeroPlan,
+  shardChestItemId,
   shardsOf,
   shardUse,
   unlockedHeroes,
+  widgetChestItemId,
+  widgetPieceItemId,
   withHeroShards,
 } from "@/service/heroes";
 import { allHeroes, findHero } from "@/data/game/heroes";
+import { findItem } from "@/data/game/items";
 import { emptyChief, withInventory } from "./fixtures";
 
 const chiefWith = (
@@ -164,5 +168,91 @@ describe("hero plan with the lucky wheel", () => {
         (check) => check.id === "gems",
       ),
     ).toBe(false);
+  });
+});
+
+describe("hero plan with chests and weapon pieces", () => {
+  const generationFive = (inventory: Record<string, number>) =>
+    withInventory(
+      {
+        ...emptyChief(),
+        heroGenerationUnlocked: 5,
+        heroes: {
+          hector: { owned: true, star: 0 },
+          norah: { owned: true, star: 0 },
+        },
+      },
+      inventory,
+    );
+  const weaponToTwo: HeroGoal = { star: 0, tier: 0, weapon: 2 };
+
+  it("has a puzzle piece for every exclusive weapon and a chest for every generation from 1", () => {
+    const weaponHeroes = allHeroes.filter((hero) => hero.exclusiveWeapon);
+    const generations = new Set(
+      allHeroes
+        .map((hero) => hero.generation)
+        .filter((generation) => generation > 0),
+    );
+
+    expect(
+      weaponHeroes.filter((hero) => !findItem(widgetPieceItemId(hero.id))),
+    ).toEqual([]);
+    for (const generation of generations) {
+      expect(findItem(shardChestItemId(generation))).toBeDefined();
+      expect(findItem(widgetChestItemId(generation))).toBeDefined();
+    }
+  });
+
+  it("covers the weapon pieces of each hero with its own pieces, then the shared chests of its generation", () => {
+    const chief = generationFive({
+      "hector-widget-puzzle-piece": 4,
+      "hero-widget-chest-s5": 20,
+      "hero-widget-chest-s4": 99,
+    });
+    const plan = runHeroPlan(chief, {
+      hector: weaponToTwo,
+      norah: weaponToTwo,
+    });
+    const checks = heroPlanChecks(plan, chief);
+    const piece = (heroId: string) =>
+      checks.find((check) => check.id === widgetPieceItemId(heroId))!;
+
+    expect(plan.rows.map((row) => [row.heroPieces, row.chestWidgets])).toEqual([
+      [4, 11],
+      [0, 9],
+    ]);
+    expect(piece("hector")).toMatchObject({ available: 15, needed: 15 });
+    expect(piece("hector").detail).toContain("11 Hero Widget Chest S5");
+    expect(piece("norah")).toMatchObject({ available: 9, needed: 15 });
+  });
+
+  it("asks nothing of the chests for a hero whose weapon is not planned", () => {
+    const chief = generationFive({ "hero-widget-chest-s5": 20 });
+    const plan = runHeroPlan(chief, { hector: { star: 0, tier: 0 } });
+
+    expect(heroPlanChecks(plan, chief)).toEqual([]);
+    expect(plan.rows[0].chestWidgets).toBe(0);
+  });
+
+  it("covers the shards still missing with the shard chests of the generation, then the general shards", () => {
+    const chief = generationFive({
+      "hector-shard": 3,
+      "hero-shard-chest-s5": 5,
+      "hero-shard-chest-s4": 50,
+      "mythic-general-hero-shard": 1,
+    });
+    const plan = runHeroPlan(chief, { hector: { star: 1, tier: 0 } });
+    const shardCheck = heroPlanChecks(plan, chief).find(
+      (check) => check.id === "mythic-general-hero-shard",
+    )!;
+
+    expect(shardUse(plan)).toEqual({
+      fromOwnHero: 3,
+      fromChests: 5,
+      fromGeneral: 2,
+      total: 10,
+    });
+    expect(shardCheck).toMatchObject({ available: 6, needed: 7 });
+    expect(shardCheck.detail).toContain("5 Hero Shard Chest S5");
   });
 });

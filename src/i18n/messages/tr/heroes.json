@@ -236,6 +236,7 @@
             "message": "{items}. Yıldız hedefini yükselt ya da beceri hedefini düşür."
         },
         "shardsUsed": "Kullanılan Shard: kahramandan {own}, genel {general}, toplam {total}. Kahraman önce kendi Shard'larını kullanır.",
+        "shardsUsedWithChests": "Kullanılan Shard: kahramandan {own}, sandıklardan {chests}, genel {general}, toplam {total}. Kahraman önce kendi Shard'larını, sonra kendi neslinin sandıklarını kullanır.",
         "result": {
             "title": "Sonuç, {steps} adım",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Eldeki miktar şunları içerir: {list}."
     }
 }

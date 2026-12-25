@@ -236,6 +236,7 @@
             "message": "{items}. Alza l'obiettivo delle stelle o abbassa quello delle abilità."
         },
         "shardsUsed": "Frammenti usati: {own} dell'eroe e {general} generali, {total} in tutto. Un eroe usa prima i propri frammenti.",
+        "shardsUsedWithChests": "Frammenti usati: {own} dell'eroe, {chests} dai forzieri e {general} generali, {total} in tutto. Un eroe usa prima i propri frammenti, poi i forzieri della sua generazione.",
         "result": {
             "title": "Risultato, {steps} passi",
             "widgets": "Widget",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Il disponibile include {list}."
     }
 }

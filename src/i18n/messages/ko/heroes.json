@@ -236,6 +236,7 @@
             "message": "{items}. 별 목표를 올리거나 스킬 목표를 낮추세요."
         },
         "shardsUsed": "사용한 조각: 영웅 고유 {own}개, 범용 {general}개, 총 {total}개. 영웅은 고유 조각을 먼저 써요.",
+        "shardsUsedWithChests": "사용한 조각: 영웅 고유 {own}개, 상자 {chests}개, 범용 {general}개, 총 {total}개. 영웅은 고유 조각을 먼저 쓰고, 그다음 같은 세대의 상자를 써요.",
         "result": {
             "title": "결과, {steps}단계",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "보유량에 {list}이(가) 포함돼요."
     }
 }

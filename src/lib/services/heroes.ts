@@ -12,6 +12,7 @@ import type {
   LuckyWheelPlan,
   Playthrough,
 } from "@/types/app";
+import { formatNumber } from "@/lib/format";
 import { furnace, FURNACE_ID } from "@/data/game/buildings";
 import {
   allHeroes,
@@ -560,6 +561,12 @@ export interface HeroPlanRow {
   luckyShards: number;
   /** Null while a part of the power of the hero is unknown. */
   powerGain: number | null;
+  /** The shards of the hero that the Hero Shard Chests of its generation cover. */
+  chestShards: number;
+  /** The puzzle pieces of the exclusive weapon that the chief holds for this hero. */
+  heroPieces: number;
+  /** The puzzle pieces that the Hero Widget Chests of its generation cover. */
+  chestWidgets: number;
 }
 
 export interface UnmetRequirement extends UnmetHeroSkillRequirement {
@@ -635,6 +642,87 @@ export const effectiveLuckyWheel = (
   return hero ? { ...wheel, heroId: hero.hero.id } : undefined;
 };
 
+const RARITY_ORDER: Hero["rarity"][] = ["Legendary", "Epic", "Rare"];
+
+export const shardChestItemId = (generation: number) =>
+  `hero-shard-chest-s${generation}`;
+export const widgetChestItemId = (generation: number) =>
+  `hero-widget-chest-s${generation}`;
+export const widgetPieceItemId = (heroId: string) =>
+  `${heroId}-widget-puzzle-piece`;
+
+const shardsShortOf = (
+  row: Pick<HeroPlanRow, "view" | "calculation" | "luckyShards">,
+) =>
+  Math.max(0, row.calculation.stars.shards - row.view.shards - row.luckyShards);
+
+/**
+ * The chests of a generation are one stock for all planned heroes of that generation. Each call
+ * takes from the stock of the generation, so a chest covers one hero only.
+ */
+const takeFromChests = (
+  stock: Map<number, number>,
+  generation: number,
+  wanted: number,
+) => {
+  const taken = Math.min(stock.get(generation) ?? 0, wanted);
+  stock.set(generation, (stock.get(generation) ?? 0) - taken);
+  return taken;
+};
+
+type BaseHeroPlanRow = Omit<
+  HeroPlanRow,
+  "chestShards" | "heroPieces" | "chestWidgets"
+>;
+
+const withChestSupply = (
+  chief: Playthrough,
+  baseRows: BaseHeroPlanRow[],
+): HeroPlanRow[] => {
+  const generations = [
+    ...new Set(baseRows.map((row) => row.view.hero.generation)),
+  ];
+  const stockOf = (itemId: (generation: number) => string) =>
+    new Map(
+      generations.map((generation) => [
+        generation,
+        ownedCount(chief, itemId(generation)),
+      ]),
+    );
+  const shardChests = stockOf(shardChestItemId);
+  const widgetChests = stockOf(widgetChestItemId);
+  const chestShards = new Map<string, number>();
+  RARITY_ORDER.forEach((rarity) =>
+    baseRows
+      .filter((row) => row.view.hero.rarity === rarity)
+      .forEach((row) =>
+        chestShards.set(
+          row.view.hero.id,
+          takeFromChests(
+            shardChests,
+            row.view.hero.generation,
+            shardsShortOf(row),
+          ),
+        ),
+      ),
+  );
+
+  return baseRows.map((row) => {
+    const { hero } = row.view;
+    const heroPieces = ownedCount(chief, widgetPieceItemId(hero.id));
+    const piecesShort = Math.max(
+      0,
+      row.calculation.widgets.widgets - heroPieces,
+    );
+    return {
+      ...row,
+      chestShards: chestShards.get(hero.id) ?? 0,
+      heroPieces,
+      chestWidgets: takeFromChests(widgetChests, hero.generation, piecesShort),
+    };
+  });
+};
+
 export const runHeroPlan = (
   chief: Playthrough,
   goals: Record<string, HeroGoal>,
@@ -643,7 +731,7 @@ export const runHeroPlan = (
   const views = new Map(
     buildHeroViews(chief).map((view) => [view.hero.id, view] as const),
   );
-  const rows = Object.entries(goals).flatMap(([heroId, goal]) => {
+  const baseRows = Object.entries(goals).flatMap(([heroId, goal]) => {
     const view = views.get(heroId);
     return view?.owned
       ? [
@@ -662,6 +750,7 @@ export const runHeroPlan = (
         ]
       : [];
   });
+  const rows = withChestSupply(chief, baseRows);
 
   const resources = new Map<string, number>();
   rows.forEach(({ calculation }) =>
@@ -717,26 +806,39 @@ export const runHeroPlan = (
 
 export interface ShardUse {
   fromOwnHero: number;
+  fromChests: number;
   fromGeneral: number;
   total: number;
 }
 
 /**
- * Each hero spends its own shards first. What it is still short comes from the general shards of
- * its rarity, which is what the stock check compares with the Resources page.
+ * Each hero spends its own shards first, then the Hero Shard Chests of its generation. What it is
+ * still short comes from the general shards of its rarity, which is what the stock check compares
+ * with the Resources page.
  */
 export const shardUse = (plan: HeroPlanResult): ShardUse => {
   const uses = plan.rows.map((row) => {
     const needed = row.calculation.stars.shards;
     const fromOwnHero = Math.min(needed, row.view.shards + row.luckyShards);
-    return { fromOwnHero, fromGeneral: needed - fromOwnHero };
+    const fromChests = row.chestShards;
+    return {
+      fromOwnHero,
+      fromChests,
+      fromGeneral: needed - fromOwnHero - fromChests,
+    };
   });
-  const fromOwnHero = uses.reduce((total, use) => total + use.fromOwnHero, 0);
-  const fromGeneral = uses.reduce((total, use) => total + use.fromGeneral, 0);
-  return { fromOwnHero, fromGeneral, total: fromOwnHero + fromGeneral };
+  const sumOf = (pick: (use: (typeof uses)[number]) => number) =>
+    uses.reduce((total, use) => total + pick(use), 0);
+  const fromOwnHero = sumOf((use) => use.fromOwnHero);
+  const fromChests = sumOf((use) => use.fromChests);
+  const fromGeneral = sumOf((use) => use.fromGeneral);
+  return {
+    fromOwnHero,
+    fromChests,
+    fromGeneral,
+    total: fromOwnHero + fromChests + fromGeneral,
+  };
 };
-
-const RARITY_ORDER: Hero["rarity"][] = ["Legendary", "Epic", "Rare"];
 
 /** The hero rarity whose general shard has this item id. */
 export const heroShardRarityOf = (itemId: string) =>
@@ -745,28 +847,66 @@ export const heroShardRarityOf = (itemId: string) =>
 const rarityShardName = (rarity: Hero["rarity"]) =>
   translator("heroes")(`service.generalShard.${rarity}`);
 
+/** The chests that cover part of a check, as "12 Hero Shard Chest S5, 3 Hero Shard Chest S6". */
+const chestList = (
+  rows: HeroPlanRow[],
+  chestOf: (row: HeroPlanRow) => number,
+  itemIdOf: (generation: number) => string,
+) => {
+  const byGeneration = new Map<number, number>();
+  rows.forEach((row) =>
+    byGeneration.set(
+      row.view.hero.generation,
+      (byGeneration.get(row.view.hero.generation) ?? 0) + chestOf(row),
+    ),
+  );
+  return [...byGeneration.entries()]
+    .filter(([, count]) => count > 0)
+    .sort(([a], [b]) => a - b)
+    .map(
+      ([generation, count]) =>
+        `${formatNumber(count)} ${findItem(itemIdOf(generation))?.name ?? itemIdOf(generation)}`,
+    )
+    .join(", ");
+};
+
+const chestDetail = (list: string) =>
+  list ? translator("heroes")("service.chestDetail", { list }) : undefined;
+
 export const heroPlanChecks = (
   plan: HeroPlanResult,
   chief: Playthrough,
 ): StockCheck[] => {
   const shardChecks = RARITY_ORDER.map((rarity) => {
     const rows = plan.rows.filter((row) => row.view.hero.rarity === rarity);
-    const needed = rows.reduce(
-      (total, row) =>
-        total +
-        Math.max(
-          0,
-          row.calculation.stars.shards - row.view.shards - row.luckyShards,
-        ),
-      0,
-    );
+    const needed = rows.reduce((total, row) => total + shardsShortOf(row), 0);
+    const fromChests = rows.reduce((total, row) => total + row.chestShards, 0);
     return {
       id: generalShardItemId(rarity),
       name: rarityShardName(rarity),
-      available: ownedCount(chief, generalShardItemId(rarity)),
+      available: ownedCount(chief, generalShardItemId(rarity)) + fromChests,
       needed,
+      detail: chestDetail(
+        chestList(rows, (row) => row.chestShards, shardChestItemId),
+      ),
     };
   }).filter((check) => check.needed > 0);
+
+  const widgetChecks = plan.rows
+    .filter((row) => row.calculation.widgets.widgets > 0)
+    .map((row) => {
+      const { hero } = row.view;
+      const itemId = widgetPieceItemId(hero.id);
+      return {
+        id: itemId,
+        name: findItem(itemId)?.name ?? itemId,
+        available: row.heroPieces + row.chestWidgets,
+        needed: row.calculation.widgets.widgets,
+        detail: chestDetail(
+          chestList([row], (item) => item.chestWidgets, widgetChestItemId),
+        ),
+      };
+    });
 
   const manualChecks = [...plan.resources.entries()]
     .filter(([itemId]) => itemId.endsWith("-skill-manual"))
@@ -789,7 +929,7 @@ export const heroPlanChecks = (
         ]
       : [];
 
-  return [...shardChecks, ...manualChecks, ...gemChecks];
+  return [...shardChecks, ...widgetChecks, ...manualChecks, ...gemChecks];
 };
 
 export type HeroChange =

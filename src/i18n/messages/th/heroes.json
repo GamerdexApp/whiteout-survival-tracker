@@ -236,6 +236,7 @@
             "message": "{items} เพิ่มเป้าหมายดาวหรือลดเป้าหมายทักษะ"
         },
         "shardsUsed": "เศษที่ใช้: {own} จากฮีโร่และ {general} เศษทั่วไป รวม {total} ฮีโร่ใช้เศษของตัวเองก่อน",
+        "shardsUsedWithChests": "เศษที่ใช้: {own} จากฮีโร่ {chests} จากหีบ และ {general} เศษทั่วไป รวม {total} ฮีโร่ใช้เศษของตัวเองก่อน แล้วจึงใช้หีบของเจเนอเรชันนั้น",
         "result": {
             "title": "ผลลัพธ์ {steps} ขั้นตอน",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "จำนวนที่มีรวม {list}"
     }
 }

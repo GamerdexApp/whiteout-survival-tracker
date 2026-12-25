@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Heroes: Jordan, Nikola and Aisha, the Generation 18 heroes, with their stats, skills, exclusive weapons and shard sources. The unlocked hero generation goes up to 18 in the chief dialog and in backup files
 - Daybreak Island: the Lumber Camp card shows its icon, and a Timbermill card sits between the Lumber Camp and the Tree of Life. It has the icon, an owned switch, the Life Essence per hour for each worker and the capacity
+- Heroes: the Do you have enough check in the Hero plan counts the Hero Shard Chests and the Hero Widget Chests of each generation, and the weapon puzzle pieces of each hero. A hero uses its own shards and pieces first. The chests of a generation are one stock for every planned hero of that generation, and each shard and widget chest counts as one. A weapon with levels in the plan gets its own row with the pieces you hold
 - Troops: each tier on the Troops page shows its troop icon next to the tier name, and the icon is dimmed while the tier is locked
 - Resources: the Pet tab of All items has an Any pet chest card. It shows the Taming Manuals, Energizing Potions and Strengthening Serums you would get if every Pet Advancement Materials Custom Chest you own were opened as that reward
 - Resources: the Backpack section of Core Resources has a 100 pack for every resource, normal and Secured, so each of the eight rows runs from 100 to 1M. Before, only Coal and Iron had a 100 pack, and not in the Secured rows

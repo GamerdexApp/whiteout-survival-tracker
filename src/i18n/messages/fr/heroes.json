@@ -236,6 +236,7 @@
             "message": "{items}. Augmentez l'objectif d'étoile ou baissez l'objectif de compétence."
         },
         "shardsUsed": "Fragments utilisés : {own} du héros et {general} généraux, {total} au total. Un héros utilise d'abord ses propres fragments.",
+        "shardsUsedWithChests": "Fragments utilisés : {own} du héros, {chests} des coffres et {general} généraux, {total} au total. Un héros utilise d'abord ses propres fragments, puis les coffres de sa génération.",
         "result": {
             "title": "Résultat, {steps} étapes",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Le disponible comprend {list}."
     }
 }

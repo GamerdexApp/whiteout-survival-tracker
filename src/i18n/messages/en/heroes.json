@@ -236,6 +236,7 @@
             "message": "{items}. Raise the star goal or lower the skill goal."
         },
         "shardsUsed": "Shards used: {own} from the hero and {general} general, {total} in all. A hero uses its own shards first.",
+        "shardsUsedWithChests": "Shards used: {own} from the hero, {chests} from shard chests and {general} general, {total} in all. A hero uses its own shards first, then the chests of its generation.",
         "result": {
             "title": "Result, {steps} steps",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Available includes {list}."
     }
 }

@@ -236,6 +236,7 @@
             "message": "{items}. Повысьте цель по звезде или понизьте цель по навыку."
         },
         "shardsUsed": "Использовано осколков: {own} своих и {general} общих, всего {total}. Герой сначала тратит свои осколки.",
+        "shardsUsedWithChests": "Использовано осколков: {own} своих, {chests} из сундуков и {general} общих, всего {total}. Герой сначала тратит свои осколки, затем сундуки своего поколения.",
         "result": {
             "title": "Итог, шагов: {steps}",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "В наличии учтено: {list}."
     }
 }

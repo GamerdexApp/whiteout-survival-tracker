@@ -236,6 +236,7 @@
             "message": "{items}. ارفع هدف النجمة أو اخفض هدف المهارة."
         },
         "shardsUsed": "الشظايا المستخدمة: {own} من البطل و{general} عامة، بإجمالي {total}. يستخدم البطل شظاياه الخاصة أولًا.",
+        "shardsUsedWithChests": "الشظايا المستخدمة: {own} من البطل و{chests} من الصناديق و{general} عامة، بإجمالي {total}. يستخدم البطل شظاياه الخاصة أولًا، ثم صناديق جيله.",
         "result": {
             "title": "النتيجة، {steps} خطوات",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "المتاح يشمل {list}."
     }
 }

@@ -236,6 +236,7 @@
             "message": "{items}。星の目標を上げるか、スキルの目標を下げてください。"
         },
         "shardsUsed": "使用するシャード: ヒーロー専用{own}、汎用{general}、合計{total}。ヒーロー専用のシャードが先に使われます。",
+        "shardsUsedWithChests": "使用するシャード: ヒーロー専用{own}、宝箱{chests}、汎用{general}、合計{total}。ヒーロー専用のシャード、同じ世代の宝箱の順に使われます。",
         "result": {
             "title": "結果、{steps}ステップ",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "所持数には{list}が含まれます。"
     }
 }

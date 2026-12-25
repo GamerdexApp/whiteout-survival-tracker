@@ -353,8 +353,9 @@ function ShardsUsed({ plan }: { plan: HeroPlanResult }) {
 
 	return (
 		<p className="text-muted">
-			{t("shardsUsed", {
+			{t(use.fromChests > 0 ? "shardsUsedWithChests" : "shardsUsed", {
 				own: formatNumber(use.fromOwnHero),
+				chests: formatNumber(use.fromChests),
 				general: formatNumber(use.fromGeneral),
 				total: formatNumber(use.total),
 			})}

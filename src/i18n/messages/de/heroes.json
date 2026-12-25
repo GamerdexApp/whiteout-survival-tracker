@@ -236,6 +236,7 @@
             "message": "{items}. Erhöhe das Sternziel oder senke das Fähigkeitsziel."
         },
         "shardsUsed": "Genutzte Splitter: {own} vom Helden und {general} allgemeine, {total} insgesamt. Ein Held nutzt zuerst seine eigenen Splitter.",
+        "shardsUsedWithChests": "Genutzte Splitter: {own} vom Helden, {chests} aus Truhen und {general} allgemeine, {total} insgesamt. Ein Held nutzt zuerst seine eigenen Splitter, dann die Truhen seiner Generation.",
         "result": {
             "title": "Ergebnis, {steps} Schritte",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Verfügbar enthält {list}."
     }
 }

@@ -236,6 +236,7 @@
             "message": "{items}. Sube el objetivo de estrella o baja el de habilidad."
         },
         "shardsUsed": "Fragmentos usados: {own} del héroe y {general} generales, {total} en total. Un héroe usa primero sus propios fragmentos.",
+        "shardsUsedWithChests": "Fragmentos usados: {own} del héroe, {chests} de cofres y {general} generales, {total} en total. Un héroe usa primero sus propios fragmentos y después los cofres de su generación.",
         "result": {
             "title": "Resultado, {steps} pasos",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "Lo disponible incluye {list}."
     }
 }

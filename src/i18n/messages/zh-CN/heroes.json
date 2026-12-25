@@ -236,6 +236,7 @@
             "message": "{items}。请提高星级目标，或降低技能目标。"
         },
         "shardsUsed": "已用碎片：英雄自身{own}，通用{general}，共{total}。英雄会先用自己的碎片。",
+        "shardsUsedWithChests": "已用碎片：英雄自身{own}，宝箱{chests}，通用{general}，共{total}。英雄会先用自己的碎片，再用所属世代的宝箱。",
         "result": {
             "title": "结果，{steps}步",
             "widgets": "Widgets",
@@ -285,6 +286,7 @@
             "Legendary": "Mythic General Hero Shard",
             "Epic": "Epic General Hero Shard",
             "Rare": "Rare General Hero Shard"
-        }
+        },
+        "chestDetail": "可用数量包含{list}。"
     }
 }
