@@ -23,7 +23,7 @@ export function ResourcesView({ chief }: { chief: Playthrough }) {
 				title={t("title")}
 				subline={
 					tabId === "core"
-						? tv("coreSubline", { chief: chief.name })
+						? tv("coreSubline")
 						: tv("subline", {
 								items: formatNumber(allItems.length),
 								categories: formatNumber(itemCategories.length),
