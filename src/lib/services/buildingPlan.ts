@@ -2,6 +2,7 @@ import { calculateBuildings } from "whiteout-survival-data";
 import type { BuildingCalculation, BuildingStep } from "whiteout-survival-data";
 import type { Appointment, Playthrough } from "@/types/app";
 import { findBuildingById, levelledBuildings } from "@/data/game/buildings";
+import { DOUBLE_TIME } from "@/data/game/chiefOrders";
 import {
   buildView,
   knownLabel,
@@ -15,7 +16,8 @@ export const APPOINTMENT_PERCENT: Record<Appointment, number> = {
   supreme: 15,
 };
 
-export const DOUBLE_TIME_PERCENT = 20;
+export const DOUBLE_TIME_PERCENT = DOUBLE_TIME.percent;
+export const DOUBLE_TIME_MINUTES = DOUBLE_TIME.windowMinutes;
 
 export interface PlanRow {
   id: string;

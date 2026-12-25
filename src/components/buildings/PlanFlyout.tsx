@@ -14,6 +14,7 @@ import {
 	APPOINTMENT_PERCENT,
 	constructionSpeedPercent,
 	defaultPlanControls,
+	DOUBLE_TIME_MINUTES,
 	DOUBLE_TIME_PERCENT,
 	groupSteps,
 	initialPlanRows,
@@ -379,9 +380,9 @@ export function ConstructionSpeedControls({
 			</PanelRow>
 			<PanelRow
 				label={t("chiefOrder")}
-				note={t.rich("chiefOrderNote", {
-					strong,
+				note={t("chiefOrderNote", {
 					percent: formatNumber(DOUBLE_TIME_PERCENT),
+					minutes: formatNumber(DOUBLE_TIME_MINUTES),
 				})}
 			>
 				<Switch

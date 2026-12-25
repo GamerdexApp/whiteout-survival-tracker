@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Playthrough } from "@/types/app";
-import { initialPlanRows, rowFor } from "@/service/buildingPlan";
+import {
+  DOUBLE_TIME_MINUTES,
+  DOUBLE_TIME_PERCENT,
+  initialPlanRows,
+  rowFor,
+} from "@/service/buildingPlan";
 import { buildView } from "@/service/buildings";
 import { findBuildingById, levelledBuildings } from "@/data/game/buildings";
 import { veteranChief } from "./fixtures";
@@ -68,5 +73,12 @@ describe("plan rows from the goals on the Buildings page", () => {
     expect(
       levelledBuildings.every((building) => building.levels.length > 1),
     ).toBe(true);
+  });
+});
+
+describe("Double Time", () => {
+  it("takes the percent and the window of the chief order from the package", () => {
+    expect(DOUBLE_TIME_PERCENT).toBe(20);
+    expect(DOUBLE_TIME_MINUTES).toBe(5);
   });
 });

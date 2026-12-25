@@ -249,7 +249,7 @@
             "petSkill": "宠物技能 Builder's Aide",
             "petSkillNote": "百分比取自宠物页面中 Cave Hyena 的当前等级。",
             "chiefOrder": "领主命令 Double Time",
-            "chiefOrderNote": "<strong>估算：</strong>5 分钟内增加{percent}% 建造速度。数据包没有领主命令的数据，因此数值由应用填入，并应用于全部时间。",
+            "chiefOrderNote": "对在使用 Double Time 后 {minutes} 分钟内开始的升级增加{percent}% 建造速度。计划会将其应用于全部建造时间。",
             "total": "建造速度合计",
             "petSkillNoteLocked": "宠物页面中尚未解锁 Cave Hyena，因此该技能不提供加成。请在那里解锁后再开启。"
         },
