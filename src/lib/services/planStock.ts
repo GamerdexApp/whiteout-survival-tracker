@@ -7,7 +7,7 @@ import type { Playthrough } from "@/types/app";
 import { findItem, RESOURCE_ITEM_IDS } from "@/data/game/items";
 import { researchSpeedBonusPercent } from "./bonuses";
 import { initialPlanRows, runPlan } from "./buildingPlan";
-import { BASE_RESOURCE_IDS } from "./coreResources";
+import { BASE_RESOURCE_IDS, isBaseResource } from "./coreResources";
 import type { BaseResourceId } from "./coreResources";
 import {
   constructionSpeedupMinutes,
@@ -34,9 +34,6 @@ export interface StockCheck {
 
 export const stockShortBy = (check: StockCheck) =>
   Math.max(0, check.needed - check.available);
-
-const isBaseResource = (itemId: string): itemId is BaseResourceId =>
-  (BASE_RESOURCE_IDS as readonly string[]).includes(itemId);
 
 const stockDetailOf = (stock: ResourceStock) => {
   const t = translator("resources");

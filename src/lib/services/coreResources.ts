@@ -11,6 +11,9 @@ export const FIRE_CRYSTAL_ITEM_IDS = [
 
 export type BaseResourceId = (typeof BASE_RESOURCE_IDS)[number];
 
+export const isBaseResource = (itemId: string): itemId is BaseResourceId =>
+  (BASE_RESOURCE_IDS as readonly string[]).includes(itemId);
+
 export interface PackCell {
   itemId: string;
   size: number;

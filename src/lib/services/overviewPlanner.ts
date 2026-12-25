@@ -11,6 +11,7 @@ import {
   runItemPlan,
 } from "./chiefGear";
 import type { LadderItem } from "./chiefGear";
+import { BASE_RESOURCE_IDS, isBaseResource } from "./coreResources";
 import { initialHeroGoals, runHeroPlan } from "./heroes";
 import { ownedCount } from "./inventory";
 import { initialPetGoals, runPetPlan } from "./pets";
@@ -19,6 +20,7 @@ import {
   initialResearchRows,
   runResearchPlan,
 } from "./researchPlan";
+import { resourceStocks } from "./resourceTotals";
 import { draftOfSavedPlan, runTroopsPlan } from "./troopsPlan";
 
 export const PLANNER_ITEM_IDS = [
@@ -163,12 +165,20 @@ const byShortThenNeed = (a: ShortageRow, b: ShortageRow) =>
 
 export const plannerSummaryOf = (chief: Playthrough): PlannerSummary => {
   const costs = planCostsOf(chief);
-  const rows = PLANNER_ITEM_IDS.map((itemId): ShortageRow => {
-    const need = costs
+  const needOf = (itemId: string) =>
+    costs
       .flatMap((cost) => cost.materials)
       .filter((material) => material.itemId === itemId)
       .reduce((sum, material) => sum + material.amount, 0);
-    const have = ownedCount(chief, itemId);
+  const stocks = resourceStocks(
+    chief,
+    Object.fromEntries(BASE_RESOURCE_IDS.map((id) => [id, needOf(id)])),
+  );
+  const rows = PLANNER_ITEM_IDS.map((itemId): ShortageRow => {
+    const need = needOf(itemId);
+    const have = isBaseResource(itemId)
+      ? stocks[itemId].available
+      : ownedCount(chief, itemId);
     return {
       itemId,
       name: findItem(itemId)?.name ?? itemId,
