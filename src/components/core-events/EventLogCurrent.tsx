@@ -12,6 +12,7 @@ import {
 	dayOpensLater,
 	eventDatesOf,
 	eventDaysOf,
+	hasAllianceRank,
 	isBattleDay,
 	lockedTotalOf,
 	logOf,
@@ -26,7 +27,7 @@ import { Button } from "@/comps/ui/Button";
 import { Card } from "@/comps/ui/Card";
 import { Field } from "@/comps/ui/Field";
 import { Input } from "@/comps/ui/Input";
-import { DAY_ROW_COLUMNS, EventLogDayRow, ResultField } from "./EventLogDayRow";
+import { dayRowColumns, EventLogDayRow, ResultField } from "./EventLogDayRow";
 
 const MAX_RANK = 9_999_999;
 
@@ -42,6 +43,7 @@ export function EventLogCurrent({ chief, event, onChange }: EventLogCurrentProps
 	const log = logOf(chief, event);
 	const plan = useMemo(() => calculateEvent(chief, event), [chief, event]);
 	const days = eventDaysOf(event, chief);
+	const withAlliance = hasAllianceRank(event);
 	const preparationDays = overallDaysOf(event, chief);
 	const battleDay = days.find((day) => isBattleDay(event, day.id));
 	const daysTitle =
@@ -60,6 +62,8 @@ export function EventLogCurrent({ chief, event, onChange }: EventLogCurrentProps
 				planTotal={plan.days.find((day) => day.id === dayId)?.total ?? 0}
 				result={log.days?.[dayId] ?? {}}
 				opensLater={dayOpensLater(chief, event, dayId, now)}
+				withAlliance={withAlliance}
+				withPlan={event !== "king"}
 				onChange={(patch: Partial<EventDayResultState>) =>
 					onChange((current) => withDayResult(current, event, dayId, patch))
 				}
@@ -74,6 +78,7 @@ export function EventLogCurrent({ chief, event, onChange }: EventLogCurrentProps
 				<ResultsHeader
 					title={daysTitle}
 					hint={event === "svs" ? t("cards.rankHint") : undefined}
+					withAlliance={withAlliance}
 				/>
 				<div className="divide-line divide-y-[1.5px]">
 					{preparationDays.map((day) => rowOf(day.id))}
@@ -81,7 +86,11 @@ export function EventLogCurrent({ chief, event, onChange }: EventLogCurrentProps
 			</Card>
 			{battleDay && (
 				<Card className="flex flex-col p-4">
-					<ResultsHeader title={t("cards.battleTitle")} hint={t("cards.battleNote")} />
+					<ResultsHeader
+						title={t("cards.battleTitle")}
+						hint={t("cards.battleNote")}
+						withAlliance={withAlliance}
+					/>
 					{rowOf(battleDay.id)}
 				</Card>
 			)}
@@ -90,7 +99,15 @@ export function EventLogCurrent({ chief, event, onChange }: EventLogCurrentProps
 	);
 }
 
-function ResultsHeader({ title, hint }: { title: string; hint?: string }) {
+function ResultsHeader({
+	title,
+	hint,
+	withAlliance,
+}: {
+	title: string;
+	hint?: string;
+	withAlliance: boolean;
+}) {
 	const t = useTranslations("eventLog.results");
 
 	return (
@@ -101,12 +118,12 @@ function ResultsHeader({ title, hint }: { title: string; hint?: string }) {
 			</div>
 			<div
 				aria-hidden="true"
-				className={`text-muted mt-2 hidden font-mono text-[11px] tracking-[0.08em] uppercase lg:grid lg:gap-3 ${DAY_ROW_COLUMNS}`}
+				className={`text-muted mt-2 hidden font-mono text-[11px] tracking-[0.08em] uppercase lg:grid lg:gap-3 ${dayRowColumns(withAlliance)}`}
 			>
 				<span />
 				<span className="text-end">{t("score")}</span>
 				<span className="text-end">{t("rank")}</span>
-				<span className="text-end">{t("alliance")}</span>
+				{withAlliance && <span className="text-end">{t("alliance")}</span>}
 				<span />
 			</div>
 		</div>
@@ -160,6 +177,7 @@ function OverallCard({ chief, event, onChange }: EventLogCurrentProps) {
 	const tr = useTranslations("eventLog.results");
 	const overall = logOf(chief, event).overall ?? {};
 	const locked = overall.locked === true;
+	const withAlliance = hasAllianceRank(event);
 	const totalLabel =
 		event === "svs" ? t("svsTotal") : event === "hall" ? t("stagesTotal") : t("daysTotal");
 
@@ -188,7 +206,7 @@ function OverallCard({ chief, event, onChange }: EventLogCurrentProps) {
 					</Button>
 				)}
 			</div>
-			<div className="grid grid-cols-2 gap-3">
+			<div className={`grid gap-3 ${withAlliance ? "grid-cols-2" : "grid-cols-1"}`}>
 				<div className="flex flex-col gap-1.5">
 					<span className="font-medium">{t("rank")}</span>
 					<ResultField
@@ -202,19 +220,21 @@ function OverallCard({ chief, event, onChange }: EventLogCurrentProps) {
 						onCommit={(rank) => changeOverall({ rank })}
 					/>
 				</div>
-				<div className="flex flex-col gap-1.5">
-					<span className="font-medium">{t("alliance")}</span>
-					<ResultField
-						label=""
-						ariaLabel={t("alliance")}
-						placeholder={tr("rank")}
-						max={MAX_RANK}
-						value={overall.allianceRank}
-						disabled={false}
-						locked={locked}
-						onCommit={(allianceRank) => changeOverall({ allianceRank })}
-					/>
-				</div>
+				{withAlliance && (
+					<div className="flex flex-col gap-1.5">
+						<span className="font-medium">{t("alliance")}</span>
+						<ResultField
+							label=""
+							ariaLabel={t("alliance")}
+							placeholder={tr("rank")}
+							max={MAX_RANK}
+							value={overall.allianceRank}
+							disabled={false}
+							locked={locked}
+							onCommit={(allianceRank) => changeOverall({ allianceRank })}
+						/>
+					</div>
+				)}
 			</div>
 			<div className="border-line flex items-baseline justify-between gap-3 border-t-[1.5px] pt-3">
 				<span>{totalLabel}</span>

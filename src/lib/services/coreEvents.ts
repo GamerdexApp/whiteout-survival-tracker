@@ -84,6 +84,9 @@ export const eventDaysOf = (
       : {}),
   })) as EventDay[];
 
+/** King of Icefield scores players alone, so it has no alliance rank. */
+export const hasAllianceRank = (event: CoreEventId) => event !== "king";
+
 export const isBattleDay = (event: CoreEventId, dayId: string) =>
   event === "svs" && dayId === SVS_BATTLE_DAY_ID;
 
@@ -115,11 +118,15 @@ export const scoringRowsOf = (
     itemId: row.itemId,
   }));
 
+/** The note of a day from the package. King of Icefield shows none. */
 export const dayNoteOf = (
   event: CoreEventId,
   dayId: string,
   chief: Playthrough,
-) => gameDaysOf(event, chief).find((day) => day.day === dayId)?.note;
+) =>
+  event === "king"
+    ? undefined
+    : gameDaysOf(event, chief).find((day) => day.day === dayId)?.note;
 
 // ---------- Counts: typed by the chief plus counts exported from plans ----------
 
@@ -295,7 +302,7 @@ export const calculateEvent = (
     );
     return {
       days: result.days.map(toDay),
-      event: result.event,
+      event: result.preparation,
       bonusPercent: result.valeriaBonusPercent,
       preparation: result.preparation,
       battle: result.battle,

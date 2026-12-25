@@ -5,7 +5,13 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CoreEventId, EventHistoryEntry, Playthrough } from "@/types/app";
 import { formatNumber, formatShortDate } from "@/lib/format";
-import { dayLabelOf, eventDaysOf, historyOf, isBattleDay } from "@/service/coreEvents";
+import {
+	dayLabelOf,
+	eventDaysOf,
+	hasAllianceRank,
+	historyOf,
+	isBattleDay,
+} from "@/service/coreEvents";
 import { formatTypedDate } from "@/service/eventLogView";
 import { Button } from "@/comps/ui/Button";
 import { Card } from "@/comps/ui/Card";
@@ -64,6 +70,7 @@ function HistoryCard({ chief, event, entry, onRemove }: HistoryCardProps) {
 	const days = eventDaysOf(event, chief);
 	const preparationDays = days.filter((day) => !isBattleDay(event, day.id));
 	const battleDay = days.find((day) => isBattleDay(event, day.id));
+	const withAlliance = hasAllianceRank(event);
 	const tc = useTranslations("eventLog");
 	const eventName = tc(`eventShort.${event}`);
 	const title =
@@ -83,7 +90,7 @@ function HistoryCard({ chief, event, entry, onRemove }: HistoryCardProps) {
 					{t("ended", { date: formatShortDate(entry.endedAt) })}
 				</span>
 			</div>
-			<dl className="grid grid-cols-3 gap-3">
+			<dl className={`grid gap-3 ${withAlliance ? "grid-cols-3" : "grid-cols-2"}`}>
 				<Stat label={event === "svs" ? t("svsTotal") : t("total")} mono>
 					{formatNumber(entry.totalScore)}
 				</Stat>
@@ -92,15 +99,17 @@ function HistoryCard({ chief, event, entry, onRemove }: HistoryCardProps) {
 						? t("notSet")
 						: formatNumber(entry.overall.rank)}
 				</Stat>
-				<Stat label={t("allianceRank")} mono={entry.overall.allianceRank !== undefined}>
-					{entry.overall.allianceRank === undefined
-						? t("notSet")
-						: formatNumber(entry.overall.allianceRank)}
-				</Stat>
+				{withAlliance && (
+					<Stat label={t("allianceRank")} mono={entry.overall.allianceRank !== undefined}>
+						{entry.overall.allianceRank === undefined
+							? t("notSet")
+							: formatNumber(entry.overall.allianceRank)}
+					</Stat>
+				)}
 			</dl>
 			{expanded && (
 				<div className="flex flex-col">
-					<HistoryColumns />
+					<HistoryColumns withAlliance={withAlliance} />
 					<div className="divide-line divide-y-[1.5px]">
 						{preparationDays.map((day) => (
 							<HistoryDayRow
@@ -108,6 +117,7 @@ function HistoryCard({ chief, event, entry, onRemove }: HistoryCardProps) {
 								name={dayLabelOf(event, day.id)}
 								entry={entry}
 								dayId={day.id}
+								withAlliance={withAlliance}
 							/>
 						))}
 					</div>
@@ -118,6 +128,7 @@ function HistoryCard({ chief, event, entry, onRemove }: HistoryCardProps) {
 								name={dayLabelOf(event, battleDay.id)}
 								entry={entry}
 								dayId={battleDay.id}
+								withAlliance={withAlliance}
 							/>
 						</div>
 					)}
@@ -148,10 +159,12 @@ function HistoryDayRow({
 	name,
 	entry,
 	dayId,
+	withAlliance,
 }: {
 	name: string;
 	entry: EventHistoryEntry;
 	dayId: string;
+	withAlliance: boolean;
 }) {
 	const t = useTranslations("eventLog");
 	const result = entry.days[dayId];
@@ -159,27 +172,34 @@ function HistoryDayRow({
 		value === undefined ? t("history.noValue") : formatNumber(value);
 
 	return (
-		<div className="grid grid-cols-[minmax(0,1fr)_auto_3.5rem_3.5rem] items-center gap-3 py-2.5">
+		<div className={`grid items-center gap-3 py-2.5 ${historyColumns(withAlliance)}`}>
 			<span>{name}</span>
 			<span className="text-end font-mono">{text(result?.score)}</span>
 			<span className="text-end font-mono">{text(result?.rank)}</span>
-			<span className="text-end font-mono">{text(result?.allianceRank)}</span>
+			{withAlliance && (
+				<span className="text-end font-mono">{text(result?.allianceRank)}</span>
+			)}
 		</div>
 	);
 }
 
-function HistoryColumns() {
+const historyColumns = (withAlliance: boolean) =>
+	withAlliance
+		? "grid-cols-[minmax(0,1fr)_auto_3.5rem_3.5rem]"
+		: "grid-cols-[minmax(0,1fr)_auto_3.5rem]";
+
+function HistoryColumns({ withAlliance }: { withAlliance: boolean }) {
 	const t = useTranslations("eventLog.results");
 
 	return (
 		<div
 			aria-hidden="true"
-			className="text-muted grid grid-cols-[minmax(0,1fr)_auto_3.5rem_3.5rem] gap-3 pb-1 font-mono text-[11px] tracking-[0.08em] uppercase"
+			className={`text-muted grid gap-3 pb-1 font-mono text-[11px] tracking-[0.08em] uppercase ${historyColumns(withAlliance)}`}
 		>
 			<span />
 			<span className="text-end">{t("score")}</span>
 			<span className="text-end">{t("rank")}</span>
-			<span className="text-end">{t("allianceShort")}</span>
+			{withAlliance && <span className="text-end">{t("allianceShort")}</span>}
 		</div>
 	);
 }

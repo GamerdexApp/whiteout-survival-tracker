@@ -7,6 +7,7 @@ import { useNow } from "@/lib/hooks/useNow";
 import {
 	dayLabelOf,
 	eventDatesOf,
+	hasAllianceRank,
 	lockedTotalOf,
 	logOf,
 	unlockedDaysOf,
@@ -33,7 +34,9 @@ export function EndEventFlyout({ open, chief, event, onCancel, onConfirm }: EndE
 	const { start, end } = eventDatesOf(chief, event, now);
 	const eventName = t(`eventShort.${event}`);
 	const unlocked = unlockedDaysOf(chief, event);
-	const hasRanks = log.overall?.rank !== undefined || log.overall?.allianceRank !== undefined;
+	const hasRanks =
+		log.overall?.rank !== undefined ||
+		(hasAllianceRank(event) && log.overall?.allianceRank !== undefined);
 	const lockedTotal = { total: formatNumber(lockedTotalOf(chief, event)) };
 	const lockedTotalText =
 		event === "svs"

@@ -18,12 +18,15 @@ export function TotalCard({ event, dayId, result }: ResultCardProps) {
 	const isHall = event === "hall";
 	const dayResult = result.days.find((day) => day.id === dayId);
 	const score = isHall && dayResult ? dayResult : result.event;
+	const totalTitle = isHall
+		? t("totalTitleHall")
+		: event === "svs"
+			? t("totalTitleSvs")
+			: t("totalTitle");
 
 	return (
 		<Card className="flex flex-col gap-3 p-4">
-			<SectionLabel className="text-muted">
-				{isHall ? t("totalTitleHall") : t("totalTitle")}
-			</SectionLabel>
+			<SectionLabel className="text-muted">{totalTitle}</SectionLabel>
 			<span className="font-mono text-3xl font-semibold">{formatNumber(score.total)}</span>
 			<span className="text-muted">
 				{t("baseBonus", {

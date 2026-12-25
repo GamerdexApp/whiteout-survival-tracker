@@ -12,13 +12,18 @@ import { Input } from "@/comps/ui/Input";
 const MAX_SCORE = 999_999_999_999;
 const MAX_RANK = 9_999_999;
 
-export const DAY_ROW_COLUMNS = "lg:grid-cols-[minmax(0,1fr)_8rem_5rem_5rem_6.5rem]";
+export const dayRowColumns = (withAlliance: boolean) =>
+	withAlliance
+		? "lg:grid-cols-[minmax(0,1fr)_8rem_5rem_5rem_6.5rem]"
+		: "lg:grid-cols-[minmax(0,1fr)_8rem_5rem_6.5rem]";
 
 interface EventLogDayRowProps {
 	name: string;
 	planTotal: number;
 	result: EventDayResultState;
 	opensLater: boolean;
+	withAlliance: boolean;
+	withPlan: boolean;
 	onChange: (patch: Partial<EventDayResultState>) => void;
 }
 
@@ -27,6 +32,8 @@ export function EventLogDayRow({
 	planTotal,
 	result,
 	opensLater,
+	withAlliance,
+	withPlan,
 	onChange,
 }: EventLogDayRowProps) {
 	const t = useTranslations("eventLog.results");
@@ -34,18 +41,22 @@ export function EventLogDayRow({
 
 	return (
 		<div
-			className={`flex flex-col gap-3 py-4 lg:grid lg:items-center lg:gap-3 ${DAY_ROW_COLUMNS}`}
+			className={`flex flex-col gap-3 py-4 lg:grid lg:items-center lg:gap-3 ${dayRowColumns(withAlliance)}`}
 		>
 			<div className="flex items-start justify-between gap-3 lg:contents">
 				<div className="flex min-w-0 flex-col gap-0.5">
 					<span className="font-semibold">{name}</span>
-					<span className="text-muted font-mono text-xs">
-						{opensLater
-							? t("notStarted")
-							: t("plan", { total: formatNumber(planTotal) })}
-					</span>
+					{withPlan && (
+						<span className="text-muted font-mono text-xs">
+							{opensLater
+								? t("notStarted")
+								: t("plan", { total: formatNumber(planTotal) })}
+						</span>
+					)}
 				</div>
-				<div className="flex flex-col items-end gap-1 lg:col-start-5 lg:row-start-1">
+				<div
+					className={`flex flex-col items-end gap-1 lg:row-start-1 ${withAlliance ? "lg:col-start-5" : "lg:col-start-4"}`}
+				>
 					{opensLater ? (
 						<span className="text-muted">{t("opensLater")}</span>
 					) : locked ? (
@@ -71,7 +82,9 @@ export function EventLogDayRow({
 					)}
 				</div>
 			</div>
-			<div className="grid grid-cols-3 gap-3 lg:contents">
+			<div
+				className={`grid gap-3 lg:contents ${withAlliance ? "grid-cols-3" : "grid-cols-2"}`}
+			>
 				<ResultField
 					label={t("score")}
 					ariaLabel={t("scoreOf", { day: name })}
@@ -92,16 +105,18 @@ export function EventLogDayRow({
 					locked={locked}
 					onCommit={(rank) => onChange({ rank })}
 				/>
-				<ResultField
-					label={t("alliance")}
-					ariaLabel={t("allianceOf", { day: name })}
-					placeholder={t("allianceShort")}
-					max={MAX_RANK}
-					value={result.allianceRank}
-					disabled={opensLater}
-					locked={locked}
-					onCommit={(allianceRank) => onChange({ allianceRank })}
-				/>
+				{withAlliance && (
+					<ResultField
+						label={t("alliance")}
+						ariaLabel={t("allianceOf", { day: name })}
+						placeholder={t("allianceShort")}
+						max={MAX_RANK}
+						value={result.allianceRank}
+						disabled={opensLater}
+						locked={locked}
+						onCommit={(allianceRank) => onChange({ allianceRank })}
+					/>
+				)}
 			</div>
 		</div>
 	);
