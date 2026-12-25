@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "计划",
-        "autoSaveHint": "每次更改都会立即保存。加减按钮按数据包顺序每次移动一行。",
         "scoreToGain": "还可获得的分数",
         "notes": "备注",
         "package": "数据包"
@@ -22,7 +21,6 @@
         "scoreNow": "当前装备分数，六个槽位",
         "powerNow": "当前装备战力",
         "stepsToGoals": "达成全部目标的步数",
-        "goalsHint": "目标在此处只读。请在计划中设置，并点击保存计划。",
         "stepWord": "步",
         "tiers": {
             "title": "阶段",
@@ -59,7 +57,6 @@
         "scoreNow": "当前饰品分数，18 个饰品",
         "powerNow": "当前饰品战力",
         "stagesToGoals": "达成全部目标的阶数",
-        "goalsHint": "目标在此处只读，请在计划中设置。",
         "stepWord": "阶",
         "slotMeta": "{troop} · 3 个饰品",
         "slotStages": "，距目标{stages}阶",
@@ -117,7 +114,7 @@
             "title": "领主装备计划",
             "description": "从当前等级到目标所需的材料、分数和战力",
             "stepWord": "步数",
-            "conversionNote": "转换器解锁后，多余的Design Plans会计入Lunar Amber：10个Design Plans换1个Lunar Amber，每周最多500次。检查不计入其他转换。"
+            "conversionNote": "转换器解锁后，多余的Design Plans依次计入Lunar Amber、Polishing Solution和Hardened Alloy：10个Design Plans换1个Lunar Amber，1个换3个Polishing Solution，1个换300个Hardened Alloy，每种每周最多500次。检查不计入其他转换。"
         },
         "charm": {
             "title": "领主饰品计划",
@@ -145,7 +142,6 @@
         "from": "从{level}",
         "goalLabel": "{label}目标",
         "slotGoalLabel": "{slot} {label}目标",
-        "inputsHint": "当前等级以页面上的为准，请在那里修改。目标在页面上只读，请在这里设置。",
         "result": "结果",
         "score": "分数",
         "powerGain": "战力增加",

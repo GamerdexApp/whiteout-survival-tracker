@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Kế hoạch",
-        "autoSaveHint": "Mọi thay đổi được lưu ngay. Nút tăng giảm đổi từng dòng một theo thứ tự gói dữ liệu.",
         "scoreToGain": "Điểm còn cần đạt",
         "notes": "Ghi chú",
         "package": "Gói dữ liệu"
@@ -22,7 +21,6 @@
         "scoreNow": "Điểm trang bị hiện tại, sáu ô",
         "powerNow": "Sức mạnh trang bị hiện tại",
         "stepsToGoals": "Số bước đến mọi mục tiêu",
-        "goalsHint": "Mục tiêu ở đây chỉ để xem. Đặt chúng trong Kế hoạch và nhấn Lưu kế hoạch.",
         "stepWord": "bước",
         "tiers": {
             "title": "Bậc",
@@ -59,7 +57,6 @@
         "scoreNow": "Điểm bùa hiện tại, 18 bùa",
         "powerNow": "Sức mạnh bùa hiện tại",
         "stagesToGoals": "Số giai đoạn đến mọi mục tiêu",
-        "goalsHint": "Mục tiêu ở đây chỉ để xem và được đặt trong Kế hoạch.",
         "stepWord": "giai đoạn",
         "slotMeta": "{troop} · 3 bùa",
         "slotStages": ", {stages} giai đoạn đến mục tiêu",
@@ -117,7 +114,7 @@
             "title": "Lập kế hoạch Trang bị Thủ lĩnh",
             "description": "Vật liệu, điểm và sức mạnh từ cấp hiện tại đến mục tiêu",
             "stepWord": "Bước",
-            "conversionNote": "Design Plans dư được tính cho Lunar Amber khi bộ chuyển đổi đã mở khóa: 10 Design Plans đổi được 1 Lunar Amber, tối đa 500 lần mỗi tuần. Phần kiểm tra không tính các chuyển đổi khác."
+            "conversionNote": "Design Plans dư được tính trước cho Lunar Amber, rồi Polishing Solution, rồi Hardened Alloy khi bộ chuyển đổi đã mở khóa: 10 Design Plans đổi được 1 Lunar Amber, 1 đổi được 3 Polishing Solution và 1 đổi được 300 Hardened Alloy, mỗi loại tối đa 500 lần mỗi tuần. Phần kiểm tra không tính các chuyển đổi khác."
         },
         "charm": {
             "title": "Lập kế hoạch Bùa Thủ lĩnh",
@@ -145,7 +142,6 @@
         "from": "Từ {level}",
         "goalLabel": "Mục tiêu {label}",
         "slotGoalLabel": "Mục tiêu {label} của {slot}",
-        "inputsHint": "Cấp hiện tại là cấp trên trang. Hãy đổi ở đó. Mục tiêu trên trang chỉ để xem và được đặt ở đây.",
         "result": "Kết quả",
         "score": "Điểm",
         "powerGain": "Sức mạnh tăng",

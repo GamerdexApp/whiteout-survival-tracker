@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Piano",
-        "autoSaveHint": "Ogni modifica si salva subito. I selettori si muovono di una riga alla volta nell'ordine del pacchetto.",
         "scoreToGain": "Punteggio ancora da guadagnare",
         "notes": "Note",
         "package": "Pacchetto"
@@ -22,7 +21,6 @@
         "scoreNow": "Punteggio equipaggiamento ora, sei slot",
         "powerNow": "Potenza equipaggiamento ora",
         "stepsToGoals": "Passi fino a tutti gli obiettivi",
-        "goalsHint": "Qui gli obiettivi sono in sola lettura. Impostali in Piano e premi Salva piano.",
         "stepWord": "passi",
         "tiers": {
             "title": "Gradi",
@@ -59,7 +57,6 @@
         "scoreNow": "Punteggio amuleti ora, 18 amuleti",
         "powerNow": "Potenza amuleti ora",
         "stagesToGoals": "Fasi fino a tutti gli obiettivi",
-        "goalsHint": "Qui gli obiettivi sono in sola lettura e si impostano in Piano.",
         "stepWord": "fasi",
         "slotMeta": "{troop} · 3 amuleti",
         "slotStages": ", {stages} fasi fino agli obiettivi",
@@ -117,7 +114,7 @@
             "title": "Pianifica Equip. del capo",
             "description": "Materiali, punteggio e potenza dal livello attuale all'obiettivo",
             "stepWord": "Passi",
-            "conversionNote": "I Design Plans in eccesso contano per Lunar Amber quando il convertitore è sbloccato: 10 Design Plans danno 1 Lunar Amber, fino a 500 volte a settimana. Il controllo non conta altre conversioni."
+            "conversionNote": "I Design Plans in eccesso contano prima per Lunar Amber, poi per Polishing Solution, poi per Hardened Alloy quando il convertitore è sbloccato: 10 Design Plans danno 1 Lunar Amber, 1 dà 3 Polishing Solution e 1 dà 300 Hardened Alloy, ciascuno fino a 500 volte a settimana. Il controllo non conta altre conversioni."
         },
         "charm": {
             "title": "Pianifica Amuleti del capo",
@@ -145,7 +142,6 @@
         "from": "Da {level}",
         "goalLabel": "Obiettivo di {label}",
         "slotGoalLabel": "Obiettivo di {label} di {slot}",
-        "inputsHint": "Il livello attuale è quello nella pagina. Cambialo lì. Nella pagina gli obiettivi sono in sola lettura e si impostano qui.",
         "result": "Risultato",
         "score": "Punteggio",
         "powerGain": "Guadagno di potenza",

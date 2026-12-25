@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "プラン",
-        "autoSaveHint": "変更はすべてすぐに保存されます。ステッパーはパッケージの順に1段階ずつ動きます。",
         "scoreToGain": "あと獲得するスコア",
         "notes": "メモ",
         "package": "パッケージ"
@@ -22,7 +21,6 @@
         "scoreNow": "現在の装備スコア（6スロット）",
         "powerNow": "現在の装備戦力",
         "stepsToGoals": "すべての目標までのステップ",
-        "goalsHint": "目標はここでは読み取り専用です。プランで設定し、「プランを保存」を押してください。",
         "stepWord": "ステップ",
         "tiers": {
             "title": "ティア",
@@ -59,7 +57,6 @@
         "scoreNow": "現在のチャームスコア（18チャーム）",
         "powerNow": "現在のチャーム戦力",
         "stagesToGoals": "すべての目標までのステージ",
-        "goalsHint": "目標はここでは読み取り専用で、プランで設定します。",
         "stepWord": "ステージ",
         "slotMeta": "{troop} · 3チャーム",
         "slotStages": "、目標まで{stages}ステージ",
@@ -117,7 +114,7 @@
             "title": "チーフ装備のプラン",
             "description": "現在のレベルから目標までの素材、スコア、戦力",
             "stepWord": "ステップ",
-            "conversionNote": "コンバーターが解放されると、余ったDesign PlansはLunar Amberとして数えます。Design Plans 10個でLunar Amber 1個、週500回までです。チェックはほかの交換を数えません。"
+            "conversionNote": "コンバーターが解放されると、余ったDesign Plansは、Lunar Amber、Polishing Solution、Hardened Alloyの順に数えます。Design Plans 10個でLunar Amber 1個、1個でPolishing Solution 3個、1個でHardened Alloy 300個です。どれも週500回までです。チェックはほかの交換を数えません。"
         },
         "charm": {
             "title": "チーフチャームのプラン",
@@ -145,7 +142,6 @@
         "from": "{level}から",
         "goalLabel": "{label}の目標",
         "slotGoalLabel": "{slot}の{label}の目標",
-        "inputsHint": "現在のレベルはページ上の値です。変更はそちらで行ってください。目標はページ上では読み取り専用で、ここで設定します。",
         "result": "結果",
         "score": "スコア",
         "powerGain": "戦力の増加",

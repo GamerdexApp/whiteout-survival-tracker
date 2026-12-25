@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "規劃",
-        "autoSaveHint": "每次變更都會立即儲存。加減按鈕會依資料包順序每次移動一列。",
         "scoreToGain": "尚待獲得的分數",
         "notes": "備註",
         "package": "資料包"
@@ -22,7 +21,6 @@
         "scoreNow": "目前裝備分數，六個欄位",
         "powerNow": "目前裝備戰力",
         "stepsToGoals": "達成所有目標的步數",
-        "goalsHint": "目標在這裡唯讀。請在「規劃」中設定並按「儲存規劃」。",
         "stepWord": "步",
         "tiers": {
             "title": "階級",
@@ -59,7 +57,6 @@
         "scoreNow": "目前護符分數，18 個護符",
         "powerNow": "目前護符戰力",
         "stagesToGoals": "達成所有目標的階段數",
-        "goalsHint": "目標在這裡唯讀，請在「規劃」中設定。",
         "stepWord": "階段",
         "slotMeta": "{troop} · 3 個護符",
         "slotStages": "，距離目標還有 {stages} 個階段",
@@ -117,7 +114,7 @@
             "title": "規劃領主裝備",
             "description": "從目前等級到目標所需的材料、分數和戰力",
             "stepWord": "步",
-            "conversionNote": "轉換器解鎖後，多餘的Design Plans會計入Lunar Amber：10個Design Plans換1個Lunar Amber，每週最多500次。檢查不計入其他轉換。"
+            "conversionNote": "轉換器解鎖後，多餘的Design Plans依序計入Lunar Amber、Polishing Solution和Hardened Alloy：10個Design Plans換1個Lunar Amber，1個換3個Polishing Solution，1個換300個Hardened Alloy，每種每週最多500次。檢查不計入其他轉換。"
         },
         "charm": {
             "title": "規劃領主護符",
@@ -145,7 +142,6 @@
         "from": "從 {level}",
         "goalLabel": "{label}目標",
         "slotGoalLabel": "{slot}{label}目標",
-        "inputsHint": "目前等級是頁面上的等級，請到那裡修改。目標在頁面上唯讀，請在這裡設定。",
         "result": "結果",
         "score": "分數",
         "powerGain": "戰力增加",

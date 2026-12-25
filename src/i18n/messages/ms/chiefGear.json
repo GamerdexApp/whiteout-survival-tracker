@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Rancang",
-        "autoSaveHint": "Setiap perubahan disimpan serta-merta. Butang tambah/kurang bergerak satu baris pada satu masa mengikut susunan pakej.",
         "scoreToGain": "Skor masih perlu diperoleh",
         "notes": "Nota",
         "package": "Pakej"
@@ -22,7 +21,6 @@
         "scoreNow": "Skor gear sekarang, enam slot",
         "powerNow": "Kuasa gear sekarang",
         "stepsToGoals": "Langkah ke semua matlamat",
-        "goalsHint": "Matlamat hanya boleh dibaca di sini. Tetapkan dalam Rancang dan tekan Simpan pelan.",
         "stepWord": "langkah",
         "tiers": {
             "title": "Peringkat",
@@ -59,7 +57,6 @@
         "scoreNow": "Skor charm sekarang, 18 charm",
         "powerNow": "Kuasa charm sekarang",
         "stagesToGoals": "Peringkat ke semua matlamat",
-        "goalsHint": "Matlamat hanya boleh dibaca di sini dan ditetapkan dalam Rancang.",
         "stepWord": "peringkat",
         "slotMeta": "{troop} · 3 charm",
         "slotStages": ", {stages} peringkat ke matlamat",
@@ -117,7 +114,7 @@
             "title": "Rancang Gear Chief",
             "description": "Bahan, skor dan kuasa dari tahap semasa ke matlamat",
             "stepWord": "Langkah",
-            "conversionNote": "Design Plans lebihan dikira untuk Lunar Amber apabila penukar dibuka: 10 Design Plans menjadi 1 Lunar Amber, sehingga 500 kali seminggu. Semakan tidak mengira pertukaran lain."
+            "conversionNote": "Design Plans lebihan dikira dahulu untuk Lunar Amber, kemudian Polishing Solution, kemudian Hardened Alloy apabila penukar dibuka: 10 Design Plans menjadi 1 Lunar Amber, 1 menjadi 3 Polishing Solution dan 1 menjadi 300 Hardened Alloy, setiap satu sehingga 500 kali seminggu. Semakan tidak mengira pertukaran lain."
         },
         "charm": {
             "title": "Rancang Chief Charms",
@@ -145,7 +142,6 @@
         "from": "Dari {level}",
         "goalLabel": "Matlamat {label}",
         "slotGoalLabel": "Matlamat {label} {slot}",
-        "inputsHint": "Tahap semasa ialah yang ada pada halaman. Ubah di sana. Matlamat hanya boleh dibaca pada halaman dan ditetapkan di sini.",
         "result": "Hasil",
         "score": "Skor",
         "powerGain": "Perolehan kuasa",

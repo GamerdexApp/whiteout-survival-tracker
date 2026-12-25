@@ -439,7 +439,8 @@ const hasCharmAtConverterLevel = (chief: Playthrough) =>
 const CONVERTERS = {
   gear: {
     rates: gearConverter,
-    rareItemIds: ["lunar-amber"],
+    rareItemIds: ["lunar-amber", "polishing-solution", "hardened-alloy"],
+    sourceItemIds: ["design-plans"] as readonly string[] | undefined,
     isUnlocked: (chief: Playthrough) =>
       isUnlockedOnDay(
         chief,
@@ -454,6 +455,7 @@ const CONVERTERS = {
   charm: {
     rates: charmConverter,
     rareItemIds: ["charm-secrets", "charm-design"],
+    sourceItemIds: undefined as readonly string[] | undefined,
     isUnlocked: hasCharmAtConverterLevel,
     lockedDetail: () =>
       translator("chiefGear")("plan.converterLockedLevel", {
@@ -461,6 +463,15 @@ const CONVERTERS = {
       }),
   },
 } as const;
+
+const ratesInto = (kind: LadderKind, targetId: string) => {
+  const { rates, sourceItemIds } = CONVERTERS[kind];
+  return rates.filter(
+    (rate) =>
+      rate.toItemId === targetId &&
+      (sourceItemIds?.includes(rate.fromItemId) ?? true),
+  );
+};
 
 interface Conversion {
   fromItemId: string;
@@ -497,27 +508,25 @@ const conversionsFor = (
   spare: SpareStock,
 ): Conversion[] => {
   let remaining = shortBy;
-  return CONVERTERS[kind].rates
-    .filter((rate) => rate.toItemId === targetId)
-    .flatMap((rate) => {
-      const weeklyLimit = "weeklyLimit" in rate ? rate.weeklyLimit : undefined;
-      const times = Math.min(
-        Math.ceil(remaining / rate.toQuantity),
-        Math.floor(spare.of(rate.fromItemId) / rate.fromQuantity),
-        weeklyLimit ?? Infinity,
-      );
-      if (times <= 0) return [];
-      const spend = times * rate.fromQuantity;
-      spare.spend(rate.fromItemId, spend);
-      remaining -= times * rate.toQuantity;
-      return [
-        {
-          fromItemId: rate.fromItemId,
-          spend,
-          gain: times * rate.toQuantity,
-        },
-      ];
-    });
+  return ratesInto(kind, targetId).flatMap((rate) => {
+    const weeklyLimit = "weeklyLimit" in rate ? rate.weeklyLimit : undefined;
+    const times = Math.min(
+      Math.ceil(remaining / rate.toQuantity),
+      Math.floor(spare.of(rate.fromItemId) / rate.fromQuantity),
+      weeklyLimit ?? Infinity,
+    );
+    if (times <= 0) return [];
+    const spend = times * rate.fromQuantity;
+    spare.spend(rate.fromItemId, spend);
+    remaining -= times * rate.toQuantity;
+    return [
+      {
+        fromItemId: rate.fromItemId,
+        spend,
+        gain: times * rate.toQuantity,
+      },
+    ];
+  });
 };
 
 const hasSpareToConvert = (
@@ -525,10 +534,8 @@ const hasSpareToConvert = (
   targetId: string,
   spare: SpareStock,
 ) =>
-  CONVERTERS[kind].rates.some(
-    (rate) =>
-      rate.toItemId === targetId &&
-      spare.of(rate.fromItemId) >= rate.fromQuantity,
+  ratesInto(kind, targetId).some(
+    (rate) => spare.of(rate.fromItemId) >= rate.fromQuantity,
   );
 
 /**

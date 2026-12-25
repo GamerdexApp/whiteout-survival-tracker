@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "계획",
-        "autoSaveHint": "변경 사항은 바로 저장돼요. 스테퍼는 패키지 순서대로 한 행씩 움직여요.",
         "scoreToGain": "더 올려야 할 점수",
         "notes": "메모",
         "package": "패키지"
@@ -22,7 +21,6 @@
         "scoreNow": "현재 장비 점수, 슬롯 6개",
         "powerNow": "현재 장비 전투력",
         "stepsToGoals": "모든 목표까지 단계",
-        "goalsHint": "목표는 여기서 읽기 전용이에요. 계획에서 설정하고 계획 저장을 누르세요.",
         "stepWord": "단계",
         "tiers": {
             "title": "단계",
@@ -59,7 +57,6 @@
         "scoreNow": "현재 참 점수, 참 18개",
         "powerNow": "현재 참 전투력",
         "stagesToGoals": "모든 목표까지 단계",
-        "goalsHint": "목표는 여기서 읽기 전용이며 계획에서 설정해요.",
         "stepWord": "단계",
         "slotMeta": "{troop} · 참 3개",
         "slotStages": ", 목표까지 {stages}단계",
@@ -117,7 +114,7 @@
             "title": "영주 장비 계획",
             "description": "현재 레벨에서 목표까지 필요한 재료, 점수, 전투력",
             "stepWord": "단계",
-            "conversionNote": "변환기가 해금되면 남는 Design Plans가 Lunar Amber로 계산됩니다. Design Plans 10개로 Lunar Amber 1개, 주당 최대 500번입니다. 다른 변환은 계산하지 않습니다."
+            "conversionNote": "변환기가 해금되면 남는 Design Plans가 Lunar Amber, Polishing Solution, Hardened Alloy 순서로 계산됩니다. Design Plans 10개로 Lunar Amber 1개, 1개로 Polishing Solution 3개, 1개로 Hardened Alloy 300개를 얻으며, 각각 주당 최대 500번입니다. 다른 변환은 계산하지 않습니다."
         },
         "charm": {
             "title": "영주 참 계획",
@@ -145,7 +142,6 @@
         "from": "{level}에서",
         "goalLabel": "{label} 목표",
         "slotGoalLabel": "{slot} {label} 목표",
-        "inputsHint": "현재 레벨은 페이지에 있는 값이에요. 거기서 바꾸세요. 목표는 페이지에서 읽기 전용이며 여기서 설정해요.",
         "result": "결과",
         "score": "점수",
         "powerGain": "전투력 증가",

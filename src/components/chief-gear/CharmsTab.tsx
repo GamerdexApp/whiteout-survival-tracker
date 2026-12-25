@@ -25,10 +25,15 @@ import { LadderRow } from "./LadderRow";
 import { LadderSummaryCard } from "./LadderSummary";
 import { LockNotice } from "./LockNotice";
 
-export function CharmsTab({ chief }: { chief: Playthrough }) {
+interface CharmsTabProps {
+	chief: Playthrough;
+	planOpen: boolean;
+	onPlanOpenChange: (open: boolean) => void;
+}
+
+export function CharmsTab({ chief, planOpen, onPlanOpenChange }: CharmsTabProps) {
 	const t = useTranslations("chiefGear");
 	const { updateData } = usePlaythrough();
-	const [planOpen, setPlanOpen] = useState(false);
 	const items = useMemo(() => charmItems(chief), [chief]);
 	const summary = useMemo(() => summarizeLadder(items), [items]);
 
@@ -41,18 +46,6 @@ export function CharmsTab({ chief }: { chief: Playthrough }) {
 
 	return (
 		<>
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<Button
-					variant="primary"
-					className="max-lg:w-full"
-					onClick={() => setPlanOpen(true)}
-				>
-					<LuClipboardList size={16} aria-hidden="true" className="max-[359px]:hidden" />
-					{t("shared.plan")}
-				</Button>
-				<p className="text-muted">{t("shared.autoSaveHint")}</p>
-			</div>
-
 			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
 				<StatTile value={formatNumber(summary.scoreNow)} label={t("charms.scoreNow")} />
 				<StatTile value={formatNumber(summary.powerNow)} label={t("charms.powerNow")} />
@@ -63,7 +56,6 @@ export function CharmsTab({ chief }: { chief: Playthrough }) {
 					emphasis
 				/>
 			</div>
-			<p className="text-muted">{t("charms.goalsHint")}</p>
 			<LockNotice chief={chief} kind="charm" />
 
 			<Card>
@@ -120,7 +112,7 @@ export function CharmsTab({ chief }: { chief: Playthrough }) {
 				<LadderSummaryCard
 					summary={summary}
 					stepWord={t("charms.stepWord")}
-					onOpenPlan={() => setPlanOpen(true)}
+					onOpenPlan={() => onPlanOpenChange(true)}
 				/>
 				<Card className="flex flex-col gap-3 p-4">
 					<h2 className="font-semibold">{t("shared.notes")}</h2>
@@ -143,7 +135,7 @@ export function CharmsTab({ chief }: { chief: Playthrough }) {
 				open={planOpen}
 				chief={chief}
 				kind="charm"
-				onClose={() => setPlanOpen(false)}
+				onClose={() => onPlanOpenChange(false)}
 				onSave={savePlan}
 			/>
 		</>

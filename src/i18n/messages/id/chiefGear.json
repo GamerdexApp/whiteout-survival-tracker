@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Rencana",
-        "autoSaveHint": "Setiap perubahan langsung tersimpan. Tombol tambah-kurang bergerak satu baris sesuai urutan paket data.",
         "scoreToGain": "Skor yang masih harus didapat",
         "notes": "Catatan",
         "package": "Paket data"
@@ -22,7 +21,6 @@
         "scoreNow": "Skor perlengkapan saat ini, enam slot",
         "powerNow": "Kekuatan perlengkapan saat ini",
         "stepsToGoals": "Langkah ke semua target",
-        "goalsHint": "Target hanya bisa dibaca di sini. Atur di Rencana lalu tekan Simpan rencana.",
         "stepWord": "langkah",
         "tiers": {
             "title": "Tier",
@@ -59,7 +57,6 @@
         "scoreNow": "Skor jimat saat ini, 18 jimat",
         "powerNow": "Kekuatan jimat saat ini",
         "stagesToGoals": "Tahap ke semua target",
-        "goalsHint": "Target hanya bisa dibaca di sini dan diatur di Rencana.",
         "stepWord": "tahap",
         "slotMeta": "{troop} · 3 jimat",
         "slotStages": ", {stages} tahap ke target",
@@ -117,7 +114,7 @@
             "title": "Rencanakan Perlengkapan Chief",
             "description": "Bahan, skor, dan kekuatan dari level saat ini sampai target",
             "stepWord": "Langkah",
-            "conversionNote": "Design Plans yang berlebih dihitung untuk Lunar Amber setelah konverter terbuka: 10 Design Plans menjadi 1 Lunar Amber, hingga 500 kali per minggu. Pemeriksaan tidak menghitung konversi lain."
+            "conversionNote": "Design Plans yang berlebih dihitung lebih dulu untuk Lunar Amber, lalu Polishing Solution, lalu Hardened Alloy setelah konverter terbuka: 10 Design Plans menjadi 1 Lunar Amber, 1 menjadi 3 Polishing Solution dan 1 menjadi 300 Hardened Alloy, masing-masing hingga 500 kali per minggu. Pemeriksaan tidak menghitung konversi lain."
         },
         "charm": {
             "title": "Rencanakan Jimat Chief",
@@ -145,7 +142,6 @@
         "from": "Dari {level}",
         "goalLabel": "Target {label}",
         "slotGoalLabel": "Target {label} {slot}",
-        "inputsHint": "Level saat ini adalah yang ada di halaman. Ubah di sana. Target hanya bisa dibaca di halaman dan diatur di sini.",
         "result": "Hasil",
         "score": "Skor",
         "powerGain": "Tambahan kekuatan",

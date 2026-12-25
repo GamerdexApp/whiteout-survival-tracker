@@ -197,7 +197,6 @@ function PlanBody({
 						);
 					})}
 				</div>
-				<p className="text-muted text-xs">{t("inputsHint")}</p>
 			</Card>
 
 			<PlanStockCheck checks={ladderChecks(plan.total.materials, chief, kind)} timeNote="" />

@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Plan",
-        "autoSaveHint": "Chaque modification est enregistrée aussitôt. Les boutons +/- avancent d'une ligne à la fois, dans l'ordre des données.",
         "scoreToGain": "Score restant à gagner",
         "notes": "Notes",
         "package": "Données"
@@ -22,7 +21,6 @@
         "scoreNow": "Score d'équipement actuel, six emplacements",
         "powerNow": "Puissance d'équipement actuelle",
         "stepsToGoals": "Étapes jusqu'aux objectifs",
-        "goalsHint": "Les objectifs sont en lecture seule ici. Définissez-les dans Plan et appuyez sur Enregistrer le plan.",
         "stepWord": "étapes",
         "tiers": {
             "title": "Paliers",
@@ -59,7 +57,6 @@
         "scoreNow": "Score de charmes actuel, 18 charmes",
         "powerNow": "Puissance des charmes actuelle",
         "stagesToGoals": "Stades jusqu'aux objectifs",
-        "goalsHint": "Les objectifs sont en lecture seule ici et se définissent dans Plan.",
         "stepWord": "stades",
         "slotMeta": "{troop} · 3 charmes",
         "slotStages": ", {stages} stades jusqu'aux objectifs",
@@ -117,7 +114,7 @@
             "title": "Planifier l'équipement du chef",
             "description": "Matériaux, score et puissance du niveau actuel à l'objectif",
             "stepWord": "Étapes",
-            "conversionNote": "Les Design Plans en trop comptent pour Lunar Amber une fois le convertisseur débloqué : 10 Design Plans donnent 1 Lunar Amber, jusqu'à 500 fois par semaine. Le contrôle ne compte aucune autre conversion."
+            "conversionNote": "Les Design Plans en trop comptent d'abord pour Lunar Amber, puis pour Polishing Solution, puis pour Hardened Alloy une fois le convertisseur débloqué : 10 Design Plans donnent 1 Lunar Amber, 1 donne 3 Polishing Solution et 1 donne 300 Hardened Alloy, chacun jusqu'à 500 fois par semaine. Le contrôle ne compte aucune autre conversion."
         },
         "charm": {
             "title": "Planifier les charmes du chef",
@@ -145,7 +142,6 @@
         "from": "Depuis {level}",
         "goalLabel": "Objectif {label}",
         "slotGoalLabel": "Objectif {label} de {slot}",
-        "inputsHint": "Le niveau actuel est celui de la page. Modifiez-le là-bas. Les objectifs sont en lecture seule sur la page et se définissent ici.",
         "result": "Résultat",
         "score": "Score",
         "powerGain": "Gain de puissance",

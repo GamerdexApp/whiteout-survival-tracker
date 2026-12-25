@@ -70,6 +70,45 @@ describe("chief gear plan conversions", () => {
     expect(amber(checks).detail).toBeUndefined();
   });
 
+  it("covers Lunar Amber first, then Polishing Solution, then Hardened Alloy from spare Design Plans", () => {
+    const chief = chiefWith({ "design-plans": 25 }, 200);
+    const checks = ladderChecks(
+      [
+        { itemId: "hardened-alloy", amount: 600 },
+        { itemId: "polishing-solution", amount: 30 },
+        { itemId: "lunar-amber", amount: 1 },
+      ],
+      chief,
+      "gear",
+    );
+    const check = (id: string) => checks.find((item) => item.id === id)!;
+
+    expect(check("lunar-amber").available).toBe(1);
+    expect(check("lunar-amber").detail).toBe(
+      "1 from converting 10 Design Plans",
+    );
+    expect(check("polishing-solution").available).toBe(30);
+    expect(check("polishing-solution").detail).toBe(
+      "30 from converting 10 Design Plans",
+    );
+    expect(check("hardened-alloy").available).toBe(600);
+    expect(check("hardened-alloy").detail).toBe(
+      "600 from converting 2 Design Plans",
+    );
+  });
+
+  it("does not convert Polishing Solution into Hardened Alloy", () => {
+    const chief = chiefWith({ "polishing-solution": 100 }, 200);
+    const checks = ladderChecks(
+      [{ itemId: "hardened-alloy", amount: 500 }],
+      chief,
+      "gear",
+    );
+
+    expect(checks[0].available).toBe(0);
+    expect(checks[0].detail).toBeUndefined();
+  });
+
   it("stops at the weekly limit", () => {
     const chief = chiefWith({ "design-plans": 10_000 }, 200);
     const checks = ladderChecks(

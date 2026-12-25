@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Plan",
-        "autoSaveHint": "Her değişiklik hemen kaydedilir. Artır/azalt düğmeleri paket sırasıyla her seferinde bir satır ilerler.",
         "scoreToGain": "Kazanılacak skor",
         "notes": "Notlar",
         "package": "Paket"
@@ -22,7 +21,6 @@
         "scoreNow": "Şu anki ekipman skoru, altı slot",
         "powerNow": "Şu anki ekipman gücü",
         "stepsToGoals": "Tüm hedeflere adımlar",
-        "goalsHint": "Hedefler burada salt okunurdur. Hedefleri Plan'da ayarla ve Planı kaydet'e bas.",
         "stepWord": "adım",
         "tiers": {
             "title": "Kademeler",
@@ -59,7 +57,6 @@
         "scoreNow": "Şu anki tılsım skoru, 18 tılsım",
         "powerNow": "Şu anki tılsım gücü",
         "stagesToGoals": "Tüm hedeflere aşamalar",
-        "goalsHint": "Hedefler burada salt okunurdur ve Plan'da ayarlanır.",
         "stepWord": "aşama",
         "slotMeta": "{troop} · 3 tılsım",
         "slotStages": ", hedeflere {stages} aşama",
@@ -117,7 +114,7 @@
             "title": "Şef Ekipmanı Planı",
             "description": "Mevcut seviyeden hedefe malzemeler, skor ve güç",
             "stepWord": "Adım",
-            "conversionNote": "Dönüştürücü açıldığında artan Design Plans, Lunar Amber için sayılır: 10 Design Plans 1 Lunar Amber verir, haftada en fazla 500 kez. Kontrol başka dönüşümleri saymaz."
+            "conversionNote": "Dönüştürücü açıldığında artan Design Plans önce Lunar Amber, sonra Polishing Solution, sonra Hardened Alloy için sayılır: 10 Design Plans 1 Lunar Amber verir, 1 Design Plans 3 Polishing Solution verir ve 1 Design Plans 300 Hardened Alloy verir, her biri haftada en fazla 500 kez. Kontrol başka dönüşümleri saymaz."
         },
         "charm": {
             "title": "Şef Tılsımı Planı",
@@ -145,7 +142,6 @@
         "from": "Başlangıç: {level}",
         "goalLabel": "Hedef: {label}",
         "slotGoalLabel": "Hedef: {slot} {label}",
-        "inputsHint": "Mevcut seviye sayfadaki seviyedir. Onu orada değiştir. Hedefler sayfada salt okunurdur ve burada ayarlanır.",
         "result": "Sonuç",
         "score": "Skor",
         "powerGain": "Güç kazancı",

@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Plan",
-        "autoSaveHint": "Jede Änderung wird sofort gespeichert. Die Stepper gehen Zeile für Zeile in Paketreihenfolge.",
         "scoreToGain": "Noch zu holender Score",
         "notes": "Notizen",
         "package": "Paket"
@@ -22,7 +21,6 @@
         "scoreNow": "Gear-Score jetzt, sechs Slots",
         "powerNow": "Gear-Macht jetzt",
         "stepsToGoals": "Schritte bis zu allen Zielen",
-        "goalsHint": "Ziele sind hier nur lesbar. Setze sie im Plan und tippe auf Plan speichern.",
         "stepWord": "Schritte",
         "tiers": {
             "title": "Tiers",
@@ -59,7 +57,6 @@
         "scoreNow": "Amulett-Score jetzt, 18 Amulette",
         "powerNow": "Amulett-Macht jetzt",
         "stagesToGoals": "Stufen bis zu allen Zielen",
-        "goalsHint": "Ziele sind hier nur lesbar und werden im Plan gesetzt.",
         "stepWord": "Stufen",
         "slotMeta": "{troop} · 3 Amulette",
         "slotStages": ", {stages} Stufen bis zu den Zielen",
@@ -117,7 +114,7 @@
             "title": "Häuptlingsgear planen",
             "description": "Material, Score und Macht von der aktuellen Stufe bis zum Ziel",
             "stepWord": "Schritte",
-            "conversionNote": "Überzählige Design Plans zählen für Lunar Amber, sobald der Konverter freigeschaltet ist: 10 Design Plans ergeben 1 Lunar Amber, bis zu 500 Mal pro Woche. Andere Umwandlungen zählt die Prüfung nicht."
+            "conversionNote": "Überzählige Design Plans zählen zuerst für Lunar Amber, dann für Polishing Solution, dann für Hardened Alloy, sobald der Konverter freigeschaltet ist: 10 Design Plans ergeben 1 Lunar Amber, 1 ergibt 3 Polishing Solution und 1 ergibt 300 Hardened Alloy, jeweils bis zu 500 Mal pro Woche. Andere Umwandlungen zählt die Prüfung nicht."
         },
         "charm": {
             "title": "Häuptlingsamulette planen",
@@ -145,7 +142,6 @@
         "from": "Ab {level}",
         "goalLabel": "Ziel {label}",
         "slotGoalLabel": "Ziel {label} für {slot}",
-        "inputsHint": "Die aktuelle Stufe ist die auf der Seite. Ändere sie dort. Ziele sind auf der Seite nur lesbar und werden hier gesetzt.",
         "result": "Ergebnis",
         "score": "Score",
         "powerGain": "Machtgewinn",

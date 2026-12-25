@@ -13,7 +13,6 @@
     },
     "shared": {
         "plan": "Plan",
-        "autoSaveHint": "Every change saves at once. Steppers move one row at a time in package order.",
         "scoreToGain": "Score still to gain",
         "notes": "Notes",
         "package": "Package"
@@ -22,7 +21,6 @@
         "scoreNow": "Gear score now, six slots",
         "powerNow": "Gear power now",
         "stepsToGoals": "Steps to all goals",
-        "goalsHint": "Goals are read only here. Set them in Plan and press Save plan.",
         "stepWord": "steps",
         "tiers": {
             "title": "Tiers",
@@ -59,7 +57,6 @@
         "scoreNow": "Charm score now, 18 charms",
         "powerNow": "Charm power now",
         "stagesToGoals": "Stages to all goals",
-        "goalsHint": "Goals are read only here and are set in Plan.",
         "stepWord": "stages",
         "slotMeta": "{troop} · 3 charms",
         "slotStages": ", {stages} stages to goals",
@@ -117,7 +114,7 @@
             "title": "Plan Chief Gear",
             "description": "Materials, score and power from current level to goal",
             "stepWord": "Steps",
-            "conversionNote": "Spare Design Plans count toward Lunar Amber once the converter is unlocked: 10 Design Plans make 1 Lunar Amber, up to 500 times a week. The check counts no other conversion."
+            "conversionNote": "Spare Design Plans count toward Lunar Amber first, then Polishing Solution, then Hardened Alloy, once the converter is unlocked: 10 Design Plans make 1 Lunar Amber, 1 makes 3 Polishing Solution and 1 makes 300 Hardened Alloy, each up to 500 times a week. The check counts no other conversion."
         },
         "charm": {
             "title": "Plan Chief Charms",
@@ -145,7 +142,6 @@
         "from": "From {level}",
         "goalLabel": "{label} goal",
         "slotGoalLabel": "{slot} {label} goal",
-        "inputsHint": "The current level is the one on the page. Change it there. Goals are read only on the page and are set here.",
         "result": "Result",
         "score": "Score",
         "powerGain": "Power gain",
