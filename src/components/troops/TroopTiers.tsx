@@ -5,6 +5,7 @@ import { MAX_TROOPS, visibleTiers } from "@/service/troops";
 import type { TierRequirement, TroopTierView, TroopTypeView } from "@/service/troops";
 import { findItem } from "@/data/game/items";
 import { Card } from "@/comps/ui/Card";
+import { ItemIcon } from "@/comps/ui/ItemIcon";
 import { SectionLabel } from "@/comps/ui/SectionLabel";
 import { Switch } from "@/comps/ui/Switch";
 import { CountInput } from "./CountInput";
@@ -25,7 +26,7 @@ interface TroopTiersProps {
 const COST_ORDER = ["lg:order-4", "lg:order-5", "lg:order-6", "lg:order-7"];
 
 const COLUMNS =
-	"lg:grid-cols-[minmax(8rem,1.4fr)_8rem_4.5rem_repeat(4,minmax(0,1fr))_minmax(0,1.3fr)]";
+	"lg:grid-cols-[minmax(11rem,1.6fr)_8rem_4.5rem_repeat(4,minmax(0,1fr))_minmax(0,1.3fr)]";
 
 export function TroopTiers({
 	view,
@@ -133,7 +134,14 @@ function TierRow({
 		>
 			<div className="flex flex-col gap-0.5 lg:order-1">
 				<span className="flex items-center gap-2">
-					<span className={`font-semibold ${tier.locked ? "" : "text-ink"}`}>
+					<ItemIcon
+						src={tier.img}
+						size={32}
+						className={tier.locked ? "opacity-60" : ""}
+					/>
+					<span
+						className={`font-semibold whitespace-nowrap ${tier.locked ? "" : "text-ink"}`}
+					>
 						{tierLabel}
 					</span>
 					{tier.locked && (

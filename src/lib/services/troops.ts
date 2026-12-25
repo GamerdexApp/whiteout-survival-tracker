@@ -129,6 +129,7 @@ export const hideLowTiersOn = (chief: Playthrough) =>
 
 export interface TroopTierView {
   tier: number;
+  img: string;
   count: number;
   locked: boolean;
   seconds: number;
@@ -158,6 +159,7 @@ const buildTypeView = (chief: Playthrough, troop: TroopData): TroopTypeView => {
     const unitPower = troopPower(troop, tier.tier, crystalLevel) ?? 0;
     return {
       tier: tier.tier,
+      img: tier.img,
       count,
       locked: tier.tier > highestTier,
       seconds: tier.trainingTimeSeconds,
