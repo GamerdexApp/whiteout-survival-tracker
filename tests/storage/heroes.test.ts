@@ -35,7 +35,7 @@ describe("unlocked heroes", () => {
 
     expect([...generations].sort()).toEqual([0, 1]);
     expect(
-      unlockedHeroes({ ...chief, heroGenerationUnlocked: 17 }),
+      unlockedHeroes({ ...chief, heroGenerationUnlocked: 18 }),
     ).toHaveLength(allHeroes.length);
   });
 });
