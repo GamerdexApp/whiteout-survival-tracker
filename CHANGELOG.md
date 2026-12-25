@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Heroes: Jordan, Nikola and Aisha, the Generation 18 heroes, with their stats, skills, exclusive weapons and shard sources. The unlocked hero generation goes up to 18 in the chief dialog and in backup files
 - Daybreak Island: the Lumber Camp card shows its icon, and a Timbermill card sits between the Lumber Camp and the Tree of Life. It has the icon, an owned switch, the Life Essence per hour for each worker and the capacity
+- Hero Gear: the piece cards in the Plan flyout are grouped by gear set. A set linked to a hero shows the hero name and the set name above its pieces, and the sets are ordered by hero name, with sets that have no hero last. Each group lists its pieces in the game order: Goggles, Gloves, Belt, Boots. The note about speed controls under the result is gone
 - Heroes: the Do you have enough check in the Hero plan counts the Hero Shard Chests and the Hero Widget Chests of each generation, and the weapon puzzle pieces of each hero. A hero uses its own shards and pieces first. The chests of a generation are one stock for every planned hero of that generation, and each shard and widget chest counts as one. A weapon with levels in the plan gets its own row with the pieces you hold
 - Troops: each tier on the Troops page shows its troop icon next to the tier name, and the icon is dimmed while the tier is locked
 - Resources: the Pet tab of All items has an Any pet chest card. It shows the Taming Manuals, Energizing Potions and Strengthening Serums you would get if every Pet Advancement Materials Custom Chest you own were opened as that reward
@@ -19,6 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Game data: the package is now 0.13.0
+- Core Events: the King of Icefield days no longer show the day note, such as the Chief Charm score list on day 1
+- Core Events: the King of Icefield Event log and history have no alliance rank, since the event scores players alone, and its days no longer show the plan line under the day name
+- Core Events: the SvS Total Points card counts days 1 to 5 only, and the Battle Phase stays in its own line below it
+- Experts: when the held affinity points or skill EXP pay for more than one level, the Enough line shows the range, such as levels 91 to 94, up to the highest level they cover
+- Experts: the line under the toolbar no longer repeats the level 10 rule, that every change saves at once, or the count of locked experts
+- Chief Gear: the Plan stock check counts spare Design Plans toward Lunar Amber first, then Polishing Solution, then Hardened Alloy once the converter is unlocked, each within its weekly limit
+- Chief Gear: the Plan button sits at the far right of the tab row on desktop, and stays full width under the tabs on mobile
+- Chief Gear: the Chief Gear and Chief Charms tabs no longer show the lines about saving at once and about goals being read only, and the Plan flyout no longer repeats that goals are set there
+- Resources: the subtitle of the Core Resources tab no longer shows the chief name, and the All items line no longer repeats that every change saves at once
+- Buildings: the Chief order note in the Plan flyout states what Double Time adds and when it counts, and the percent and the minutes come from the data package
 - Resources: on the All items tab, a Speedups card shows its minutes after the days and hours, such as "-> 100,000 min", and no longer lists each speedup below. A Resources card puts Loose, Packs and Secured packs on separate rows. The Affinity card no longer lists the gifts
 - CDN usage: game images, landing screenshots and the app icon are cached in the browser for 30 days, so returning visitors no longer ask the CDN for every image on each page view
 - CDN usage: wiki record pages and history entry pages are generated once per address and then served from the CDN instead of running a function on every request
