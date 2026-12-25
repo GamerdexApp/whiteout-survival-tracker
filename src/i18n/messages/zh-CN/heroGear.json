@@ -152,6 +152,7 @@
         "save": "保存计划",
         "empty": "计划中还没有装备。请先在上方添加装备，再提高其目标。",
         "pieceTitle": "{set} · {slot}",
+        "groupTitle": "{hero} · {set}",
         "milestone": "赋能{level}，{event}，{stat}",
         "addPiece": {
             "title": "添加装备",
@@ -195,7 +196,6 @@
             "forgingStatsUp": "+{percent}%（{steps}步）",
             "milestones": "已解锁的里程碑",
             "milestoneLine": "{label}：{stat}",
-            "note": "英雄装备计划没有速度或加成选项。计算器不返回时间。",
             "tableLabel": "计划结果表"
         }
     },

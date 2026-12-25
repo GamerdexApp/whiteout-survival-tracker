@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { HeroGearSet } from "@/types/app";
 import {
   gearPlanChecks,
+  groupPlanRows,
   planResourceName,
   runGearPlan,
   slotIds,
@@ -83,5 +84,51 @@ describe("hero gear plan stock", () => {
     expect(check.available).toBe(7);
     expect(check.detail).toBeUndefined();
     expect(planResourceName("essence-stones")).toBe("Essence Stones");
+  });
+});
+
+describe("hero gear plan groups", () => {
+  const setOf = (id: string, name: string, heroId?: string): HeroGearSet =>
+    ({
+      id,
+      name,
+      troopType: "infantry",
+      ...(heroId ? { heroId } : {}),
+      pieces: Object.fromEntries(slotIds.map((slot) => [slot, piece()])),
+    }) as HeroGearSet;
+  const [goggles, gloves, belt, boots] = slotIds;
+
+  it("groups the pieces by gear set, heroes by name, sets with no hero last, and pieces in slot order", () => {
+    const chief = {
+      ...emptyChief(),
+      heroGear: {
+        sets: [
+          setOf("loose", "Loose set"),
+          setOf("natalia-two", "Two", "natalia"),
+          setOf("flint-one", "One", "flint"),
+          setOf("natalia-alpha", "Alpha", "natalia"),
+        ],
+      },
+    };
+    const refs = [
+      { setId: "loose", slot: boots },
+      { setId: "flint-one", slot: belt },
+      { setId: "natalia-two", slot: goggles },
+      { setId: "loose", slot: goggles },
+      { setId: "flint-one", slot: goggles },
+      { setId: "natalia-alpha", slot: gloves },
+      { setId: "flint-one", slot: boots },
+    ];
+    const groups = groupPlanRows(runGearPlan(chief, refs, {}).rows);
+
+    expect(groups.map((group) => group.set.id)).toEqual([
+      "flint-one",
+      "natalia-alpha",
+      "natalia-two",
+      "loose",
+    ]);
+    expect(
+      groups.map((group) => group.rows.map((row) => row.ref.slot)),
+    ).toEqual([[goggles, belt, boots], [gloves], [goggles], [goggles, boots]]);
   });
 });

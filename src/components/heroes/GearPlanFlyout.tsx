@@ -5,12 +5,13 @@ import { useMemo, useState } from "react";
 import { LuPlus, LuTrash2 } from "react-icons/lu";
 import type { HeroGearPiece, HeroGearSlot, Playthrough } from "@/types/app";
 import { formatDateTime, formatDecimal, formatNumber } from "@/lib/format";
-import type { GearPlanResult, PlanGoals, PlanPieceRef } from "@/service/heroGear";
+import type { GearPlanGroup, GearPlanResult, PlanGoals, PlanPieceRef } from "@/service/heroGear";
 import {
 	empowermentLock,
 	forgingLimitIndex,
 	gearPlanChecks,
 	gearSetsOf,
+	groupPlanRows,
 	initialPlanGoals,
 	initialPlanRefs,
 	isMythic,
@@ -25,6 +26,7 @@ import {
 	troopLabel,
 } from "@/service/heroGear";
 import { exportSpecOf } from "@/service/heroGearExport";
+import { findHero } from "@/data/game/heroes";
 import { forgingIndex, forgingRows, MAX_EMPOWERMENT, MAX_ENHANCEMENT } from "@/data/game/heroGear";
 import { findItem } from "@/data/game/items";
 import { EarnablePoints } from "@/comps/export/EarnablePoints";
@@ -138,18 +140,28 @@ function PlanBody({
 					<p className="text-muted">{t("empty")}</p>
 				</Card>
 			) : (
-				plan.rows.map((row) => (
-					<PieceBlock
-						key={`${row.ref.setId}/${row.ref.slot}`}
-						row={row}
-						onGoalChange={(goal) =>
-							onGoalsChange({
-								...goals,
-								[row.ref.setId]: { ...goals[row.ref.setId], [row.ref.slot]: goal },
-							})
-						}
-						onRemove={() => onRefsChange(refs.filter((ref) => !sameRef(ref, row.ref)))}
-					/>
+				groupPlanRows(plan.rows).map((group) => (
+					<section key={group.set.id} className="flex flex-col gap-3">
+						<GroupHeading set={group.set} />
+						{group.rows.map((row) => (
+							<PieceBlock
+								key={`${row.ref.setId}/${row.ref.slot}`}
+								row={row}
+								onGoalChange={(goal) =>
+									onGoalsChange({
+										...goals,
+										[row.ref.setId]: {
+											...goals[row.ref.setId],
+											[row.ref.slot]: goal,
+										},
+									})
+								}
+								onRemove={() =>
+									onRefsChange(refs.filter((ref) => !sameRef(ref, row.ref)))
+								}
+							/>
+						))}
+					</section>
 				))
 			)}
 			{plan.rows.length > 0 && (
@@ -160,6 +172,24 @@ function PlanBody({
 				</>
 			)}
 		</>
+	);
+}
+
+function GroupHeading({ set }: { set: GearPlanGroup["set"] }) {
+	const t = useTranslations("heroGear.plan");
+	const tTab = useTranslations("heroGear.tab");
+	const title = set.heroId
+		? t("groupTitle", {
+				hero: findHero(set.heroId)?.name ?? tTab("unknownHero"),
+				set: set.name,
+			})
+		: set.name;
+
+	return (
+		<div className="border-line flex items-center justify-between gap-3 border-b-[1.5px] pb-2">
+			<h3 className="font-semibold">{title}</h3>
+			<Badge tone="added">{troopLabel(set.troopType)}</Badge>
+		</div>
 	);
 }
 
@@ -262,13 +292,12 @@ function PieceBlock({
 		<Card className="flex flex-col gap-3 p-4">
 			<div className="flex items-start justify-between gap-3">
 				<div className="flex flex-col gap-1">
-					<h3 className="font-semibold">{title}</h3>
-					<span className="flex gap-1.5">
-						<Badge tone="added">{troopLabel(set.troopType)}</Badge>
-						{!isMythic(piece) && (
+					<h4 className="font-semibold">{slotName(ref.slot)}</h4>
+					{!isMythic(piece) && (
+						<span className="flex gap-1.5">
 							<Badge tone="locked">{t(`qualities.${qualityOf(piece)}`)}</Badge>
-						)}
-					</span>
+						</span>
+					)}
 				</div>
 				<IconButton
 					label={t("remove", { title })}
@@ -454,7 +483,6 @@ function PlanResult({ plan }: { plan: GearPlanResult }) {
 					))}
 				</div>
 			)}
-			<p className="text-muted text-xs">{t("result.note")}</p>
 		</Card>
 	);
 }

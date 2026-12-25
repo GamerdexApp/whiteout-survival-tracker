@@ -544,6 +544,39 @@ export interface GearPlanResult {
   milestones: { label: string; stat: string }[];
 }
 
+export interface GearPlanGroup {
+  set: HeroGearSet;
+  rows: GearPlanRow[];
+}
+
+/**
+ * The plan rows grouped by gear set. Sets linked to a hero come first, by hero name and then set
+ * name. Sets with no hero follow, by set name. A group lists its pieces in the order of the game
+ * slots. The rows of the plan keep the order in which they were added.
+ */
+export const groupPlanRows = (rows: GearPlanRow[]): GearPlanGroup[] => {
+  const groups = new Map<string, GearPlanGroup>();
+  rows.forEach((row) => {
+    const group = groups.get(row.set.id) ?? { set: row.set, rows: [] };
+    group.rows.push(row);
+    groups.set(row.set.id, group);
+  });
+  const linked = (group: GearPlanGroup) => group.set.heroId !== undefined;
+  return [...groups.values()]
+    .map((group) => ({
+      ...group,
+      rows: [...group.rows].sort(
+        (a, b) => slotIds.indexOf(a.ref.slot) - slotIds.indexOf(b.ref.slot),
+      ),
+    }))
+    .sort(
+      (a, b) =>
+        Number(linked(b)) - Number(linked(a)) ||
+        heroNameOf(a.set).localeCompare(heroNameOf(b.set)) ||
+        a.set.name.localeCompare(b.set.name),
+    );
+};
+
 export const runGearPlan = (
   chief: Playthrough,
   refs: PlanPieceRef[],
