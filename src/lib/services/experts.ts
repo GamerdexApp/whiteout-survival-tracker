@@ -226,6 +226,23 @@ export const affinityRowOf = (expert: Expert, level: number) =>
 export const affinityNeededFor = (expert: Expert, level: number) =>
   level >= MAX_AFFINITY ? 0 : affinityRowOf(expert, level + 1).affinityRequired;
 
+/** The highest level that `points` pay for in a row from `level`. It stays at `level` when the points do not pay the next one. */
+export const affinityLevelCovered = (
+  expert: Expert,
+  level: number,
+  points: number,
+) => {
+  let covered = level;
+  let remaining = points;
+  while (covered < MAX_AFFINITY) {
+    const cost = affinityNeededFor(expert, covered);
+    if (remaining < cost) break;
+    remaining -= cost;
+    covered += 1;
+  }
+  return covered;
+};
+
 /** The points of every level above `from` up to and including `to`. */
 export const affinityBetween = (expert: Expert, from: number, to: number) =>
   expert.affinityLevels
@@ -259,6 +276,23 @@ export const skillExpBetween = (skill: ExpertSkill, from: number, to: number) =>
   Array.from({ length: Math.max(0, to - from) }, (_, index) =>
     nextLevelCostOf(skill, from + index),
   ).reduce((sum, exp) => sum + exp, 0);
+
+/** The highest skill level that `exp` pays for in a row from `level`. It stays at `level` when the EXP does not pay the next one. */
+export const skillLevelCovered = (
+  skill: ExpertSkill,
+  level: number,
+  exp: number,
+) => {
+  let covered = level;
+  let remaining = exp;
+  while (covered < skill.maxLevel) {
+    const cost = skillExpNeededFor(skill, covered);
+    if (remaining < cost) break;
+    remaining -= cost;
+    covered += 1;
+  }
+  return covered;
+};
 
 /** The most EXP a skill can still use: every level from the current one to the top. */
 export const skillExpToMax = (skill: ExpertSkill, level: number) =>

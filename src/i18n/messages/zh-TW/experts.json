@@ -31,8 +31,7 @@
         "emptyTitle": "沒有符合的專家",
         "emptyDescription": "請更改搜尋或篩選以查看更多專家。",
         "reset": "重設篩選",
-        "status": "顯示 {shown} / {total}。目標在這裡唯讀，請在「規劃」中設定。等級為 10 的倍數時，專家進階之前會以前一級的加成計算。每次變更都會立即儲存。",
-        "lockedNote": "{count} 位在較晚的伺服器天數前鎖定。"
+        "status": "顯示 {shown} / {total}。目標在這裡唯讀，請在「規劃」中設定。"
     },
     "toast": {
         "notRecruitedTitle": "尚未招募 {name}",
@@ -84,6 +83,7 @@
         "buffs": "增益 {stats}",
         "expEnough": "足夠升到 {level} 級",
         "affinityEnough": "足夠升到 {level} 級",
+        "enoughRange": "足夠升到第{from}至{to}級",
         "skillLocked": "在關係等級 {level} 且已進階時解鎖。",
         "skillCapped": "{next} 級需要關係等級 {level} 且已進階。",
         "sigilsOwned": "持有 Sigil",

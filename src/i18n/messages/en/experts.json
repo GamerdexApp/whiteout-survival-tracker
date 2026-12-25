@@ -31,8 +31,7 @@
         "emptyTitle": "No experts match",
         "emptyDescription": "Change the search or the filters to see more experts.",
         "reset": "Reset filters",
-        "status": "Showing {shown} of {total}. Goals are read only here and are set in Plan. At a level divisible by 10 the bonus of the level before counts until the expert is advanced. Every change saves at once.",
-        "lockedNote": "{count} locked until a later server day."
+        "status": "Showing {shown} of {total}. Goals are read only here and are set in Plan."
     },
     "toast": {
         "notRecruitedTitle": "{name} is not recruited",
@@ -84,6 +83,7 @@
         "buffs": "Buffs {stats}",
         "expEnough": "Enough for level {level}",
         "affinityEnough": "Enough for level {level}",
+        "enoughRange": "Enough for levels {from} to {to}",
         "skillLocked": "Unlocks at relationship level {level}, advanced.",
         "skillCapped": "Level {next} needs relationship level {level}, advanced.",
         "sigilsOwned": "Sigils owned",

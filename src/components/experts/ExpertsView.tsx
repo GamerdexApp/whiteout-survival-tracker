@@ -232,8 +232,6 @@ export function ExpertsView({ chief }: { chief: Playthrough }) {
 					shown: formatNumber(visible.length),
 					total: formatNumber(views.length),
 				})}
-				{summary.lockedByAge > 0 &&
-					` ${t("toolbar.lockedNote", { count: formatNumber(summary.lockedByAge) })}`}
 			</p>
 
 			<ExpertLearning

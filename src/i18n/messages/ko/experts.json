@@ -31,8 +31,7 @@
         "emptyTitle": "일치하는 전문가가 없어요",
         "emptyDescription": "검색어나 필터를 바꿔 더 많은 전문가를 찾아보세요.",
         "reset": "필터 초기화",
-        "status": "{total}명 중 {shown}명 표시 중. 목표는 여기서 읽기 전용이며 계획에서 설정해요. 10으로 나누어떨어지는 레벨에서는 전문가를 승급하기 전까지 이전 레벨의 보너스가 적용돼요. 변경 사항은 바로 저장돼요.",
-        "lockedNote": "{count}명은 이후 서버 일차까지 잠김."
+        "status": "{total}명 중 {shown}명 표시 중. 목표는 여기서 읽기 전용이며 계획에서 설정해요."
     },
     "toast": {
         "notRecruitedTitle": "{name}을(를) 영입하지 않았어요",
@@ -84,6 +83,7 @@
         "buffs": "버프 {stats}",
         "expEnough": "{level}레벨에 충분",
         "affinityEnough": "{level}레벨에 충분",
+        "enoughRange": "레벨 {from}부터 {to}까지 충분해요",
         "skillLocked": "관계 레벨 {level}에서 승급하면 해금돼요.",
         "skillCapped": "{next}레벨은 관계 레벨 {level}에서 승급해야 해요.",
         "sigilsOwned": "보유 인장",

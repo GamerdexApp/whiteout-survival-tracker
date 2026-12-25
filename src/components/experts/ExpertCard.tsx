@@ -7,6 +7,7 @@ import { formatDecimal, formatNumber } from "@/lib/format";
 import type { ExpertChange, ExpertView } from "@/service/experts";
 import {
 	affinityGoalOf,
+	affinityLevelCovered,
 	affinityNeededFor,
 	bonusLevelFor,
 	bonusNowOf,
@@ -19,6 +20,7 @@ import {
 	skillFloorOf,
 	skillGateOf,
 	skillGoalOf,
+	skillLevelCovered,
 	statNamesOf,
 	talentEffectOf,
 	talentLevelOf,
@@ -150,6 +152,10 @@ function RecruitedBody({
 	const tens = isAdvancementLevel(level);
 	const relationship = relationshipAt(bonusLevelFor(level, view.advanced));
 	const needed = affinityNeededFor(expert, level);
+	const enoughText = (single: "affinityEnough" | "expEnough", from: number, to: number) =>
+		to > from
+			? t("card.enoughRange", { from: formatNumber(from), to: formatNumber(to) })
+			: t(`card.${single}`, { level: formatNumber(from) });
 	const bonus = bonusNowOf(view);
 	const next = nextAdvancementOf(view);
 	const power = expertPowerOf(view);
@@ -232,7 +238,11 @@ function RecruitedBody({
 					</span>
 					{view.affinityAvailable >= needed && (
 						<span className="text-kept font-mono text-xs">
-							{t("card.affinityEnough", { level: formatNumber(level + 1) })}
+							{enoughText(
+								"affinityEnough",
+								level + 1,
+								affinityLevelCovered(expert, level, view.affinityAvailable)
+							)}
 						</span>
 					)}
 				</ExpertRow>
@@ -325,9 +335,15 @@ function RecruitedBody({
 									</span>
 									{view.skillExp[index] >= skillNeeded && (
 										<span className="text-kept font-mono text-xs">
-											{t("card.expEnough", {
-												level: formatNumber(skillLevel + 1),
-											})}
+											{enoughText(
+												"expEnough",
+												skillLevel + 1,
+												skillLevelCovered(
+													skill,
+													skillLevel,
+													view.skillExp[index]
+												)
+											)}
 										</span>
 									)}
 								</div>

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ExpertState, Playthrough } from "@/types/app";
 import {
   affinityAvailable,
+  affinityLevelCovered,
   applyExpertChange,
   buildExpertViews,
   expertPlanChecks,
@@ -9,11 +10,13 @@ import {
   runExpertsPlan,
   sanitizeGoal,
   skillCapOf,
+  skillExpBetween,
   skillFloorOf,
   skillGateOf,
   skillGoalCapOf,
   skillGoalFloorOf,
   skillGoalGateOf,
+  skillLevelCovered,
 } from "@/service/experts";
 import type { ExpertView } from "@/service/experts";
 import { veteranChief, withInventory } from "./fixtures";
@@ -241,5 +244,29 @@ describe("expert plan stock", () => {
     expect(learningMinutesUsed(plan, chief)).toBe(180);
     const shared = { ...chief, generalSpeedupShare: { experts: 50 } };
     expect(learningMinutesUsed(plan, shared)).toBe(480);
+  });
+});
+
+describe("levels covered by held points", () => {
+  const expert = () => viewOf(cyrille({ affinity: 90 })).expert;
+
+  it("counts the highest affinity level that the held points pay for in a row", () => {
+    // Levels 91 to 94 cost 3,500 + 3,550 + 3,600 + 3,650 = 14,300 and level 95 adds 3,700.
+    expect(affinityLevelCovered(expert(), 90, 16_000)).toBe(94);
+    expect(affinityLevelCovered(expert(), 90, 14_299)).toBe(93);
+    expect(affinityLevelCovered(expert(), 90, 3_499)).toBe(90);
+  });
+
+  it("stops at the top affinity level", () => {
+    expect(affinityLevelCovered(expert(), 98, 1_000_000)).toBe(100);
+  });
+
+  it("counts the highest skill level that the held EXP pays for in a row", () => {
+    const skill = expert().skills[SKILLS.entrapment];
+    const upToFour = skillExpBetween(skill, 1, 4);
+
+    expect(skillLevelCovered(skill, 1, upToFour)).toBe(4);
+    expect(skillLevelCovered(skill, 1, upToFour - 1)).toBe(3);
+    expect(skillLevelCovered(skill, 1, 10_000_000)).toBe(skill.maxLevel);
   });
 });

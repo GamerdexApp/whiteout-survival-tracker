@@ -31,8 +31,7 @@
         "emptyTitle": "Aucun expert ne correspond",
         "emptyDescription": "Modifiez la recherche ou les filtres pour voir plus d'experts.",
         "reset": "Réinitialiser les filtres",
-        "status": "{shown} affichés sur {total}. Les objectifs sont en lecture seule ici et se définissent dans Plan. À un niveau divisible par 10, le bonus du niveau précédent s'applique jusqu'à l'avancement de l'expert. Chaque modification est enregistrée aussitôt.",
-        "lockedNote": "{count} verrouillés jusqu'à un jour de serveur ultérieur."
+        "status": "{shown} affichés sur {total}. Les objectifs sont en lecture seule ici et se définissent dans Plan."
     },
     "toast": {
         "notRecruitedTitle": "{name} n'est pas recruté",
@@ -84,6 +83,7 @@
         "buffs": "Renforce {stats}",
         "expEnough": "Suffisant pour le niveau {level}",
         "affinityEnough": "Suffisant pour le niveau {level}",
+        "enoughRange": "Suffisant pour les niveaux {from} à {to}",
         "skillLocked": "Se débloque au niveau de relation {level}, avancé.",
         "skillCapped": "Le niveau {next} demande le niveau de relation {level}, avancé.",
         "sigilsOwned": "Sceaux possédés",

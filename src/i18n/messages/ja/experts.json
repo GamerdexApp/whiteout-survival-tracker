@@ -31,8 +31,7 @@
         "emptyTitle": "一致するエキスパートがいません",
         "emptyDescription": "検索条件またはフィルターを変更すると、他のエキスパートを表示できます。",
         "reset": "フィルターをリセット",
-        "status": "{total}人中{shown}人を表示。目標はここでは読み取り専用で、プランで設定します。10で割り切れるレベルでは、エキスパートを昇格させるまで、ひとつ前のレベルのボーナスが適用されます。変更はすべてすぐに保存されます。",
-        "lockedNote": "{count}人は、後のサーバー日数までロック中です。"
+        "status": "{total}人中{shown}人を表示。目標はここでは読み取り専用で、プランで設定します。"
     },
     "toast": {
         "notRecruitedTitle": "{name}は未採用です",
@@ -84,6 +83,7 @@
         "buffs": "バフ {stats}",
         "expEnough": "レベル{level}に十分",
         "affinityEnough": "レベル{level}に十分",
+        "enoughRange": "レベル{from}から{to}まで足ります",
         "skillLocked": "関係レベル{level}で昇格済みになると解放されます。",
         "skillCapped": "レベル{next}には関係レベル{level}での昇格が必要です。",
         "sigilsOwned": "所持シジル",

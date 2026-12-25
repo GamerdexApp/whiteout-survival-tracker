@@ -31,8 +31,7 @@
         "emptyTitle": "没有匹配的专家",
         "emptyDescription": "修改搜索或筛选，即可查看更多专家。",
         "reset": "重置筛选",
-        "status": "显示{shown} / {total}。目标在此处只读，请在计划中设置。等级为 10 的倍数时，在专家进阶之前，按上一级的加成计算。每次更改都会立即保存。",
-        "lockedNote": "{count}位在之后的开服天数前未解锁。"
+        "status": "显示{shown} / {total}。目标在此处只读，请在计划中设置。"
     },
     "toast": {
         "notRecruitedTitle": "未招募{name}",
@@ -84,6 +83,7 @@
         "buffs": "增益{stats}",
         "expEnough": "足够升到{level}级",
         "affinityEnough": "足够升到{level}级",
+        "enoughRange": "足够升到第{from}至{to}级",
         "skillLocked": "在关系等级 {level} 且已进阶时解锁。",
         "skillCapped": "{next}级需要关系等级 {level} 且已进阶。",
         "sigilsOwned": "已有徽章",
