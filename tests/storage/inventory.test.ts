@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { learningSpeedupMinutes } from "@/service/experts";
 import {
   constructionSpeedupMinutes,
   generalMinutesApplied,
@@ -14,6 +15,7 @@ import {
   withOwnedCount,
   withOwnedCounts,
 } from "@/service/inventory";
+import { troopSpeedupStock } from "@/service/troopsPlan";
 import { emptyChief, withInventory } from "./fixtures";
 
 describe("owned counts", () => {
@@ -71,6 +73,63 @@ describe("speedup stock", () => {
     expect(speedupStock(chief).map((stock) => stock.type)).toContain(
       "learning",
     );
+  });
+});
+
+describe("speedup stock with the 3h and 8h speedups", () => {
+  const types = [
+    "general",
+    "construction",
+    "troop",
+    "research",
+    "learning",
+    "healing",
+  ] as const;
+
+  it.each(types)(
+    "adds 3h as 180 minutes and 8h as 480 minutes for %s",
+    (type) => {
+      const chief = withInventory(emptyChief(), {
+        [`speedup-${type}-3h`]: 2,
+        [`speedup-${type}-8h`]: 3,
+        [`speedup-${type}-5m`]: 1,
+      });
+      const stock = speedupStock(chief).find((entry) => entry.type === type)!;
+
+      expect(stock.minutes).toBe(2 * 180 + 3 * 480 + 5);
+      expect(stock.parts).toEqual([
+        { name: "5m", count: 1 },
+        { name: "3h", count: 2 },
+        { name: "8h", count: 3 },
+      ]);
+    },
+  );
+
+  it("feeds the 3h and 8h speedups into each plan, with the share of the general ones", () => {
+    const chief = {
+      ...withInventory(emptyChief(), {
+        "speedup-construction-8h": 1,
+        "speedup-research-3h": 2,
+        "speedup-learning-8h": 1,
+        "speedup-troop-3h": 1,
+        "speedup-general-8h": 2,
+      }),
+      generalSpeedupShare: {
+        buildings: 50,
+        research: 25,
+        experts: 10,
+        troops: 15,
+      },
+    };
+
+    expect(constructionSpeedupMinutes(chief)).toBe(480 + 480);
+    expect(researchSpeedupMinutes(chief)).toBe(360 + 240);
+    expect(learningSpeedupMinutes(chief)).toBe(480 + 96);
+    expect(troopSpeedupStock(chief)).toEqual({
+      training: 180,
+      general: 144,
+      total: 324,
+    });
   });
 });
 
