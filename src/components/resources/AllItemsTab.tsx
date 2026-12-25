@@ -16,6 +16,7 @@ import {
 	anyResourcePossible,
 	enhancementXpOwned,
 	expertTotals,
+	petChestPossible,
 	resourceTotals,
 } from "@/service/resourceTotals";
 import { allItems, findItem, itemCategories, STOCK_STRIP_ITEM_IDS } from "@/data/game/items";
@@ -34,6 +35,15 @@ type CategoryFilter = "all" | ItemCategory;
 type ShowFilter = "all" | "owned" | "unknown";
 
 const showFilters: ShowFilter[] = ["all", "owned", "unknown"];
+
+function TotalRow({ label, value }: { label: string; value: number }) {
+	return (
+		<span className="flex justify-between gap-2">
+			<span className="text-muted text-xs">{label}</span>
+			<span className="font-mono text-sm font-medium">{formatNumber(value)}</span>
+		</span>
+	);
+}
 
 export function AllItemsTab({ chief }: { chief: Playthrough }) {
 	const t = useTranslations("resources");
@@ -194,25 +204,19 @@ export function AllItemsTab({ chief }: { chief: Playthrough }) {
 							<SectionLabel className="text-muted">
 								{tv(`speedups.types.${stock.type}`)}
 							</SectionLabel>
-							<span className="font-mono text-lg font-medium">
-								{stock.minutes === 0
-									? tv("speedups.none")
-									: formatDuration(stock.minutes * 60)}
-							</span>
-							<span className="text-muted text-xs">
-								{stock.minutes === 0
-									? tv("speedups.noneOwned")
-									: tv("speedups.owned", {
+							<span className="flex flex-wrap items-baseline gap-x-2">
+								<span className="font-mono text-lg font-medium">
+									{stock.minutes === 0
+										? tv("speedups.none")
+										: formatDuration(stock.minutes * 60)}
+								</span>
+								{stock.minutes > 0 && (
+									<span className="text-muted font-mono text-xs">
+										{tv("speedups.minutesTotal", {
 											minutes: formatNumber(stock.minutes),
-											parts: stock.parts
-												.map((part) =>
-													tv("speedups.part", {
-														count: formatNumber(part.count),
-														name: part.name,
-													})
-												)
-												.join(tv("speedups.partSeparator")),
 										})}
+									</span>
+								)}
 							</span>
 						</Card>
 					))}
@@ -229,13 +233,12 @@ export function AllItemsTab({ chief }: { chief: Playthrough }) {
 							<span className="font-mono text-lg font-medium">
 								{formatNumber(entry.total)}
 							</span>
-							<span className="text-muted text-xs">
-								{tv("totals.loose")} {formatNumber(entry.loose)}
-								{" · "}
-								{tv("totals.packs")} {formatNumber(entry.packs)}
-								{" · "}
-								{tv("totals.securedPacks")} {formatNumber(entry.securedPacks)}
-							</span>
+							<TotalRow label={tv("totals.loose")} value={entry.loose} />
+							<TotalRow label={tv("totals.packs")} value={entry.packs} />
+							<TotalRow
+								label={tv("totals.securedPacks")}
+								value={entry.securedPacks}
+							/>
 						</Card>
 					))}
 					<Card className="col-span-2 flex flex-col gap-0.5 px-3 py-2 lg:col-span-1">
@@ -275,14 +278,23 @@ export function AllItemsTab({ chief }: { chief: Playthrough }) {
 						<span className="font-mono text-lg font-medium">
 							{formatNumber(experts.affinity)}
 						</span>
-						<span className="text-muted text-xs">
-							{experts.gifts
-								.map(
-									(gift) =>
-										`${findItem(gift.itemId)?.name} ${formatNumber(gift.count)}`
-								)
-								.join(" · ")}
-						</span>
+					</Card>
+				</div>
+			)}
+
+			{category === "Pet" && (
+				<div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+					<Card className="col-span-2 flex flex-col gap-0.5 px-3 py-2 lg:col-span-1">
+						<SectionLabel className="text-muted">
+							{tv("totals.petChestTitle")}
+						</SectionLabel>
+						{petChestPossible(chief).map((entry) => (
+							<TotalRow
+								key={entry.itemId}
+								label={findItem(entry.itemId)?.name ?? entry.itemId}
+								value={entry.amount}
+							/>
+						))}
 					</Card>
 				</div>
 			)}

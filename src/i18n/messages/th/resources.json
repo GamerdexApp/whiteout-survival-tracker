@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "ไม่มี",
-            "noneOwned": "ไม่มีตัวเร่งเวลา",
-            "owned": "{minutes} นาที: {parts}",
-            "part": "{count} x {name}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} นาที",
             "types": {
                 "general": "ทั่วไป",
                 "construction": "ก่อสร้าง",
@@ -86,6 +83,7 @@
             "packs": "แพ็ก",
             "securedPacks": "แพ็กปลอดภัย",
             "anyTitle": "ชนิดใดก็ได้ (หีบ)",
+            "petChestTitle": "ชนิดใดก็ได้ (หีบสัตว์เลี้ยง)",
             "enhancementXp": "XP การเสริมพลัง",
             "commonSigils": "ตราทั่วไป",
             "books": "หนังสือ",

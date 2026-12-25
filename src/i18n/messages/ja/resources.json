@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "なし",
-            "noneOwned": "スピードアップの所有なし",
-            "owned": "{minutes}分: {parts}",
-            "part": "{name} × {count}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} 分",
             "types": {
                 "general": "汎用",
                 "construction": "建設",
@@ -86,6 +83,7 @@
             "packs": "パック",
             "securedPacks": "保護パック",
             "anyTitle": "任意（宝箱）",
+            "petChestTitle": "任意（ペット宝箱）",
             "enhancementXp": "強化XP",
             "commonSigils": "共通の印章",
             "books": "本",

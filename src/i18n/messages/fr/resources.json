@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "Aucune",
-            "noneOwned": "Aucune accélération possédée",
-            "owned": "{minutes} min : {parts}",
-            "part": "{count} x {name}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} min",
             "types": {
                 "general": "Générale",
                 "construction": "Construction",
@@ -86,6 +83,7 @@
             "packs": "Paquets",
             "securedPacks": "Paquets sécurisés",
             "anyTitle": "N'importe lequel (coffres)",
+            "petChestTitle": "N'importe lequel (coffres de familiers)",
             "enhancementXp": "XP d'amélioration",
             "commonSigils": "Sceaux communs",
             "books": "Livres",

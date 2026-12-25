@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "无",
-            "noneOwned": "没有加速道具",
-            "owned": "{minutes}分：{parts}",
-            "part": "{count} x {name}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} 分",
             "types": {
                 "general": "通用",
                 "construction": "建造",
@@ -86,6 +83,7 @@
             "packs": "礼包",
             "securedPacks": "安全礼包",
             "anyTitle": "任意（宝箱）",
+            "petChestTitle": "任意（宠物宝箱）",
             "enhancementXp": "强化经验",
             "commonSigils": "通用印记",
             "books": "书籍",

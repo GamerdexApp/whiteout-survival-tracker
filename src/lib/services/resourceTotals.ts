@@ -1,5 +1,6 @@
 import type { Playthrough } from "@/types/app";
 import { ENHANCEMENT_XP_SOURCES } from "@/data/game/heroGear";
+import { allItems, findItem } from "@/data/game/items";
 import {
   AFFINITY_GIFT_ITEM_IDS,
   BASE_RESOURCE_IDS,
@@ -189,7 +190,6 @@ export interface ExpertTotals {
   commonSigils: number;
   books: number;
   affinity: number;
-  gifts: { itemId: string; count: number }[];
 }
 
 export const expertTotals = (chief: Playthrough): ExpertTotals => {
@@ -204,7 +204,6 @@ export const expertTotals = (chief: Playthrough): ExpertTotals => {
       (sum, gift) => sum + gift.count * AFFINITY_PER_GIFT[gift.itemId],
       0,
     ),
-    gifts,
   };
 };
 
@@ -213,3 +212,33 @@ export const enhancementXpOwned = (chief: Playthrough) =>
     (sum, source) => sum + ownedCount(chief, source.itemId) * source.value,
     0,
   );
+
+const PET_CHEST_ID = "pet-advancement-materials-custom-chest";
+
+/** The rewards the package lists in the description of the Pet Advancement Materials Custom Chest. */
+const petChestRewards = (): { itemId: string; perChest: number }[] => {
+  const description = findItem(PET_CHEST_ID)?.description ?? "";
+  return description
+    .slice(description.indexOf(":") + 1)
+    .split(",")
+    .flatMap((part) => {
+      const match = /^\s*(.+?) \*(\d+)\.?\s*$/.exec(part);
+      const item = allItems.find(
+        (entry) => entry.name.toLowerCase() === match?.[1].toLowerCase(),
+      );
+      return match && item
+        ? [{ itemId: item.id, perChest: Number(match[2]) }]
+        : [];
+    });
+};
+
+const petChestRewardList = petChestRewards();
+
+/** What the owned Pet Advancement Materials Custom Chests give if all of them are opened as that reward. */
+export const petChestPossible = (
+  chief: Playthrough,
+): { itemId: string; amount: number }[] =>
+  petChestRewardList.map(({ itemId, perChest }) => ({
+    itemId,
+    amount: ownedCount(chief, PET_CHEST_ID) * perChest,
+  }));

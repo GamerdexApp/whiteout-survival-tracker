@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "없음",
-            "noneOwned": "보유한 가속 없음",
-            "owned": "{minutes}분: {parts}",
-            "part": "{name} x {count}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} 분",
             "types": {
                 "general": "일반",
                 "construction": "건설",
@@ -86,6 +83,7 @@
             "packs": "묶음",
             "securedPacks": "보호 묶음",
             "anyTitle": "아무거나 (상자)",
+            "petChestTitle": "아무거나 (펫 상자)",
             "enhancementXp": "강화 XP",
             "commonSigils": "공용 인장",
             "books": "책",

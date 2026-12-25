@@ -40,10 +40,7 @@
         },
         "speedups": {
             "none": "Нет",
-            "noneOwned": "Ускорений нет",
-            "owned": "{minutes} мин: {parts}",
-            "part": "{count} x {name}",
-            "partSeparator": " + ",
+            "minutesTotal": "-> {minutes} мин",
             "types": {
                 "general": "Общие",
                 "construction": "Строительство",
@@ -86,6 +83,7 @@
             "packs": "Пачки",
             "securedPacks": "Защищённые пачки",
             "anyTitle": "Любой (сундуки)",
+            "petChestTitle": "Любой (сундуки питомцев)",
             "enhancementXp": "Опыт усиления",
             "commonSigils": "Общие печати",
             "books": "Книги",

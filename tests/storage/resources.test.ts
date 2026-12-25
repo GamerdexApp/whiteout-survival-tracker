@@ -26,6 +26,7 @@ import {
   anyResourcePossible,
   enhancementXpOwned,
   expertTotals,
+  petChestPossible,
   resourceStocks,
   resourceTotalOf,
   resourceTotals,
@@ -153,6 +154,24 @@ describe("resource totals with the 100 packs", () => {
   });
 });
 
+describe("pet chests", () => {
+  it("gives every owned chest as one reward, with the amounts of its description", () => {
+    const chief = withInventory(emptyChief(), {
+      "pet-advancement-materials-custom-chest": 3,
+      "taming-manual": 100,
+    });
+
+    expect(petChestPossible(chief)).toEqual([
+      { itemId: "taming-manual", amount: 21 },
+      { itemId: "energizing-potion", amount: 6 },
+      { itemId: "strengthening-serum", amount: 3 },
+    ]);
+    expect(petChestPossible(emptyChief()).map((entry) => entry.amount)).toEqual(
+      [0, 0, 0],
+    );
+  });
+});
+
 describe("any resource chests", () => {
   it("counts the secured chests with the same amounts as the plain ones", () => {
     const chief = withInventory(emptyChief(), {
@@ -196,7 +215,6 @@ describe("expert totals", () => {
     expect(totals.affinity).toBe(9_870);
     expect(totals.commonSigils).toBe(10);
     expect(totals.books).toBe(11);
-    expect(totals.gifts.map((gift) => gift.count)).toEqual([7, 8, 9]);
   });
 });
 
