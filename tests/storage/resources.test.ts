@@ -63,19 +63,20 @@ describe("core resource rows", () => {
     expect(missing).toEqual([]);
   });
 
-  it("gives Coal and Iron a 100 pack and no secured 100 pack", () => {
-    const sizes = (resourceId: string, secured: boolean) =>
-      packRows
-        .find(
-          (row) => row.resourceId === resourceId && row.secured === secured,
-        )!
-        .cells.map((cell) => cell.size);
-
-    expect(sizes("meat", false)).toEqual([1_000, 10_000, 100_000, 1_000_000]);
-    expect(sizes("coal", false)).toEqual([
-      100, 1_000, 10_000, 100_000, 1_000_000,
+  it("gives every resource, secured or not, packs of 100 up to 1M", () => {
+    expect(packRows).toHaveLength(8);
+    for (const row of packRows) {
+      expect(row.cells.map((cell) => cell.size)).toEqual([
+        100, 1_000, 10_000, 100_000, 1_000_000,
+      ]);
+    }
+    expect(packRows[5].cells.map((cell) => cell.itemId)).toEqual([
+      "coal-100-secured",
+      "coal-1k-secured",
+      "coal-10k-secured",
+      "coal-100k-secured",
+      "coal-1m-secured",
     ]);
-    expect(sizes("iron", true)).toEqual([1_000, 10_000, 100_000, 1_000_000]);
   });
 
   it("lists every speedup type with its durations in order", () => {
@@ -111,6 +112,44 @@ describe("resource totals", () => {
       "coal",
       "iron",
     ]);
+  });
+});
+
+describe("resource totals with the 100 packs", () => {
+  it("counts the 100 pack of every resource, secured or not", () => {
+    const chief = withInventory(emptyChief(), {
+      "meat-100": 3,
+      "meat-100-secured": 4,
+      "wood-100": 5,
+      "wood-100-secured": 6,
+      "coal-100-secured": 7,
+      "iron-100": 8,
+    });
+    const totals = Object.fromEntries(
+      resourceTotals(chief).map((entry) => [entry.resourceId, entry]),
+    );
+
+    expect(totals.meat).toMatchObject({
+      packs: 300,
+      securedPacks: 400,
+      total: 700,
+    });
+    expect(totals.wood).toMatchObject({
+      packs: 500,
+      securedPacks: 600,
+      total: 1_100,
+    });
+    expect(totals.coal).toMatchObject({
+      packs: 0,
+      securedPacks: 700,
+      total: 700,
+    });
+    expect(totals.iron).toMatchObject({
+      packs: 800,
+      securedPacks: 0,
+      total: 800,
+    });
+    expect(resourceStocks(chief, {}).wood.packs).toBe(1_100);
   });
 });
 
