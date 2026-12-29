@@ -5,6 +5,16 @@
         "range": "Hari {range}",
         "stage": "Tahap {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power kini menghitung bahan",
+        "description": "Chief Charm dan Chief Gear tidak lagi dihitung dari poin skor, tetapi dari setiap bahan yang dipakai. Hitungan yang tersimpan di baris lama tidak mendapat poin sampai kamu memperbarui.",
+        "plans": "{count, plural, other {{amount} rencana yang diekspor dibuat ulang dari rencana tersimpannya, pada hari yang sama.}}",
+        "manual": "{count, plural, other {{amount} hitungan yang diketik di baris lama dihapus.}}",
+        "action": "Perbarui penilaian",
+        "toastTitle": "Penilaian diperbarui",
+        "toastMessage": "State of Power kini menghitung bahan dari rencanamu.",
+        "undo": "Urungkan"
+    },
     "page": {
         "title": "Core Events",
         "subline": "{chief} · {details}"

@@ -5,6 +5,16 @@
         "range": "Ngày {range}",
         "stage": "Giai đoạn {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power giờ tính điểm theo vật liệu",
+        "description": "Chief Charm và Chief Gear không còn tính điểm theo điểm số nữa mà tính cho từng vật liệu đã dùng. Số đếm lưu ở các dòng cũ sẽ không được tính điểm cho đến khi bạn cập nhật.",
+        "plans": "{count, plural, other {{amount} kế hoạch đã xuất được dựng lại từ kế hoạch đã lưu, trong cùng ngày.}}",
+        "manual": "{count, plural, other {{amount} số đếm đã nhập ở dòng cũ sẽ bị xóa.}}",
+        "action": "Cập nhật cách tính điểm",
+        "toastTitle": "Đã cập nhật cách tính điểm",
+        "toastMessage": "State of Power giờ tính điểm theo vật liệu trong kế hoạch của bạn.",
+        "undo": "Hoàn tác"
+    },
     "page": {
         "title": "Sự kiện chính",
         "subline": "{chief} · {details}"

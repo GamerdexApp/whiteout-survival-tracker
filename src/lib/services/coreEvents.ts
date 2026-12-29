@@ -103,6 +103,8 @@ export interface ScoringRow {
   action: string;
   points: number;
   itemId?: string;
+  /** How many items one payment of `points` covers. Absent means 1. */
+  quantity?: number;
 }
 
 export const scoringRowsOf = (
@@ -116,6 +118,7 @@ export const scoringRowsOf = (
     action: row.action,
     points: row.points,
     itemId: row.itemId,
+    quantity: row.quantity,
   }));
 
 /** The note of a day from the package. King of Icefield shows none. */

@@ -5,6 +5,16 @@
         "range": "{range}日目",
         "stage": "ステージ{number}"
     },
+    "scoringUpdate": {
+        "title": "State of Powerは素材でポイントが付くようになりました",
+        "description": "Chief CharmとChief Gearはスコアのポイントではなく、使った素材ごとにポイントが付きます。古い行に保存した回数は、更新するまでポイントになりません。",
+        "plans": "{count, plural, other {エクスポート済みの{amount}件のプランを、保存済みのプランから同じ日に作り直します。}}",
+        "manual": "{count, plural, other {古い行に入力した{amount}件の回数を消去します。}}",
+        "action": "ポイント計算を更新",
+        "toastTitle": "ポイント計算を更新しました",
+        "toastMessage": "State of Powerはプランの素材でポイントが付くようになりました。",
+        "undo": "元に戻す"
+    },
     "page": {
         "title": "コアイベント",
         "subline": "{chief} · {details}"

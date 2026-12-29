@@ -38,3 +38,15 @@ export const BALDUR_SKILL = "Dawn Hymn";
 export const DEFAULT_HALL_SEASON = 1;
 
 export const MS_PER_DAY = 86_400_000;
+
+/**
+ * The State of Power row that pays for one item, such as Charm Guide or Hardened Alloy. The
+ * package gives these rows to the Chief Gear and Chief Charm materials.
+ */
+export const svsRowOfItem = (itemId: string) => {
+  const row = gameEventOf("svs")
+    .days?.flatMap((day) => day.scoring)
+    .find((scoring) => scoring.itemId === itemId);
+  if (!row) throw new Error(`State of Power has no scoring row for ${itemId}`);
+  return row;
+};

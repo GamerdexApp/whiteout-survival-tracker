@@ -5,6 +5,16 @@
         "range": "第 {range} 天",
         "stage": "第 {number} 階段"
     },
+    "scoringUpdate": {
+        "title": "State of Power 現在按材料計分",
+        "description": "Chief Charm 和 Chief Gear 不再按評分點數計分，而是按使用的每份材料計分。儲存在舊列上的數量在你更新之前不會計分。",
+        "plans": "{count, plural, other {已匯出的 {amount} 個計畫將根據其儲存的計畫在同一天重新產生。}}",
+        "manual": "{count, plural, other {在舊列上輸入的 {amount} 個數量將被清除。}}",
+        "action": "更新計分",
+        "toastTitle": "計分已更新",
+        "toastMessage": "State of Power 現在按你計畫中的材料計分。",
+        "undo": "復原"
+    },
     "page": {
         "title": "核心活動",
         "subline": "{chief} · {details}"

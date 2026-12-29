@@ -10,6 +10,8 @@ import { dayLabelOf } from "@/service/coreEvents";
 import {
 	eventSummaryOf,
 	firstDayByGroup,
+	isOfferedIn,
+	paymentsOf,
 	scoreGroup,
 	scoringDaysOf,
 	withExportedPlan,
@@ -175,7 +177,9 @@ export function ExportToEventFlyout({ open, chief, spec, onClose }: ExportToEven
 				{scoredGroups.flatMap(({ group, scored }) =>
 					(
 						scored?.lines ??
-						group.lines.map((line) => ({ line, row: undefined, points: 0 }))
+						group.lines
+							.filter((line) => isOfferedIn(line, event))
+							.map((line) => ({ line, row: undefined, points: 0 }))
 					).map(({ line, row, points }) => (
 						<div
 							key={`${group.id}-${line.id}`}
@@ -196,7 +200,9 @@ export function ExportToEventFlyout({ open, chief, spec, onClose }: ExportToEven
 								</span>
 							</span>
 							<span className="flex flex-col items-end font-mono">
-								<span>{formatNumber(line.units)}</span>
+								<span>
+									{formatNumber(row ? paymentsOf(line.units, row) : line.units)}
+								</span>
 								<span className={row ? "" : "text-xs"}>
 									{row
 										? t("points", { points: formatNumber(points) })

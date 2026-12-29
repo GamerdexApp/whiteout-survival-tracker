@@ -5,6 +5,16 @@
         "range": "Jours {range}",
         "stage": "Stade {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power compte désormais les matériaux",
+        "description": "Chief Charm et Chief Gear ne rapportent plus de points selon le score. Ils rapportent pour chaque matériau utilisé. Les compteurs enregistrés sur les anciennes lignes ne rapportent rien tant que vous ne mettez pas à jour.",
+        "plans": "{count, plural, one {{amount} plan exporté est reconstruit à partir de son plan enregistré, le même jour.} other {{amount} plans exportés sont reconstruits à partir de leurs plans enregistrés, le même jour.}}",
+        "manual": "{count, plural, one {{amount} compteur saisi sur une ancienne ligne est effacé.} other {{amount} compteurs saisis sur les anciennes lignes sont effacés.}}",
+        "action": "Mettre à jour le score",
+        "toastTitle": "Score mis à jour",
+        "toastMessage": "State of Power compte désormais les matériaux de vos plans.",
+        "undo": "Annuler"
+    },
     "page": {
         "title": "Événements clés",
         "subline": "{chief} · {details}"

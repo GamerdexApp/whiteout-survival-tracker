@@ -5,6 +5,16 @@
         "range": "Days {range}",
         "stage": "Stage {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power now scores materials",
+        "description": "Chief Charm and Chief Gear no longer score by score points. They score for each material used. Counts saved on the old rows score nothing until you update.",
+        "plans": "{count, plural, one {{amount} exported plan is rebuilt from its saved plan, on the same day.} other {{amount} exported plans are rebuilt from their saved plans, on the same day.}}",
+        "manual": "{count, plural, one {{amount} count typed on an old row is cleared.} other {{amount} counts typed on old rows are cleared.}}",
+        "action": "Update scoring",
+        "toastTitle": "Scoring updated",
+        "toastMessage": "State of Power now scores the materials of your plans.",
+        "undo": "Undo"
+    },
     "page": {
         "title": "Core Events",
         "subline": "{chief} · {details}"

@@ -5,6 +5,16 @@
         "range": "{range}일차",
         "stage": "{number}단계"
     },
+    "scoringUpdate": {
+        "title": "State of Power가 이제 재료에 점수를 줍니다",
+        "description": "Chief Charm과 Chief Gear는 더 이상 점수 포인트로 계산되지 않고, 사용한 재료마다 점수가 붙습니다. 이전 행에 저장한 횟수는 업데이트하기 전까지 점수가 되지 않습니다.",
+        "plans": "{count, plural, other {내보낸 계획 {amount}개를 저장된 계획에서 같은 날로 다시 만듭니다.}}",
+        "manual": "{count, plural, other {이전 행에 입력한 횟수 {amount}개를 지웁니다.}}",
+        "action": "점수 계산 업데이트",
+        "toastTitle": "점수 계산을 업데이트했습니다",
+        "toastMessage": "State of Power가 이제 계획의 재료에 점수를 줍니다.",
+        "undo": "실행 취소"
+    },
     "page": {
         "title": "핵심 이벤트",
         "subline": "{chief} · {details}"

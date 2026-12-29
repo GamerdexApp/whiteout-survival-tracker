@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { Playthrough } from "@/types/app";
 import { formatNumber } from "@/lib/format";
 import { dayLabelOf } from "@/service/coreEvents";
-import { earnablePointsOf } from "@/service/eventExport";
+import { earnablePointsOf, paymentsOf } from "@/service/eventExport";
 import type { ExportSpec } from "@/service/eventExport";
 import { Card } from "@/comps/ui/Card";
 
@@ -56,7 +56,11 @@ export function EarnablePoints({
 											<span>
 												{t("earnable.line", {
 													label: line.label,
-													units: formatNumber(line.units),
+													units: formatNumber(
+														row
+															? paymentsOf(line.units, row)
+															: line.units
+													),
 													each: formatNumber(row?.points ?? 0),
 												})}
 											</span>

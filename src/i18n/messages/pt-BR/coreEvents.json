@@ -5,6 +5,16 @@
         "range": "Dias {range}",
         "stage": "Etapa {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power agora pontua materiais",
+        "description": "Chief Charm e Chief Gear não pontuam mais por pontos de pontuação. Eles pontuam por cada material usado. As contagens salvas nas linhas antigas não pontuam até você atualizar.",
+        "plans": "{count, plural, one {{amount} plano exportado é refeito a partir do plano salvo, no mesmo dia.} other {{amount} planos exportados são refeitos a partir dos planos salvos, no mesmo dia.}}",
+        "manual": "{count, plural, one {{amount} contagem digitada em uma linha antiga é apagada.} other {{amount} contagens digitadas em linhas antigas são apagadas.}}",
+        "action": "Atualizar pontuação",
+        "toastTitle": "Pontuação atualizada",
+        "toastMessage": "State of Power agora pontua os materiais dos seus planos.",
+        "undo": "Desfazer"
+    },
     "page": {
         "title": "Eventos principais",
         "subline": "{chief} · {details}"

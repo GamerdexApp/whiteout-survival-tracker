@@ -5,6 +5,16 @@
         "range": "Giorni {range}",
         "stage": "Fase {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power ora assegna punti ai materiali",
+        "description": "Chief Charm e Chief Gear non assegnano più punti in base al punteggio. Assegnano punti per ogni materiale usato. I conteggi salvati sulle vecchie righe non danno punti finché non aggiorni.",
+        "plans": "{count, plural, one {{amount} piano esportato viene ricostruito dal suo piano salvato, nello stesso giorno.} other {{amount} piani esportati vengono ricostruiti dai loro piani salvati, nello stesso giorno.}}",
+        "manual": "{count, plural, one {{amount} conteggio scritto su una vecchia riga viene cancellato.} other {{amount} conteggi scritti su vecchie righe vengono cancellati.}}",
+        "action": "Aggiorna punteggio",
+        "toastTitle": "Punteggio aggiornato",
+        "toastMessage": "State of Power ora assegna punti ai materiali dei tuoi piani.",
+        "undo": "Annulla"
+    },
     "page": {
         "title": "Eventi principali",
         "subline": "{chief} · {details}"

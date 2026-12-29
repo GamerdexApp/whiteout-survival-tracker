@@ -136,7 +136,7 @@ function ResultSection({ total, charmCount }: { total: UpgradeResult; charmCount
 							</li>
 						))}
 					</ul>
-					<p className="text-muted text-xs">{t("result.eventPointsNote")}</p>
+					<p className="text-muted text-xs">{t("result.eventPointsNoteMaterials")}</p>
 				</Card>
 			</div>
 		</section>

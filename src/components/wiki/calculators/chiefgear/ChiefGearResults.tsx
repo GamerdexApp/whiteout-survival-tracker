@@ -71,7 +71,7 @@ export function ChiefGearResults({ plan }: ChiefGearResultsProps) {
 					</ul>
 				</Card>
 			</div>
-			<Note>{t("results.eventsNote")}</Note>
+			<Note>{t("results.eventsNoteMaterials")}</Note>
 
 			{byPiece.length > 0 && <PieceTable rows={byPiece} />}
 		</section>

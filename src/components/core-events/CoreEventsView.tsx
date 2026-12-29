@@ -17,6 +17,7 @@ import {
 	shownEventsOf,
 	withActionCount,
 } from "@/service/coreEvents";
+import { hasRetiredSvsScoring } from "@/service/svsScoring";
 import { gameEventOf } from "@/data/game/coreEvents";
 import { PageHeader } from "@/comps/layout/PageHeader";
 import { ButtonLink } from "@/comps/ui/Button";
@@ -32,6 +33,7 @@ import { EventLogFlyout } from "./EventLogFlyout";
 import { EventStrip } from "./EventStrip";
 import { RankCard } from "./RankCard";
 import { PerDayCard, TotalCard } from "./ResultCards";
+import { ScoringUpdateCard } from "./ScoringUpdateCard";
 import { ThresholdsCard } from "./ThresholdsCard";
 
 const eventIds: CoreEventId[] = ["svs", "showdown", "king", "hall"];
@@ -113,6 +115,9 @@ export function CoreEventsView({ chief }: { chief: Playthrough }) {
 					onLog={() => setLogOpen(true)}
 					onBeastPlan={event === "svs" ? () => setBeastPlanOpen(true) : undefined}
 				/>
+				{event === "svs" && hasRetiredSvsScoring(chief) && (
+					<ScoringUpdateCard chief={chief} />
+				)}
 				<div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
 					<div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
 						<div className="max-lg:order-2">

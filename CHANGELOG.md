@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Core Events: State of Power shows an Update scoring card when the chief still has counts saved on the old Chief Charm and Chief Gear score rows. The button exports those plans again from their saved plans on the same day, with the new material rows, and clears the counts typed on the old rows. Undo restores the earlier data. A chief with no old counts sees nothing and uses the material rows at once
+- Wiki: the Wish Shop lists the Bunjee Tower and the Swimming Pool
+
+### Changed
+
+- Chief Gear and Chief Charms: State of Power now scores the materials used (Charm Guide, Charm Design, Charm Secrets, Lunar Amber, Design Plans, Polishing Solution and Hardened Alloy, which pays once for each 50) and not the score. Export to event, the points you can earn, the Plan overview and the wiki calculators use the new rows. The other events still score by score
+- Game data: the package is now 0.14.0
+
 ## [0.6.0] - 2026-12-25
 
 ### Added

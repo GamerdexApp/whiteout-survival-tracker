@@ -10,7 +10,7 @@ import { emptyChief } from "./fixtures";
 describe("wish station wiki", () => {
   it("lists the General Shop first, then the building sections", () => {
     expect(shopSections[0].id).toBe("general");
-    expect(shopSections).toHaveLength(13);
+    expect(shopSections).toHaveLength(15);
   });
 
   it("keeps the Development Index inside the range the package accepts", () => {

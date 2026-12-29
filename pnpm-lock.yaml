@@ -30,8 +30,8 @@ importers:
         specifier: ^5.7.0
         version: 5.7.0(react@19.3.1)
       whiteout-survival-data:
-        specifier: 0.13.0
-        version: 0.13.0
+        specifier: 0.14.0
+        version: 0.14.0
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.3.7
@@ -2699,8 +2699,8 @@ packages:
     engines: {node: '>= 8'}
     hasBin: true
 
-  whiteout-survival-data@0.13.0:
-    resolution: {integrity: sha512-nxX4FO3EqIAzoSQev3xnlHoXLuKU+UK/U7mop0B8hiRa2wIKiRV+Dk8+sMTCxFFcLS6WPpM8gHT6fMY2SFCbvA==}
+  whiteout-survival-data@0.14.0:
+    resolution: {integrity: sha512-GxpgZu+nfXglNLtoMa2amlZM6ry/yxaZG1V6Klw9H9Q6Nc9KmtZECvJVIkJ5zXrX4aPTtJ9gnoQtJyQfb/b0yw==}
     engines: {node: '>=24'}
 
   why-is-node-running@3.2.1:
@@ -5349,7 +5349,7 @@ snapshots:
     dependencies:
       isexe: 2.0.0
 
-  whiteout-survival-data@0.13.0: {}
+  whiteout-survival-data@0.14.0: {}
 
   why-is-node-running@3.2.1: {}
 

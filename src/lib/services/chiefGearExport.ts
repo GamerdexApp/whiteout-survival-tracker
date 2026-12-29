@@ -1,4 +1,6 @@
 import { translator } from "@/i18n/formatter";
+import type { CoreEventId } from "@/types/app";
+import { svsRowOfItem } from "@/data/game/coreEvents";
 import type { LadderResult, PlanItemResult } from "./chiefGear";
 import { actionMatcher } from "./eventExport";
 import type { ExportSpec } from "./eventExport";
@@ -8,9 +10,12 @@ export interface LadderPlan {
   byItem: PlanItemResult[];
 }
 
+const SCORE_EVENTS: CoreEventId[] = ["showdown", "king", "hall"];
+
 /**
- * The score of a Chief Gear or Chief Charms plan is paid once per point by the rows "Raise Chief
- * Gear max score by 1" and "Raise Chief Charm max score by 1". Power gained is not scored.
+ * State of Power pays for each material of a Chief Gear or Chief Charms plan, one row for each
+ * material. The other events pay once per point of score through the rows "Raise Chief Gear max
+ * score by 1" and "Raise Chief Charm max score by 1". Power gained is not scored.
  */
 export const scoreExportOf = (
   page: string,
@@ -19,6 +24,16 @@ export const scoreExportOf = (
   total: LadderResult,
 ): ExportSpec => {
   const t = translator("chiefGear");
+  const materialLines = total.materials.map(({ itemId, amount }) => {
+    const { action } = svsRowOfItem(itemId);
+    return {
+      id: itemId,
+      label: action,
+      units: amount,
+      events: ["svs"] as CoreEventId[],
+      matches: (_event: CoreEventId, rowAction: string) => rowAction === action,
+    };
+  });
   return {
     page,
     groups: [
@@ -29,8 +44,10 @@ export const scoreExportOf = (
             id: "score",
             label: scoreLabel,
             units: total.score,
+            events: SCORE_EVENTS,
             matches: actionMatcher(scoreRow),
           },
+          ...materialLines,
         ],
         unscored: [
           {

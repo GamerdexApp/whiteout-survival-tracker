@@ -5,6 +5,16 @@
         "range": "Günler {range}",
         "stage": "Aşama {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power artık malzemeleri puanlıyor",
+        "description": "Chief Charm ve Chief Gear artık skor puanına göre puan vermiyor. Kullanılan her malzeme için puan veriyorlar. Eski satırlara kaydedilen sayılar sen güncelleyene kadar puan vermez.",
+        "plans": "{count, plural, one {{amount} dışa aktarılmış plan, kayıtlı planından aynı gün için yeniden oluşturulur.} other {{amount} dışa aktarılmış plan, kayıtlı planlarından aynı gün için yeniden oluşturulur.}}",
+        "manual": "{count, plural, one {Eski bir satıra yazılan {amount} sayı silinir.} other {Eski satırlara yazılan {amount} sayı silinir.}}",
+        "action": "Puanlamayı güncelle",
+        "toastTitle": "Puanlama güncellendi",
+        "toastMessage": "State of Power artık planlarındaki malzemeleri puanlıyor.",
+        "undo": "Geri al"
+    },
     "page": {
         "title": "Ana Etkinlikler",
         "subline": "{chief} · {details}"

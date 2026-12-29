@@ -5,6 +5,16 @@
         "range": "วันที่ {range}",
         "stage": "ขั้น {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power คิดคะแนนจากวัสดุแล้ว",
+        "description": "Chief Charm และ Chief Gear ไม่คิดคะแนนตามแต้มสกอร์อีกต่อไป แต่คิดตามวัสดุแต่ละชิ้นที่ใช้ จำนวนที่บันทึกไว้ในแถวเก่าจะไม่ได้คะแนนจนกว่าคุณจะอัปเดต",
+        "plans": "{count, plural, other {แผนที่ส่งออกแล้ว {amount} แผนจะถูกสร้างใหม่จากแผนที่บันทึกไว้ ในวันเดิม}}",
+        "manual": "{count, plural, other {จำนวน {amount} รายการที่พิมพ์ไว้ในแถวเก่าจะถูกล้าง}}",
+        "action": "อัปเดตการคิดคะแนน",
+        "toastTitle": "อัปเดตการคิดคะแนนแล้ว",
+        "toastMessage": "State of Power คิดคะแนนจากวัสดุในแผนของคุณแล้ว",
+        "undo": "เลิกทำ"
+    },
     "page": {
         "title": "กิจกรรมหลัก",
         "subline": "{chief} · {details}"

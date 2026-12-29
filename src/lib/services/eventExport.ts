@@ -20,8 +20,13 @@ export interface ExportLine {
   units: number;
   /** Text under the label, such as the names of the heroes behind the count. */
   detail?: string;
+  /** The events that offer this line. Absent means every event. */
+  events?: CoreEventId[];
   matches: (event: CoreEventId, action: string) => boolean;
 }
+
+export const isOfferedIn = (line: ExportLine, event: CoreEventId) =>
+  line.events === undefined || line.events.includes(event);
 
 /** An item of the plan that no event scores. It is listed with a reason and adds no points. */
 export interface UnscoredLine {
@@ -56,9 +61,11 @@ export const rowForLine = (
   dayId: string,
   line: ExportLine,
 ): ScoringRow | undefined =>
-  scoringRowsOf(event, dayId, chief).find((row) =>
-    line.matches(event, row.action),
-  );
+  isOfferedIn(line, event)
+    ? scoringRowsOf(event, dayId, chief).find((row) =>
+        line.matches(event, row.action),
+      )
+    : undefined;
 
 /** The days of an event where at least one line of the group has a scoring row. */
 export const scoringDaysOf = (
@@ -69,6 +76,10 @@ export const scoringDaysOf = (
   eventDaysOf(event, chief).filter((day) =>
     group.lines.some((line) => rowForLine(chief, event, day.id, line)),
   );
+
+/** How many times a row pays for a number of units. A row of 50 items pays once for each 50. */
+export const paymentsOf = (units: number, row: ScoringRow) =>
+  Math.floor(units / (row.quantity ?? 1));
 
 export interface ScoredLine {
   line: ExportLine;
@@ -82,10 +93,16 @@ export const scoreGroup = (
   dayId: string,
   group: ExportGroup,
 ): { lines: ScoredLine[]; total: number } => {
-  const lines = group.lines.map((line) => {
-    const row = rowForLine(chief, event, dayId, line);
-    return { line, row, points: row ? line.units * row.points : 0 };
-  });
+  const lines = group.lines
+    .filter((line) => isOfferedIn(line, event))
+    .map((line) => {
+      const row = rowForLine(chief, event, dayId, line);
+      return {
+        line,
+        row,
+        points: row ? paymentsOf(line.units, row) * row.points : 0,
+      };
+    });
   return { lines, total: lines.reduce((sum, item) => sum + item.points, 0) };
 };
 
@@ -103,7 +120,7 @@ export const eventSummaryOf = (
           group.lines.reduce((sum, line) => {
             for (const day of eventDaysOf(event, chief)) {
               const row = rowForLine(chief, event, day.id, line);
-              if (row) return sum + line.units * row.points;
+              if (row) return sum + paymentsOf(line.units, row) * row.points;
             }
             return sum;
           }, 0),
@@ -209,10 +226,11 @@ const countsOf = (
     if (!dayId) continue;
     for (const line of group.lines) {
       const row = rowForLine(chief, event, dayId, line);
-      if (row && line.units > 0) {
+      const payments = row ? paymentsOf(line.units, row) : 0;
+      if (row && payments > 0) {
         counts[dayId] = {
           ...counts[dayId],
-          [row.action]: (counts[dayId]?.[row.action] ?? 0) + line.units,
+          [row.action]: (counts[dayId]?.[row.action] ?? 0) + payments,
         };
       }
     }

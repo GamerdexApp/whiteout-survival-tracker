@@ -5,6 +5,16 @@
         "range": "Tage {range}",
         "stage": "Stage {number}"
     },
+    "scoringUpdate": {
+        "title": "State of Power zählt jetzt Materialien",
+        "description": "Chief Charm und Chief Gear zählen nicht mehr nach Score-Punkten. Sie zählen für jedes verbrauchte Material. Auf den alten Zeilen gespeicherte Zahlen bringen keine Punkte, bis du aktualisierst.",
+        "plans": "{count, plural, one {{amount} exportierter Plan wird am selben Tag aus seinem gespeicherten Plan neu erstellt.} other {{amount} exportierte Pläne werden am selben Tag aus ihren gespeicherten Plänen neu erstellt.}}",
+        "manual": "{count, plural, one {{amount} auf einer alten Zeile eingegebene Zahl wird gelöscht.} other {{amount} auf alten Zeilen eingegebene Zahlen werden gelöscht.}}",
+        "action": "Wertung aktualisieren",
+        "toastTitle": "Wertung aktualisiert",
+        "toastMessage": "State of Power zählt jetzt die Materialien deiner Pläne.",
+        "undo": "Rückgängig"
+    },
     "page": {
         "title": "Kern-Events",
         "subline": "{chief} · {details}"
