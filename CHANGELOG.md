@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
 ### Added
 
 - Formation Builder: a new page for Bear Trap and Crazy Joe, each with seven formations. Name each formation, pick an Infantry, Lancer and Marksman hero, and set the troop share of each type. The squad size is the Deployment Capacity from the Bonuses page plus the capacity of the picked heroes. Bear Trap also adds Cyrille's Ursa's Bane. A pet boost adds the Snow Ape and a gem boost adds 10% or 20%. In Bear Trap, formation 1 is the Rally Lead and formations 2 to 7 are joiners, and a joiner squad size limit caps the joiners. In Crazy Joe, formation 1 is the Rally and holds heroes only, and a Fill troops button spreads all Infantry evenly over formations 2 to 7, then the Lancers, then fills the rest with Marksmen, with an Undo. Each plan sets its troops as a percent of the squad or as a troop count, with a toggle. Crazy Joe starts with counts and Bear Trap starts with percents. Fill troops writes exact counts in the count mode. A troop check adds up what the seven formations need and shows what you have left or are short, counting troops from the lowest tier you choose
