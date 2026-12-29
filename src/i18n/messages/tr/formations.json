@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Dizilim oluşturucu",
+        "subline": "Bir etkinliğin yürüyüşlerini planla ve birliklerinin yetip yetmediğine bak",
+        "tabsLabel": "Etkinlikler",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Plan ayarları",
+        "gemBoost": "Elmas takviyesi",
+        "gemBoostOff": "Kapalı",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Evcil hayvan takviyesi",
+        "petBoostHint": "Snow Ape'in manga kapasitesini her yürüyüşe ekler.",
+        "petLocked": "Bunu kullanmak için Evcil Hayvanlar sayfasında Snow Ape'i aç.",
+        "minTier": "Sayılan en düşük birlik kademesi",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane her yürüyüşe {amount} ekler.",
+        "expertNone": "Ursa's Bane hiçbir şey eklemez. Cyrille'i işe al ve beceriyi Uzmanlar sayfasında aç.",
+        "baseCapacity": "Her yürüyüş Bonuslar sayfasından gelen {amount} ile başlar.",
+        "joinerLimit": "Katılımcı manga boyutu sınırı",
+        "joinerLimitHint": "2 ile 7 arası dizilimlere uygulanır. Dizilim 1 toplanma lideridir. 0 sınır yok demektir.",
+        "inputMode": "Birlik girişi",
+        "inputPercent": "Yüzde",
+        "inputQuantity": "Adet"
+    },
+    "card": {
+        "marchesTitle": "Dizilimler",
+        "title": "Dizilim {number}",
+        "name": "Ad",
+        "namePlaceholder": "Dizilim {number}",
+        "hero": "{type} kahramanı",
+        "none": "Yok",
+        "share": "{type} payı",
+        "total": "Toplam {total}",
+        "totalWrong": "Toplam {total}. %100 olmalı.",
+        "squad": "Manga boyutu",
+        "lead": "Toplanma lideri",
+        "joiner": "Katılımcı",
+        "limited": "Sınırlı",
+        "rally": "Toplanma, yalnız kahramanlar",
+        "rallyHint": "Evdeki kahramanlar savunur. Bu dizilimden birlik gönderilmez.",
+        "quantity": "{type} birlikleri",
+        "troopTotal": "Birlik {total} / manga boyutu {size}",
+        "overSquad": "Birlik {total}, manga boyutu {size} değerini aşıyor"
+    },
+    "summary": {
+        "title": "Birlik kontrolü",
+        "needed": "Gereken",
+        "owned": "Sahip olunan",
+        "balance": "Denge",
+        "short": "{amount} eksik",
+        "spare": "{amount} fazla",
+        "enoughTitle": "Yeterli birlik",
+        "enough": "Tüm {count} dizilim için yeterli birliğin var.",
+        "notEnoughTitle": "Yeterli birlik yok",
+        "notEnough": "Bazı birlik türleri yetersiz. Denge sütununa bak.",
+        "noPlan": "Gereken birlikleri görmek için bir dizilimin paylarını belirle."
+    },
+    "fill": {
+        "button": "Birlikleri doldur",
+        "hint": "Tüm piyadeleri 2 ile 7 arası dizilimlere eşit dağıtır, sonra mızraklıları dağıtır, kalan yeri atıcılarla doldurur; her manganın boyutuna kadar. Girdiğin birlikleri değiştirir.",
+        "doneTitle": "Birlikler dolduruldu",
+        "done": "2 ile 7 arası dizilimler artık önce piyade, sonra mızraklı, sonra atıcı gönderiyor.",
+        "undo": "Geri al"
+    }
+}

@@ -23,6 +23,7 @@ import eventLog from "./ru/eventLog.json";
 import events from "./ru/events.json";
 import experts from "./ru/experts.json";
 import facilities from "./ru/facilities.json";
+import formations from "./ru/formations.json";
 import gameLabels from "./ru/gameLabels.json";
 import heroes from "./ru/heroes.json";
 import heroGear from "./ru/heroGear.json";
@@ -95,6 +96,7 @@ const ru: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

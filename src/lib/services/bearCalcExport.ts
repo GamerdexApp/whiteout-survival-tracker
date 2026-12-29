@@ -9,6 +9,10 @@ import {
 } from "./bearCalcGear";
 import type { TroopPicks } from "./bearCalcGear";
 import { chiefBuffs } from "./bonuses";
+import {
+  baseDeploymentCapacityOf,
+  ursasBaneCapacityOf,
+} from "./deploymentCapacity";
 import { buildHeroViews, starPosition } from "./heroes";
 import type { HeroView } from "./heroes";
 import { buildPetView, skillValueOf } from "./pets";
@@ -338,7 +342,8 @@ export const bearCalcProfileOf = (
   const categories = chiefBuffs(chief).categories;
   const starterViews = pickedStarterViews(chief, options.starters);
   const squadSize = Math.round(
-    totalOf(categories, "troops-deployment-capacity", "flat") +
+    baseDeploymentCapacityOf(chief) +
+      ursasBaneCapacityOf(chief) +
       starterViews.reduce((sum, view) => sum + heroTroopCapacityOf(view), 0),
   );
   return {

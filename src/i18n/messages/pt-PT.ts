@@ -23,6 +23,7 @@ import eventLog from "./pt-PT/eventLog.json";
 import events from "./pt-PT/events.json";
 import experts from "./pt-PT/experts.json";
 import facilities from "./pt-PT/facilities.json";
+import formations from "./pt-PT/formations.json";
 import gameLabels from "./pt-PT/gameLabels.json";
 import heroes from "./pt-PT/heroes.json";
 import heroGear from "./pt-PT/heroGear.json";
@@ -95,6 +96,7 @@ const ptPT: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

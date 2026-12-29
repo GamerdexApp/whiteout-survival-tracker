@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "편성 빌더",
+        "subline": "이벤트의 행군을 계획하고 병력이 충분한지 확인합니다",
+        "tabsLabel": "이벤트",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "계획 설정",
+        "gemBoost": "젬 부스트",
+        "gemBoostOff": "끔",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "펫 부스트",
+        "petBoostHint": "각 행군에 Snow Ape의 부대 수용량을 더합니다.",
+        "petLocked": "사용하려면 펫 페이지에서 Snow Ape를 해금하세요.",
+        "minTier": "계산할 최저 병력 티어",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane가 각 행군에 {amount}을 더합니다.",
+        "expertNone": "Ursa's Bane가 더하는 값이 없습니다. Cyrille을 영입하고 전문가 페이지에서 스킬을 해금하세요.",
+        "baseCapacity": "각 행군은 보너스 페이지의 {amount}에서 시작합니다.",
+        "joinerLimit": "참가자 부대 규모 제한",
+        "joinerLimitHint": "편성 2~7에 적용됩니다. 편성 1은 집결 리더입니다. 0은 제한 없음입니다.",
+        "inputMode": "병력 입력",
+        "inputPercent": "비율",
+        "inputQuantity": "수량"
+    },
+    "card": {
+        "marchesTitle": "편성",
+        "title": "편성 {number}",
+        "name": "이름",
+        "namePlaceholder": "편성 {number}",
+        "hero": "{type} 영웅",
+        "none": "없음",
+        "share": "{type} 비율",
+        "total": "합계 {total}",
+        "totalWrong": "합계 {total}. 100%여야 합니다.",
+        "squad": "부대 규모",
+        "lead": "집결 리더",
+        "joiner": "참가자",
+        "limited": "제한됨",
+        "rally": "집결, 영웅만",
+        "rallyHint": "본성의 영웅이 방어합니다. 이 편성에서는 병력을 보내지 않습니다.",
+        "quantity": "{type} 병력",
+        "troopTotal": "병력 {total} / 부대 규모 {size}",
+        "overSquad": "병력 {total}이 부대 규모 {size}보다 많습니다"
+    },
+    "summary": {
+        "title": "병력 확인",
+        "needed": "필요",
+        "owned": "보유",
+        "balance": "차이",
+        "short": "{amount} 부족",
+        "spare": "{amount} 여유",
+        "enoughTitle": "병력 충분",
+        "enough": "{count}개 편성 모두에 충분한 병력이 있습니다.",
+        "notEnoughTitle": "병력 부족",
+        "notEnough": "일부 병종이 부족합니다. 차이 열을 확인하세요.",
+        "noPlan": "편성의 비율을 정하면 필요한 병력이 표시됩니다."
+    },
+    "fill": {
+        "button": "병력 채우기",
+        "hint": "모든 보병을 편성 2~7에 고르게 나누고, 이어서 창병을 나눈 뒤 나머지를 궁병으로 채웁니다. 각 부대 규모까지입니다. 입력한 병력은 바뀝니다.",
+        "doneTitle": "병력 채움",
+        "done": "편성 2~7이 이제 보병, 창병, 궁병 순으로 출격합니다.",
+        "undo": "되돌리기"
+    }
+}

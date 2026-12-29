@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "منشئ التشكيلات",
+        "subline": "خطط لمسيرات الحدث وتحقق من أن لديك القوات الكافية",
+        "tabsLabel": "الأحداث",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "إعدادات الخطة",
+        "gemBoost": "تعزيز الجواهر",
+        "gemBoostOff": "متوقف",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "تعزيز الحيوان الأليف",
+        "petBoostHint": "يضيف سعة فرقة Snow Ape إلى كل مسيرة.",
+        "petLocked": "افتح Snow Ape في صفحة الحيوانات الأليفة لاستخدام هذا.",
+        "minTier": "أدنى مستوى قوات محتسب",
+        "minTierOption": "T{tier}",
+        "expert": "تضيف Ursa's Bane ‏{amount} إلى كل مسيرة.",
+        "expertNone": "لا تضيف Ursa's Bane شيئا. جنّد Cyrille وافتح المهارة في صفحة الخبراء.",
+        "baseCapacity": "تبدأ كل مسيرة من {amount} من صفحة المكافآت.",
+        "joinerLimit": "حد حجم فرقة المنضمين",
+        "joinerLimitHint": "ينطبق على التشكيلات من 2 إلى 7. التشكيل 1 هو قائد التجمع. القيمة 0 تعني بلا حد.",
+        "inputMode": "إدخال القوات",
+        "inputPercent": "نسبة",
+        "inputQuantity": "كمية"
+    },
+    "card": {
+        "marchesTitle": "التشكيلات",
+        "title": "التشكيل {number}",
+        "name": "الاسم",
+        "namePlaceholder": "التشكيل {number}",
+        "hero": "بطل {type}",
+        "none": "بلا",
+        "share": "حصة {type}",
+        "total": "المجموع {total}",
+        "totalWrong": "المجموع {total}. يجب أن يكون 100%.",
+        "squad": "حجم الفرقة",
+        "lead": "قائد التجمع",
+        "joiner": "منضم",
+        "limited": "محدود",
+        "rally": "التجمع، أبطال فقط",
+        "rallyHint": "يدافع أبطال المدينة. لا تُرسل قوات من هذا التشكيل.",
+        "quantity": "قوات {type}",
+        "troopTotal": "القوات {total} من حجم الفرقة {size}",
+        "overSquad": "القوات {total} أكثر من حجم الفرقة {size}"
+    },
+    "summary": {
+        "title": "فحص القوات",
+        "needed": "المطلوب",
+        "owned": "المملوك",
+        "balance": "الرصيد",
+        "short": "ناقص {amount}",
+        "spare": "فائض {amount}",
+        "enoughTitle": "قوات كافية",
+        "enough": "لديك قوات كافية لجميع التشكيلات البالغ عددها {count}.",
+        "notEnoughTitle": "قوات غير كافية",
+        "notEnough": "بعض أنواع القوات ناقصة. راجع عمود الرصيد.",
+        "noPlan": "حدد حصص التشكيل لترى القوات التي يحتاجها."
+    },
+    "fill": {
+        "button": "ملء القوات",
+        "hint": "يوزع كل المشاة بالتساوي على التشكيلات من 2 إلى 7، ثم الرماة بالرماح، ثم يملأ الباقي بالرماة، حتى حجم كل فرقة. يستبدل هذا القوات التي أدخلتها.",
+        "doneTitle": "تم ملء القوات",
+        "done": "ترسل التشكيلات من 2 إلى 7 المشاة أولا ثم الرماة بالرماح ثم الرماة.",
+        "undo": "تراجع"
+    }
+}

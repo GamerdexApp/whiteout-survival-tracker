@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "編隊建構器",
+        "subline": "規劃活動的出征編隊，並檢查兵力是否足夠",
+        "tabsLabel": "活動",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "方案設定",
+        "gemBoost": "寶石加成",
+        "gemBoostOff": "關閉",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "寵物加成",
+        "petBoostHint": "為每支出征隊伍加上 Snow Ape 的部隊容量。",
+        "petLocked": "在寵物頁面解鎖 Snow Ape 後才能使用。",
+        "minTier": "計入的最低兵種階級",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane 為每支出征隊伍增加 {amount}。",
+        "expertNone": "Ursa's Bane 沒有加成。請招募 Cyrille，並在專家頁面解鎖該技能。",
+        "baseCapacity": "每支出征隊伍從加成頁面的 {amount} 起算。",
+        "joinerLimit": "參與者部隊規模上限",
+        "joinerLimitHint": "適用於編隊 2 到 7。編隊 1 是集結隊長。0 表示不限制。",
+        "inputMode": "兵力輸入",
+        "inputPercent": "百分比",
+        "inputQuantity": "數量"
+    },
+    "card": {
+        "marchesTitle": "編隊",
+        "title": "編隊 {number}",
+        "name": "名稱",
+        "namePlaceholder": "編隊 {number}",
+        "hero": "{type}英雄",
+        "none": "無",
+        "share": "{type}占比",
+        "total": "合計 {total}",
+        "totalWrong": "合計 {total}。應為 100%。",
+        "squad": "部隊規模",
+        "lead": "集結隊長",
+        "joiner": "參與者",
+        "limited": "已限制",
+        "rally": "集結，僅英雄",
+        "rallyHint": "留守的英雄負責防守。該編隊不派出兵力。",
+        "quantity": "{type}兵力",
+        "troopTotal": "兵力 {total}，部隊規模 {size}",
+        "overSquad": "兵力 {total} 超過部隊規模 {size}"
+    },
+    "summary": {
+        "title": "兵力檢查",
+        "needed": "需要",
+        "owned": "擁有",
+        "balance": "差額",
+        "short": "缺 {amount}",
+        "spare": "餘 {amount}",
+        "enoughTitle": "兵力足夠",
+        "enough": "你的兵力足夠全部 {count} 個編隊。",
+        "notEnoughTitle": "兵力不足",
+        "notEnough": "部分兵種不夠。請看差額一列。",
+        "noPlan": "設定編隊的占比，即可看到所需兵力。"
+    },
+    "fill": {
+        "button": "填充兵力",
+        "hint": "把全部步兵平均分到編隊 2 到 7，再分槍兵，剩餘的位置用弓兵補滿，每隊以部隊規模為上限。這會取代你已輸入的兵力。",
+        "doneTitle": "已填充兵力",
+        "done": "編隊 2 到 7 現在先派步兵，再派槍兵，最後派弓兵。",
+        "undo": "復原"
+    }
+}

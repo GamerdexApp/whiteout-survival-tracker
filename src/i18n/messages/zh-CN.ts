@@ -23,6 +23,7 @@ import eventLog from "./zh-CN/eventLog.json";
 import events from "./zh-CN/events.json";
 import experts from "./zh-CN/experts.json";
 import facilities from "./zh-CN/facilities.json";
+import formations from "./zh-CN/formations.json";
 import gameLabels from "./zh-CN/gameLabels.json";
 import heroes from "./zh-CN/heroes.json";
 import heroGear from "./zh-CN/heroGear.json";
@@ -95,6 +96,7 @@ const zhCN: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

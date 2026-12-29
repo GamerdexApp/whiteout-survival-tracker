@@ -22,6 +22,7 @@ import eventLog from "./en/eventLog.json";
 import events from "./en/events.json";
 import experts from "./en/experts.json";
 import facilities from "./en/facilities.json";
+import formations from "./en/formations.json";
 import gameLabels from "./en/gameLabels.json";
 import heroes from "./en/heroes.json";
 import heroGear from "./en/heroGear.json";
@@ -101,6 +102,7 @@ const en = {
   landing,
   eventExport,
   events,
+  formations,
   dailies,
   daybreak,
   tundraAlbum,

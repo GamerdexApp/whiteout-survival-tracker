@@ -23,6 +23,7 @@ import eventLog from "./tr/eventLog.json";
 import events from "./tr/events.json";
 import experts from "./tr/experts.json";
 import facilities from "./tr/facilities.json";
+import formations from "./tr/formations.json";
 import gameLabels from "./tr/gameLabels.json";
 import heroes from "./tr/heroes.json";
 import heroGear from "./tr/heroGear.json";
@@ -95,6 +96,7 @@ const tr: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

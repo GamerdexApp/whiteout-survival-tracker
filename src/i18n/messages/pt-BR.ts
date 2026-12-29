@@ -23,6 +23,7 @@ import eventLog from "./pt-BR/eventLog.json";
 import events from "./pt-BR/events.json";
 import experts from "./pt-BR/experts.json";
 import facilities from "./pt-BR/facilities.json";
+import formations from "./pt-BR/formations.json";
 import gameLabels from "./pt-BR/gameLabels.json";
 import heroes from "./pt-BR/heroes.json";
 import heroGear from "./pt-BR/heroGear.json";
@@ -95,6 +96,7 @@ const ptBR: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

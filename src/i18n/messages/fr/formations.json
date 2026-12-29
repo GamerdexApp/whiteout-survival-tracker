@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Créateur de formations",
+        "subline": "Planifiez les marches d'un événement et vérifiez que vous avez assez de troupes",
+        "tabsLabel": "Événements",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Réglages du plan",
+        "gemBoost": "Boost de gemmes",
+        "gemBoostOff": "Non",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Boost de familier",
+        "petBoostHint": "Ajoute la capacité d'escouade du Snow Ape à chaque marche.",
+        "petLocked": "Débloquez le Snow Ape sur la page Familiers pour l'utiliser.",
+        "minTier": "Niveau de troupe minimal compté",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane ajoute {amount} à chaque marche.",
+        "expertNone": "Ursa's Bane n'ajoute rien. Recrutez Cyrille et débloquez la compétence sur la page Experts.",
+        "baseCapacity": "Chaque marche démarre à {amount} depuis la page Bonus.",
+        "joinerLimit": "Limite de taille d'escouade des participants",
+        "joinerLimitHint": "S'applique aux formations 2 à 7. La formation 1 est le chef du ralliement. 0 signifie aucune limite.",
+        "inputMode": "Saisie des troupes",
+        "inputPercent": "Pourcentage",
+        "inputQuantity": "Quantité"
+    },
+    "card": {
+        "marchesTitle": "Formations",
+        "title": "Formation {number}",
+        "name": "Nom",
+        "namePlaceholder": "Formation {number}",
+        "hero": "Héros {type}",
+        "none": "Aucun",
+        "share": "Part {type}",
+        "total": "Total {total}",
+        "totalWrong": "Total {total}. Il doit être de 100 %.",
+        "squad": "Taille d'escouade",
+        "lead": "Chef du ralliement",
+        "joiner": "Participant",
+        "limited": "Limité",
+        "rally": "Ralliement, héros seulement",
+        "rallyHint": "Les héros restés à la maison défendent. Aucune troupe n'est envoyée par cette formation.",
+        "quantity": "Troupes {type}",
+        "troopTotal": "Troupes {total} sur une taille d'escouade de {size}",
+        "overSquad": "Les troupes {total} dépassent la taille d'escouade de {size}"
+    },
+    "summary": {
+        "title": "Vérification des troupes",
+        "needed": "Nécessaires",
+        "owned": "Possédées",
+        "balance": "Solde",
+        "short": "Il manque {amount}",
+        "spare": "Reste {amount}",
+        "enoughTitle": "Assez de troupes",
+        "enough": "Vous avez assez de troupes pour les {count} formations.",
+        "notEnoughTitle": "Pas assez de troupes",
+        "notEnough": "Il manque des troupes pour certains types. Voir la colonne Solde.",
+        "noPlan": "Réglez les parts d'une formation pour voir les troupes qu'elle demande."
+    },
+    "fill": {
+        "button": "Remplir les troupes",
+        "hint": "Répartit toute l'infanterie à parts égales sur les formations 2 à 7, puis les lanciers, puis complète avec les tireurs, jusqu'à la taille de chaque escouade. Cela remplace les troupes saisies.",
+        "doneTitle": "Troupes remplies",
+        "done": "Les formations 2 à 7 envoient maintenant l'infanterie d'abord, puis les lanciers, puis les tireurs.",
+        "undo": "Annuler"
+    }
+}

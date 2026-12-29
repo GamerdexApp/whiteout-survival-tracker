@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Trình tạo đội hình",
+        "subline": "Lên kế hoạch cho các đạo quân của một sự kiện và kiểm tra xem quân có đủ không",
+        "tabsLabel": "Sự kiện",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Cài đặt kế hoạch",
+        "gemBoost": "Tăng cường bằng gem",
+        "gemBoostOff": "Tắt",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Tăng cường thú cưng",
+        "petBoostHint": "Cộng sức chứa đội quân của Snow Ape vào mỗi đạo quân.",
+        "petLocked": "Mở khóa Snow Ape ở trang Thú cưng để dùng mục này.",
+        "minTier": "Cấp quân thấp nhất được tính",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane cộng {amount} vào mỗi đạo quân.",
+        "expertNone": "Ursa's Bane không cộng gì. Chiêu mộ Cyrille và mở khóa kỹ năng ở trang Chuyên gia.",
+        "baseCapacity": "Mỗi đạo quân bắt đầu từ {amount} lấy từ trang Thưởng.",
+        "joinerLimit": "Giới hạn quy mô đội quân người tham gia",
+        "joinerLimitHint": "Áp dụng cho đội hình 2 đến 7. Đội hình 1 là chủ lực tập kết. 0 nghĩa là không giới hạn.",
+        "inputMode": "Nhập quân",
+        "inputPercent": "Phần trăm",
+        "inputQuantity": "Số lượng"
+    },
+    "card": {
+        "marchesTitle": "Đội hình",
+        "title": "Đội hình {number}",
+        "name": "Tên",
+        "namePlaceholder": "Đội hình {number}",
+        "hero": "Anh hùng {type}",
+        "none": "Không có",
+        "share": "Tỷ lệ {type}",
+        "total": "Tổng {total}",
+        "totalWrong": "Tổng {total}. Phải là 100%.",
+        "squad": "Quy mô đội quân",
+        "lead": "Chủ lực tập kết",
+        "joiner": "Người tham gia",
+        "limited": "Bị giới hạn",
+        "rally": "Tập kết, chỉ anh hùng",
+        "rallyHint": "Anh hùng ở nhà phòng thủ. Đội hình này không gửi quân.",
+        "quantity": "Quân {type}",
+        "troopTotal": "Quân {total} trên quy mô đội quân {size}",
+        "overSquad": "Quân {total} nhiều hơn quy mô đội quân {size}"
+    },
+    "summary": {
+        "title": "Kiểm tra quân",
+        "needed": "Cần",
+        "owned": "Đang có",
+        "balance": "Chênh lệch",
+        "short": "Thiếu {amount}",
+        "spare": "Dư {amount}",
+        "enoughTitle": "Đủ quân",
+        "enough": "Bạn có đủ quân cho cả {count} đội hình.",
+        "notEnoughTitle": "Không đủ quân",
+        "notEnough": "Một số loại quân còn thiếu. Xem cột chênh lệch.",
+        "noPlan": "Đặt tỷ lệ của một đội hình để xem số quân cần dùng."
+    },
+    "fill": {
+        "button": "Điền quân",
+        "hint": "Chia đều toàn bộ Bộ binh cho đội hình 2 đến 7, rồi đến Thương binh, và lấp phần còn lại bằng Xạ thủ, tối đa theo quy mô mỗi đội quân. Việc này thay thế số quân bạn đã nhập.",
+        "doneTitle": "Đã điền quân",
+        "done": "Đội hình 2 đến 7 giờ gửi Bộ binh trước, rồi Thương binh, rồi Xạ thủ.",
+        "undo": "Hoàn tác"
+    }
+}

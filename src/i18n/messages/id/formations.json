@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Pembuat formasi",
+        "subline": "Rencanakan march sebuah event dan cek apakah pasukanmu cukup",
+        "tabsLabel": "Event",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Pengaturan rencana",
+        "gemBoost": "Boost gem",
+        "gemBoostOff": "Mati",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Boost peliharaan",
+        "petBoostHint": "Menambah kapasitas skuad Snow Ape ke setiap march.",
+        "petLocked": "Buka Snow Ape di halaman Peliharaan untuk memakai ini.",
+        "minTier": "Tier pasukan terendah yang dihitung",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane menambah {amount} ke setiap march.",
+        "expertNone": "Ursa's Bane tidak menambah apa pun. Rekrut Cyrille dan buka skill di halaman Ahli.",
+        "baseCapacity": "Setiap march dimulai dari {amount} dari halaman Bonus.",
+        "joinerLimit": "Batas ukuran skuad peserta",
+        "joinerLimitHint": "Berlaku untuk formasi 2 sampai 7. Formasi 1 adalah pemimpin rally. 0 berarti tanpa batas.",
+        "inputMode": "Input pasukan",
+        "inputPercent": "Persen",
+        "inputQuantity": "Jumlah"
+    },
+    "card": {
+        "marchesTitle": "Formasi",
+        "title": "Formasi {number}",
+        "name": "Nama",
+        "namePlaceholder": "Formasi {number}",
+        "hero": "Hero {type}",
+        "none": "Tidak ada",
+        "share": "Porsi {type}",
+        "total": "Total {total}",
+        "totalWrong": "Total {total}. Harus 100%.",
+        "squad": "Ukuran skuad",
+        "lead": "Pemimpin rally",
+        "joiner": "Peserta",
+        "limited": "Dibatasi",
+        "rally": "Rally, hanya hero",
+        "rallyHint": "Hero di rumah bertahan. Tidak ada pasukan yang dikirim dari formasi ini.",
+        "quantity": "Pasukan {type}",
+        "troopTotal": "Pasukan {total} dari ukuran skuad {size}",
+        "overSquad": "Pasukan {total} melebihi ukuran skuad {size}"
+    },
+    "summary": {
+        "title": "Cek pasukan",
+        "needed": "Dibutuhkan",
+        "owned": "Dimiliki",
+        "balance": "Selisih",
+        "short": "Kurang {amount}",
+        "spare": "Sisa {amount}",
+        "enoughTitle": "Pasukan cukup",
+        "enough": "Pasukanmu cukup untuk semua {count} formasi.",
+        "notEnoughTitle": "Pasukan tidak cukup",
+        "notEnough": "Beberapa jenis pasukan kurang. Lihat kolom selisih.",
+        "noPlan": "Atur porsi sebuah formasi untuk melihat pasukan yang dibutuhkan."
+    },
+    "fill": {
+        "button": "Isi pasukan",
+        "hint": "Membagi semua Infantri secara merata ke formasi 2 sampai 7, lalu Lancer, lalu mengisi sisanya dengan Marksman, sampai ukuran skuad masing-masing. Ini menggantikan pasukan yang kamu isi.",
+        "doneTitle": "Pasukan terisi",
+        "done": "Formasi 2 sampai 7 kini mengirim Infantri dulu, lalu Lancer, lalu Marksman.",
+        "undo": "Urungkan"
+    }
+}

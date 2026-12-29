@@ -17,6 +17,7 @@ import type {
   ExpertState,
   LearningJobState,
 } from "./experts";
+import type { FormationsState } from "./formations";
 import type { LabyrinthState } from "./labyrinth";
 import type { PetsPlanState, PetState } from "./pets";
 import type { SkinState } from "./skins";
@@ -248,6 +249,7 @@ export interface Playthrough {
   tundraAlbum?: Record<string, TundraAlbumState>;
   labyrinth?: LabyrinthState;
   bearExport?: BearExportState;
+  formations?: FormationsState;
   skins?: Record<string, SkinState>;
   vip?: VipState;
   allianceTech?: Record<string, AllianceTechNodeState>;
@@ -287,3 +289,4 @@ export type * from "./vip";
 export type * from "./experts";
 export type * from "./pets";
 export type * from "./bearExport";
+export type * from "./formations";

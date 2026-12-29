@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Montador de formações",
+        "subline": "Planeje as marchas de um evento e veja se suas tropas bastam",
+        "tabsLabel": "Eventos",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Configurações do plano",
+        "gemBoost": "Reforço de gemas",
+        "gemBoostOff": "Desligado",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Reforço de mascote",
+        "petBoostHint": "Soma a capacidade de esquadrão do Snow Ape a cada marcha.",
+        "petLocked": "Desbloqueie o Snow Ape na página de Mascotes para usar isto.",
+        "minTier": "Menor nível de tropa contado",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane soma {amount} a cada marcha.",
+        "expertNone": "Ursa's Bane não soma nada. Recrute Cyrille e desbloqueie a habilidade na página de Especialistas.",
+        "baseCapacity": "Cada marcha começa em {amount} vindos da página de Bônus.",
+        "joinerLimit": "Limite de tamanho de esquadrão dos participantes",
+        "joinerLimitHint": "Vale para as formações 2 a 7. A formação 1 é o líder do rally. 0 significa sem limite.",
+        "inputMode": "Entrada de tropas",
+        "inputPercent": "Porcentagem",
+        "inputQuantity": "Quantidade"
+    },
+    "card": {
+        "marchesTitle": "Formações",
+        "title": "Formação {number}",
+        "name": "Nome",
+        "namePlaceholder": "Formação {number}",
+        "hero": "Herói de {type}",
+        "none": "Nenhum",
+        "share": "Parte de {type}",
+        "total": "Total {total}",
+        "totalWrong": "Total {total}. Deve ser 100%.",
+        "squad": "Tamanho do esquadrão",
+        "lead": "Líder do rally",
+        "joiner": "Participante",
+        "limited": "Limitado",
+        "rally": "Rally, só heróis",
+        "rallyHint": "Os heróis em casa defendem. Esta formação não envia tropas.",
+        "quantity": "Tropas de {type}",
+        "troopTotal": "Tropas {total} de um tamanho de esquadrão de {size}",
+        "overSquad": "As tropas {total} passam do tamanho de esquadrão de {size}"
+    },
+    "summary": {
+        "title": "Conferência de tropas",
+        "needed": "Necessárias",
+        "owned": "Possuídas",
+        "balance": "Saldo",
+        "short": "Faltam {amount}",
+        "spare": "Sobram {amount}",
+        "enoughTitle": "Tropas suficientes",
+        "enough": "Você tem tropas suficientes para as {count} formações.",
+        "notEnoughTitle": "Tropas insuficientes",
+        "notEnough": "Faltam tropas de alguns tipos. Veja a coluna de saldo.",
+        "noPlan": "Defina as partes de uma formação para ver as tropas que ela exige."
+    },
+    "fill": {
+        "button": "Preencher tropas",
+        "hint": "Distribui toda a infantaria por igual entre as formações 2 a 7, depois os lanceiros, e completa o resto com atiradores, até o tamanho de cada esquadrão. Isso substitui as tropas que você digitou.",
+        "doneTitle": "Tropas preenchidas",
+        "done": "As formações 2 a 7 agora enviam primeiro infantaria, depois lanceiros e depois atiradores.",
+        "undo": "Desfazer"
+    }
+}

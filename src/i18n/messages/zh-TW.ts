@@ -23,6 +23,7 @@ import eventLog from "./zh-TW/eventLog.json";
 import events from "./zh-TW/events.json";
 import experts from "./zh-TW/experts.json";
 import facilities from "./zh-TW/facilities.json";
+import formations from "./zh-TW/formations.json";
 import gameLabels from "./zh-TW/gameLabels.json";
 import heroes from "./zh-TW/heroes.json";
 import heroGear from "./zh-TW/heroGear.json";
@@ -95,6 +96,7 @@ const zhTW: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

@@ -13,6 +13,7 @@ import {
   LuHistory,
   LuImages,
   LuLayoutDashboard,
+  LuLayoutGrid,
   LuListChecks,
   LuMilestone,
   LuPackage,
@@ -54,6 +55,7 @@ export type NavItemId =
   | "coreEvents"
   | "dailies"
   | "history"
+  | "formations"
   | "wikiReference"
   | "wikiTimeline"
   | "settings";
@@ -119,6 +121,7 @@ export const navGroups: NavGroup[] = [
       { id: "coreEvents", href: "/core-events", icon: LuTarget },
       { id: "dailies", href: "/dailies", icon: LuListChecks },
       { id: "history", href: "/history", icon: LuHistory },
+      { id: "formations", href: "/formations", icon: LuLayoutGrid },
     ],
   },
   {

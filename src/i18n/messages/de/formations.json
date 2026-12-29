@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Formationsplaner",
+        "subline": "Plane die Märsche eines Events und prüfe, ob deine Truppen reichen",
+        "tabsLabel": "Events",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Planeinstellungen",
+        "gemBoost": "Edelstein-Boost",
+        "gemBoostOff": "Aus",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Haustier-Boost",
+        "petBoostHint": "Fügt jedem Marsch die Truppenkapazität des Snow Ape hinzu.",
+        "petLocked": "Schalte den Snow Ape auf der Haustier-Seite frei, um das zu nutzen.",
+        "minTier": "Niedrigste gezählte Truppenstufe",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane gibt jedem Marsch {amount}.",
+        "expertNone": "Ursa's Bane gibt nichts. Rekrutiere Cyrille und schalte die Fähigkeit auf der Experten-Seite frei.",
+        "baseCapacity": "Jeder Marsch startet mit {amount} von der Bonus-Seite.",
+        "joinerLimit": "Größenlimit für Beitreter",
+        "joinerLimitHint": "Gilt für die Formationen 2 bis 7. Formation 1 ist der Rally-Anführer. 0 bedeutet kein Limit.",
+        "inputMode": "Truppeneingabe",
+        "inputPercent": "Prozent",
+        "inputQuantity": "Menge"
+    },
+    "card": {
+        "marchesTitle": "Formationen",
+        "title": "Formation {number}",
+        "name": "Name",
+        "namePlaceholder": "Formation {number}",
+        "hero": "{type}-Held",
+        "none": "Keiner",
+        "share": "Anteil {type}",
+        "total": "Summe {total}",
+        "totalWrong": "Summe {total}. Sie sollte 100 % sein.",
+        "squad": "Truppengröße",
+        "lead": "Rally-Anführer",
+        "joiner": "Beitreter",
+        "limited": "Begrenzt",
+        "rally": "Rally, nur Helden",
+        "rallyHint": "Die Helden zu Hause verteidigen. Aus dieser Formation werden keine Truppen geschickt.",
+        "quantity": "{type}-Truppen",
+        "troopTotal": "Truppen {total} von Truppengröße {size}",
+        "overSquad": "Truppen {total} sind mehr als die Truppengröße {size}"
+    },
+    "summary": {
+        "title": "Truppenprüfung",
+        "needed": "Benötigt",
+        "owned": "Vorhanden",
+        "balance": "Bilanz",
+        "short": "Es fehlen {amount}",
+        "spare": "Übrig {amount}",
+        "enoughTitle": "Genug Truppen",
+        "enough": "Du hast genug Truppen für alle {count} Formationen.",
+        "notEnoughTitle": "Nicht genug Truppen",
+        "notEnough": "Bei einigen Truppentypen fehlt etwas. Siehe Spalte Bilanz.",
+        "noPlan": "Lege die Anteile einer Formation fest, um ihren Truppenbedarf zu sehen."
+    },
+    "fill": {
+        "button": "Truppen füllen",
+        "hint": "Verteilt die gesamte Infanterie gleichmäßig auf die Formationen 2 bis 7, dann die Lanzenträger, und füllt den Rest mit Schützen auf, bis zur jeweiligen Truppengröße. Das ersetzt deine Eingaben.",
+        "doneTitle": "Truppen gefüllt",
+        "done": "Die Formationen 2 bis 7 schicken jetzt zuerst Infanterie, dann Lanzenträger, dann Schützen.",
+        "undo": "Rückgängig"
+    }
+}

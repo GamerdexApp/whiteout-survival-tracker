@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "編成ビルダー",
+        "subline": "イベントの部隊を計画して、兵が足りるか確認します",
+        "tabsLabel": "イベント",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "計画の設定",
+        "gemBoost": "ジェムブースト",
+        "gemBoostOff": "オフ",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "ペットブースト",
+        "petBoostHint": "Snow Ape の部隊容量を各部隊に加えます。",
+        "petLocked": "使うにはペットのページで Snow Ape を解放してください。",
+        "minTier": "数える最低の兵ティア",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane は各部隊に {amount} を加えます。",
+        "expertNone": "Ursa's Bane は何も加えません。Cyrille を雇用し、専門家のページでスキルを解放してください。",
+        "baseCapacity": "各部隊はボーナスのページの {amount} から始まります。",
+        "joinerLimit": "参加者の部隊人数の上限",
+        "joinerLimitHint": "編成 2 から 7 に適用されます。編成 1 は集結のリーダーです。0 は上限なしです。",
+        "inputMode": "兵の入力方法",
+        "inputPercent": "割合",
+        "inputQuantity": "人数"
+    },
+    "card": {
+        "marchesTitle": "編成",
+        "title": "編成 {number}",
+        "name": "名前",
+        "namePlaceholder": "編成 {number}",
+        "hero": "{type}の英雄",
+        "none": "なし",
+        "share": "{type}の割合",
+        "total": "合計 {total}",
+        "totalWrong": "合計 {total}。100% にしてください。",
+        "squad": "部隊の人数",
+        "lead": "集結リーダー",
+        "joiner": "参加者",
+        "limited": "上限あり",
+        "rally": "集結、英雄のみ",
+        "rallyHint": "自宅の英雄が防衛します。この編成から兵は送りません。",
+        "quantity": "{type}の兵",
+        "troopTotal": "兵 {total} / 部隊人数 {size}",
+        "overSquad": "兵 {total} が部隊人数 {size} を超えています"
+    },
+    "summary": {
+        "title": "兵の確認",
+        "needed": "必要数",
+        "owned": "所持数",
+        "balance": "過不足",
+        "short": "{amount} 不足",
+        "spare": "{amount} 余り",
+        "enoughTitle": "兵は足ります",
+        "enough": "{count} つの編成すべてに足りる兵があります。",
+        "notEnoughTitle": "兵が足りません",
+        "notEnough": "足りない兵種があります。過不足の列を見てください。",
+        "noPlan": "編成の割合を設定すると、必要な兵数が表示されます。"
+    },
+    "fill": {
+        "button": "兵を埋める",
+        "hint": "すべての歩兵を編成 2 から 7 に均等に配り、次に槍兵、残りを弓兵で埋めます。各部隊の人数が上限です。入力した兵は置き換えられます。",
+        "doneTitle": "兵を割り当てました",
+        "done": "編成 2 から 7 は歩兵、槍兵、弓兵の順に出撃します。",
+        "undo": "元に戻す"
+    }
+}

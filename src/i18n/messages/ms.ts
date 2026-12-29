@@ -23,6 +23,7 @@ import eventLog from "./ms/eventLog.json";
 import events from "./ms/events.json";
 import experts from "./ms/experts.json";
 import facilities from "./ms/facilities.json";
+import formations from "./ms/formations.json";
 import gameLabels from "./ms/gameLabels.json";
 import heroes from "./ms/heroes.json";
 import heroGear from "./ms/heroGear.json";
@@ -95,6 +96,7 @@ const ms: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

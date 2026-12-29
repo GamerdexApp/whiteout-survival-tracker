@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Formation Builder",
+        "subline": "Plan the marches of an event and check that you have the troops",
+        "tabsLabel": "Events",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Plan settings",
+        "gemBoost": "Gem boost",
+        "gemBoostOff": "Off",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Pet boost",
+        "petBoostHint": "Adds the Snow Ape Squad Capacity to each march.",
+        "petLocked": "Unlock the Snow Ape on the Pets page to use this.",
+        "minTier": "Lowest troop tier counted",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane adds {amount} to each march.",
+        "expertNone": "Ursa's Bane adds nothing. Recruit Cyrille and unlock the skill on the Experts page.",
+        "baseCapacity": "Each march starts at {amount} from the Bonuses page.",
+        "joinerLimit": "Joiner squad size limit",
+        "joinerLimitHint": "Applies to formations 2 to 7. Formation 1 is the Rally Lead. 0 means no limit.",
+        "inputMode": "Troop input",
+        "inputPercent": "Percent",
+        "inputQuantity": "Quantity"
+    },
+    "card": {
+        "marchesTitle": "Formations",
+        "title": "Formation {number}",
+        "name": "Name",
+        "namePlaceholder": "Formation {number}",
+        "hero": "{type} hero",
+        "none": "None",
+        "share": "{type} share",
+        "total": "Total {total}",
+        "totalWrong": "Total {total}. It should be 100%.",
+        "squad": "Squad size",
+        "lead": "Rally Lead",
+        "joiner": "Joiner",
+        "limited": "Limited",
+        "rally": "Rally, heroes only",
+        "rallyHint": "The home heroes defend. No troops are sent from this formation.",
+        "quantity": "{type} troops",
+        "troopTotal": "Troops {total} of squad size {size}",
+        "overSquad": "Troops {total} are more than the squad size {size}"
+    },
+    "summary": {
+        "title": "Troop check",
+        "needed": "Needed",
+        "owned": "Owned",
+        "balance": "Balance",
+        "short": "Short {amount}",
+        "spare": "Spare {amount}",
+        "enoughTitle": "Enough troops",
+        "enough": "You have enough troops for all {count} formations.",
+        "notEnoughTitle": "Not enough troops",
+        "notEnough": "Some troop types fall short. See the balance column.",
+        "noPlan": "Set the shares of a formation to see the troops it needs."
+    },
+    "fill": {
+        "button": "Fill troops",
+        "hint": "Spreads all Infantry evenly over formations 2 to 7, then the Lancers, then fills the rest with Marksmen, up to each squad size. It replaces the troops you entered.",
+        "doneTitle": "Troops filled",
+        "done": "Formations 2 to 7 now send Infantry first, then Lancers, then Marksmen.",
+        "undo": "Undo"
+    }
+}

@@ -23,6 +23,7 @@ import eventLog from "./ja/eventLog.json";
 import events from "./ja/events.json";
 import experts from "./ja/experts.json";
 import facilities from "./ja/facilities.json";
+import formations from "./ja/formations.json";
 import gameLabels from "./ja/gameLabels.json";
 import heroes from "./ja/heroes.json";
 import heroGear from "./ja/heroGear.json";
@@ -95,6 +96,7 @@ const ja: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,

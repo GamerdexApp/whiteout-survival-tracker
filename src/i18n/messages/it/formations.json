@@ -1,0 +1,70 @@
+{
+    "page": {
+        "title": "Creatore di formazioni",
+        "subline": "Pianifica le marce di un evento e controlla di avere abbastanza truppe",
+        "tabsLabel": "Eventi",
+        "tabs": {
+            "bearTrap": "Bear Trap",
+            "crazyJoe": "Crazy Joe"
+        }
+    },
+    "options": {
+        "title": "Impostazioni del piano",
+        "gemBoost": "Potenziamento gemme",
+        "gemBoostOff": "No",
+        "gemBoostOption": "+{percent}",
+        "petBoost": "Potenziamento animale",
+        "petBoostHint": "Aggiunge la capacità di squadra dello Snow Ape a ogni marcia.",
+        "petLocked": "Sblocca lo Snow Ape nella pagina Animali per usarlo.",
+        "minTier": "Livello truppe minimo contato",
+        "minTierOption": "T{tier}",
+        "expert": "Ursa's Bane aggiunge {amount} a ogni marcia.",
+        "expertNone": "Ursa's Bane non aggiunge nulla. Recluta Cyrille e sblocca l'abilità nella pagina Esperti.",
+        "baseCapacity": "Ogni marcia parte da {amount} dalla pagina Bonus.",
+        "joinerLimit": "Limite di dimensione squadra dei partecipanti",
+        "joinerLimitHint": "Vale per le formazioni da 2 a 7. La formazione 1 è il capo del raduno. 0 significa nessun limite.",
+        "inputMode": "Inserimento truppe",
+        "inputPercent": "Percentuale",
+        "inputQuantity": "Quantità"
+    },
+    "card": {
+        "marchesTitle": "Formazioni",
+        "title": "Formazione {number}",
+        "name": "Nome",
+        "namePlaceholder": "Formazione {number}",
+        "hero": "Eroe {type}",
+        "none": "Nessuno",
+        "share": "Quota {type}",
+        "total": "Totale {total}",
+        "totalWrong": "Totale {total}. Deve essere 100%.",
+        "squad": "Dimensione squadra",
+        "lead": "Capo del raduno",
+        "joiner": "Partecipante",
+        "limited": "Limitato",
+        "rally": "Raduno, solo eroi",
+        "rallyHint": "Gli eroi a casa difendono. Questa formazione non invia truppe.",
+        "quantity": "Truppe {type}",
+        "troopTotal": "Truppe {total} su una dimensione squadra di {size}",
+        "overSquad": "Le truppe {total} superano la dimensione squadra di {size}"
+    },
+    "summary": {
+        "title": "Controllo truppe",
+        "needed": "Servono",
+        "owned": "Possedute",
+        "balance": "Saldo",
+        "short": "Mancano {amount}",
+        "spare": "Avanzano {amount}",
+        "enoughTitle": "Truppe sufficienti",
+        "enough": "Hai truppe sufficienti per tutte le {count} formazioni.",
+        "notEnoughTitle": "Truppe insufficienti",
+        "notEnough": "Per alcuni tipi di truppe ne mancano. Guarda la colonna Saldo.",
+        "noPlan": "Imposta le quote di una formazione per vedere le truppe che richiede."
+    },
+    "fill": {
+        "button": "Riempi truppe",
+        "hint": "Distribuisce tutta la fanteria in parti uguali sulle formazioni da 2 a 7, poi i lancieri, e riempie il resto con i tiratori, fino alla dimensione di ogni squadra. Sostituisce le truppe inserite.",
+        "doneTitle": "Truppe riempite",
+        "done": "Le formazioni da 2 a 7 ora inviano prima la fanteria, poi i lancieri, poi i tiratori.",
+        "undo": "Annulla"
+    }
+}

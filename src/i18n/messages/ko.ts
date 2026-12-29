@@ -23,6 +23,7 @@ import eventLog from "./ko/eventLog.json";
 import events from "./ko/events.json";
 import experts from "./ko/experts.json";
 import facilities from "./ko/facilities.json";
+import formations from "./ko/formations.json";
 import gameLabels from "./ko/gameLabels.json";
 import heroes from "./ko/heroes.json";
 import heroGear from "./ko/heroGear.json";
@@ -95,6 +96,7 @@ const ko: PartialMessages = {
   events,
   experts,
   facilities,
+  formations,
   gameLabels,
   heroGear,
   heroes,
