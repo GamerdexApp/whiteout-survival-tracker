@@ -1,12 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { ladderChecks, withCharmLevel } from "@/service/chiefGear";
+import {
+  ladderChecks,
+  withCharmLevel,
+  withGearLevel,
+} from "@/service/chiefGear";
 import { chiefGearSlotList } from "@/data/game/chiefGear";
 import { emptyChief, startedDaysAgo, withInventory } from "./fixtures";
 
-const chiefWith = (inventory: Record<string, number>, ageDays: number) =>
-  withInventory(
-    { ...emptyChief(), serverStartDate: startedDaysAgo(ageDays) },
-    inventory,
+const LEGENDARY = "legendary-star-0-stage-0";
+const MYTHIC = "mythic-t2-star-0";
+
+const chiefWith = (
+  inventory: Record<string, number>,
+  ageDays: number,
+  gearLevelId: string | null = LEGENDARY,
+) =>
+  withGearLevel(
+    withInventory(
+      { ...emptyChief(), serverStartDate: startedDaysAgo(ageDays) },
+      inventory,
+    ),
+    chiefGearSlotList[0].id,
+    gearLevelId,
   );
 
 const amber = (checks: ReturnType<typeof ladderChecks>) =>
@@ -25,7 +40,7 @@ const charmChiefWith = (
 
 describe("chief gear plan conversions", () => {
   it("covers Lunar Amber with spare Design Plans once the converter is unlocked", () => {
-    const chief = chiefWith({ "lunar-amber": 5, "design-plans": 130 }, 200);
+    const chief = chiefWith({ "lunar-amber": 5, "design-plans": 130 }, 500);
     const checks = ladderChecks(
       [
         { itemId: "lunar-amber", amount: 20 },
@@ -44,7 +59,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("converts only what the shortage needs", () => {
-    const chief = chiefWith({ "lunar-amber": 18, "design-plans": 500 }, 200);
+    const chief = chiefWith({ "lunar-amber": 18, "design-plans": 500 }, 500);
     const checks = ladderChecks(
       [{ itemId: "lunar-amber", amount: 20 }],
       chief,
@@ -56,7 +71,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("does not spend Design Plans that the plan needs", () => {
-    const chief = chiefWith({ "design-plans": 30 }, 200);
+    const chief = chiefWith({ "design-plans": 30 }, 500);
     const checks = ladderChecks(
       [
         { itemId: "lunar-amber", amount: 5 },
@@ -71,7 +86,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("covers Lunar Amber first, then Polishing Solution, then Hardened Alloy from spare Design Plans", () => {
-    const chief = chiefWith({ "design-plans": 25 }, 200);
+    const chief = chiefWith({ "design-plans": 25 }, 500);
     const checks = ladderChecks(
       [
         { itemId: "hardened-alloy", amount: 600 },
@@ -98,7 +113,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("does not convert Polishing Solution into Hardened Alloy", () => {
-    const chief = chiefWith({ "polishing-solution": 100 }, 200);
+    const chief = chiefWith({ "polishing-solution": 100 }, 500);
     const checks = ladderChecks(
       [{ itemId: "hardened-alloy", amount: 500 }],
       chief,
@@ -110,7 +125,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("stops at the weekly limit", () => {
-    const chief = chiefWith({ "design-plans": 10_000 }, 200);
+    const chief = chiefWith({ "design-plans": 10_000 }, 500);
     const checks = ladderChecks(
       [{ itemId: "lunar-amber", amount: 900 }],
       chief,
@@ -120,8 +135,8 @@ describe("chief gear plan conversions", () => {
     expect(amber(checks).available).toBe(500);
   });
 
-  it("counts nothing before the converter unlocks and names its day", () => {
-    const chief = chiefWith({ "design-plans": 500 }, 100);
+  it("counts nothing until a piece of Chief Gear is Legendary and says so", () => {
+    const chief = chiefWith({ "design-plans": 500 }, 500, MYTHIC);
     const checks = ladderChecks(
       [{ itemId: "lunar-amber", amount: 20 }],
       chief,
@@ -130,12 +145,45 @@ describe("chief gear plan conversions", () => {
 
     expect(amber(checks).available).toBe(0);
     expect(amber(checks).detail).toBe(
-      "The converter unlocks on server day 180.",
+      "The converter unlocks when a Chief Gear piece reaches Legendary.",
     );
   });
 
+  it("unlocks the gear converter when a plan goal reaches Legendary", () => {
+    const slotId = chiefGearSlotList[0].id;
+    const chief = {
+      ...chiefWith({ "design-plans": 100 }, 500, MYTHIC),
+      chiefGearPlan: {
+        savedAt: "2026-12-05T00:00:00.000Z",
+        goals: { [slotId]: LEGENDARY },
+      },
+    };
+    const checks = ladderChecks(
+      [{ itemId: "lunar-amber", amount: 5 }],
+      chief,
+      "gear",
+    );
+
+    expect(amber(checks).available).toBe(5);
+  });
+
+  it("counts nothing while the Legendary level is still locked by server age", () => {
+    const chief = chiefWith({ "design-plans": 500 }, 100);
+    const checks = ladderChecks(
+      [{ itemId: "lunar-amber", amount: 20 }],
+      chief,
+      "gear",
+    );
+
+    expect(amber(checks).available).toBe(0);
+  });
+
   it("counts conversions when the server start date is unknown", () => {
-    const chief = withInventory(emptyChief(), { "design-plans": 100 });
+    const chief = withGearLevel(
+      withInventory(emptyChief(), { "design-plans": 100 }),
+      chiefGearSlotList[0].id,
+      LEGENDARY,
+    );
     const checks = ladderChecks(
       [{ itemId: "lunar-amber", amount: 5 }],
       chief,
@@ -214,7 +262,7 @@ describe("chief gear plan conversions", () => {
   });
 
   it("leaves other materials on their own count", () => {
-    const chief = chiefWith({ "hardened-alloy": 7 }, 200);
+    const chief = chiefWith({ "hardened-alloy": 7 }, 500);
     const [alloy] = ladderChecks(
       [{ itemId: "hardened-alloy", amount: 50 }],
       chief,

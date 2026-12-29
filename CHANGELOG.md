@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Chief Gear and Chief Charms: State of Power now scores the materials used (Charm Guide, Charm Design, Charm Secrets, Lunar Amber, Design Plans, Polishing Solution and Hardened Alloy, which pays once for each 50) and not the score. Export to event, the points you can earn, the Plan overview and the wiki calculators use the new rows. The other events still score by score
+- Chief Gear plan: the Do you have enough check counts conversions of spare Design Plans only once a piece of Chief Gear is Legendary or has a Legendary level as its goal. Before, it waited for server day 180. The Chief Charm check already waits for level 11
 - Game data: the package is now 0.14.0
 
 ## [0.6.0] - 2026-12-25

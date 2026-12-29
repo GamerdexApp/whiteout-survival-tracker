@@ -15,7 +15,6 @@ import {
   setBonusTierName,
 } from "@/data/game/chiefGear";
 import { findItem } from "@/data/game/items";
-import { unlockDayOfKey } from "@/data/game/serverTimeline";
 import { ownedCount } from "./inventory";
 import type { StockCheck } from "./planStock";
 import {
@@ -23,7 +22,6 @@ import {
   gearUnlockDay,
   isCharmLevelUnlocked,
   isGearTierUnlocked,
-  isUnlockedOnDay,
   unlockText,
 } from "./unlocks";
 
@@ -426,9 +424,19 @@ export const summarizeLadder = (items: LadderItem[]): LadderSummary => {
 };
 
 const CHARM_CONVERTER_LEVEL = 11;
+const GEAR_CONVERTER_TIER_PREFIX = "Legendary";
 
 const reachesConverterLevel = (levelId: string | null) =>
   (rowOf("charm", levelId)?.level ?? 0) >= CHARM_CONVERTER_LEVEL;
+
+const reachesConverterTier = (levelId: string | null) =>
+  rowOf("gear", levelId)?.tier?.startsWith(GEAR_CONVERTER_TIER_PREFIX) ?? false;
+
+const hasGearAtConverterTier = (chief: Playthrough) =>
+  gearItems(chief).some(
+    (item) =>
+      reachesConverterTier(item.current) || reachesConverterTier(item.goal),
+  );
 
 const hasCharmAtConverterLevel = (chief: Playthrough) =>
   charmItems(chief).some(
@@ -441,16 +449,8 @@ const CONVERTERS = {
     rates: gearConverter,
     rareItemIds: ["lunar-amber", "polishing-solution", "hardened-alloy"],
     sourceItemIds: ["design-plans"] as readonly string[] | undefined,
-    isUnlocked: (chief: Playthrough) =>
-      isUnlockedOnDay(
-        chief,
-        "chiefGear",
-        unlockDayOfKey("chief-gear-converter"),
-      ),
-    lockedDetail: () =>
-      translator("chiefGear")("plan.converterLocked", {
-        day: formatNumber(unlockDayOfKey("chief-gear-converter")),
-      }),
+    isUnlocked: hasGearAtConverterTier,
+    lockedDetail: () => translator("chiefGear")("plan.converterLocked"),
   },
   charm: {
     rates: charmConverter,
@@ -540,8 +540,9 @@ const hasSpareToConvert = (
 
 /**
  * The stock of each material the plan needs. A rare material that falls short counts what spare
- * materials convert into once the converter is unlocked. The charm converter unlocks when one
- * Chief Charm is at level 11 or has level 11 or higher as its goal.
+ * materials convert into once the converter is unlocked. The gear converter unlocks when one
+ * piece of Chief Gear is Legendary or has a Legendary level as its goal. The charm converter
+ * unlocks when one Chief Charm is at level 11 or has level 11 or higher as its goal.
  */
 export const ladderChecks = (
   materials: MaterialAmount[],
