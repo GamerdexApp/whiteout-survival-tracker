@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
 ### Added
 
 - Core Events: State of Power shows an Update scoring card when the chief still has counts saved on the old Chief Charm and Chief Gear score rows. The button exports those plans again from their saved plans on the same day, with the new material rows, and clears the counts typed on the old rows. Undo restores the earlier data. A chief with no old counts sees nothing and uses the material rows at once
