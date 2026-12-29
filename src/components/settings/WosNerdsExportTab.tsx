@@ -19,6 +19,7 @@ import {
 	withBearExport,
 } from "@/service/bearCalcExport";
 import type { BearCalcProfile, DeployBoostChoice, MinisterChoice } from "@/service/bearCalcExport";
+import { gearSetsOfType, gearStatsOf, pickedGearSet } from "@/service/bearCalcGear";
 import { formatBuffValue } from "@/service/bonuses";
 import { updateChiefById } from "@/service/chiefs";
 import { TROOP_IDS } from "@/service/troops";
@@ -54,7 +55,7 @@ export function WosNerdsExportTab() {
 	if (!chief) return <Note>{t("noChief")}</Note>;
 
 	const options = bearCalcOptionsOf(chief);
-	const { starters, minister, deployBoost } = options;
+	const { starters, gearSets, minister, deployBoost } = options;
 	const profile = bearCalcProfileOf(chief, options);
 	const save = (change: BearExportState) =>
 		updateData((data) =>
@@ -79,6 +80,19 @@ export function WosNerdsExportTab() {
 
 	const pickStarter = (troopId: TroopId, heroId: string) =>
 		save({ starters: { [troopId]: heroId || null } });
+
+	const pickGearSet = (troopId: TroopId, setId: string) =>
+		save({ gearSets: { [troopId]: setId || null } });
+
+	const gearValue = (troopId: TroopId) => {
+		const set = pickedGearSet(chief, gearSets, troopId);
+		if (!set) return t("none");
+		const gear = gearStatsOf(set);
+		return t("gearValue", {
+			lethality: formatBuffValue(gear.lethality, "percent"),
+			attack: formatBuffValue(gear.attack, "percent"),
+		});
+	};
 
 	const download = () => {
 		showToast({
@@ -119,6 +133,26 @@ export function WosNerdsExportTab() {
 									{ownedHeroesOfType(chief, troopId).map((view) => (
 										<option key={view.hero.id} value={view.hero.id}>
 											{view.hero.name}
+										</option>
+									))}
+								</Select>
+							</Field>
+						))}
+					</div>
+				</section>
+				<section className="flex flex-col gap-3">
+					<SectionLabel className="text-muted">{t("gearTitle")}</SectionLabel>
+					<div className="grid gap-4 sm:grid-cols-3">
+						{TROOP_IDS.map((troopId) => (
+							<Field key={troopId} label={t("gearSet", { type: troopName(troopId) })}>
+								<Select
+									value={gearSets[troopId] ?? ""}
+									onChange={(event) => pickGearSet(troopId, event.target.value)}
+								>
+									<option value="">{t("none")}</option>
+									{gearSetsOfType(chief, troopId).map((set) => (
+										<option key={set.id} value={set.id}>
+											{set.name}
 										</option>
 									))}
 								</Select>
@@ -194,6 +228,13 @@ export function WosNerdsExportTab() {
 								key={troopId}
 								label={t("troops", { type: troopName(troopId) })}
 								value={tierOf(profile, troopId) ?? t("none")}
+							/>
+						))}
+						{TROOP_IDS.map((troopId) => (
+							<Row
+								key={troopId}
+								label={t("gear", { type: troopName(troopId) })}
+								value={gearValue(troopId)}
 							/>
 						))}
 						<Row

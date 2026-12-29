@@ -1,6 +1,13 @@
 import type { BearExportState, Playthrough, TroopId } from "@/types/app";
 import { findPet } from "@/data/game/pets";
 import { campFireCrystalLevel } from "@/data/game/troops";
+import {
+  defaultGearSetsOf,
+  gearSetsOfType,
+  gearStatsOf,
+  pickedGearSet,
+} from "./bearCalcGear";
+import type { TroopPicks } from "./bearCalcGear";
 import { chiefBuffs } from "./bonuses";
 import { buildHeroViews, starPosition } from "./heroes";
 import type { HeroView } from "./heroes";
@@ -48,6 +55,7 @@ interface RosterEntry {
  */
 export type BearCalcProfile = {
   base_stats: Record<string, number>;
+  gear_stats: Record<string, number>;
   base_squad_size?: number;
   minister_buff?: string;
   deploy_capacity_buff?: string;
@@ -99,10 +107,11 @@ export interface BearCalcOptions {
   minister: MinisterChoice;
   deployBoost: DeployBoostChoice;
   starters: StarterPicks;
+  gearSets: TroopPicks;
 }
 
 /** The hero id that leads each troop type, or null for none. */
-export type StarterPicks = Record<TroopId, string | null>;
+export type StarterPicks = TroopPicks;
 
 const HERO_CLASS_OF: Record<TroopId, string> = {
   infantry: "Infantry",
@@ -135,6 +144,7 @@ export const defaultBearCalcOptions = (
   minister: "none",
   deployBoost: "none",
   starters: defaultStartersOf(chief),
+  gearSets: defaultGearSetsOf(chief, defaultStartersOf(chief)),
 });
 
 const isMinister = (
@@ -168,12 +178,25 @@ export const bearCalcOptionsOf = (chief: Playthrough): BearCalcOptions => {
       ];
     }),
   ) as StarterPicks;
+  const gearDefaults = defaultGearSetsOf(chief, starters);
   return {
     minister: isMinister(saved?.minister) ? saved.minister : defaults.minister,
     deployBoost: isDeployBoost(saved?.deployBoost)
       ? saved.deployBoost
       : defaults.deployBoost,
     starters,
+    gearSets: Object.fromEntries(
+      TROOP_IDS.map((troopId) => {
+        const picked = saved?.gearSets?.[troopId];
+        const kept =
+          picked === null ||
+          gearSetsOfType(chief, troopId).some((set) => set.id === picked);
+        return [
+          troopId,
+          kept && picked !== undefined ? picked : gearDefaults[troopId],
+        ];
+      }),
+    ) as TroopPicks,
   };
 };
 
@@ -187,6 +210,9 @@ export const withBearExport = (
     ...change,
     ...(change.starters
       ? { starters: { ...chief.bearExport?.starters, ...change.starters } }
+      : {}),
+    ...(change.gearSets
+      ? { gearSets: { ...chief.bearExport?.gearSets, ...change.gearSets } }
       : {}),
   },
 });
@@ -292,6 +318,18 @@ const tiersOf = (chief: Playthrough) =>
     }),
   );
 
+const gearStatsFor = (chief: Playthrough, picks: TroopPicks) => {
+  const stats: Record<string, number> = {};
+  TROOP_IDS.forEach((troopId) => {
+    const set = pickedGearSet(chief, picks, troopId);
+    const gear = set ? gearStatsOf(set) : { lethality: 0, attack: 0 };
+    const name = CLASS_NAMES[troopId];
+    stats[`${name}Lethality`] = fraction(gear.lethality);
+    stats[`${name}Attack`] = fraction(gear.attack);
+  });
+  return stats;
+};
+
 export const bearCalcProfileOf = (
   chief: Playthrough,
   options: BearCalcOptions = bearCalcOptionsOf(chief),
@@ -305,6 +343,7 @@ export const bearCalcProfileOf = (
   );
   return {
     base_stats: baseStatsOf(categories),
+    gear_stats: gearStatsFor(chief, options.gearSets),
     ...(squadSize > 0 ? { base_squad_size: squadSize } : {}),
     ...(options.minister === "none"
       ? {}

@@ -399,6 +399,7 @@ export const setPower = (set: HeroGearSet) =>
 
 export interface MilestoneReached {
   empowermentLevel: number;
+  event: string;
   stat: string;
 }
 

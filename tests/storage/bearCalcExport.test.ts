@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { HeroGearPiece, HeroGearSet, Playthrough } from "@/types/app";
 import {
   bearCalcFileText,
   bearCalcOptionsOf,
@@ -10,7 +11,9 @@ import {
   tierLabelOf,
   withBearExport,
 } from "@/service/bearCalcExport";
+import { gearStatsOf } from "@/service/bearCalcGear";
 import { chiefBuffs } from "@/service/bonuses";
+import { statEntry } from "@/data/game/heroGear";
 import { veteranChief } from "./fixtures";
 
 const chief = {
@@ -77,7 +80,6 @@ describe("Bear Hunt calculator export", () => {
   });
 
   it("leaves out what the chief does not track", () => {
-    expect(profile).not.toHaveProperty("gear_stats");
     expect(profile.base_stats).not.toHaveProperty("TrapLevelBuff");
     expect(profile).not.toHaveProperty("rosarion_mode");
     expect(profile).not.toHaveProperty("minister_buff");
@@ -220,6 +222,95 @@ describe("Bear Hunt calculator options", () => {
       starters: { infantry: "hector", lancer: null, marksman: null },
     });
     expect(bearCalcStarterCount(profile)).toBe(0);
+  });
+});
+
+const piece = (enhancement: number, empowerment = 0): HeroGearPiece => ({
+  quality: "mythic",
+  enhancement,
+  empowerment,
+  forging: null,
+});
+
+const gearSet = (
+  id: string,
+  troopType: HeroGearSet["troopType"],
+  pieces: Record<"goggles" | "gloves" | "belt" | "boots", HeroGearPiece>,
+): HeroGearSet => ({ id, name: id, troopType, pieces });
+
+const levelOnePercent = (slot: "goggles" | "boots") =>
+  statEntry(slot, "infantry")!.levels[0].percentStat;
+
+const withGear = (sets: HeroGearSet[]): Playthrough => ({
+  ...chief,
+  heroGear: { sets },
+});
+
+describe("Bear Hunt calculator gear stats", () => {
+  const plain = gearSet("plain", "infantry", {
+    goggles: piece(1),
+    gloves: piece(1),
+    belt: piece(1),
+    boots: piece(1),
+  });
+  const empowered = gearSet("empowered", "infantry", {
+    goggles: piece(100, 60),
+    gloves: piece(100, 100),
+    belt: piece(100, 100),
+    boots: piece(100, 60),
+  });
+
+  it("adds the Lethality of the Goggles and the Boots only", () => {
+    expect(gearStatsOf(plain).lethality).toBeCloseTo(
+      levelOnePercent("goggles") + levelOnePercent("boots"),
+    );
+  });
+
+  it("adds only the Expedition Attack milestones of the own troop type", () => {
+    expect(gearStatsOf(plain).attack).toBe(0);
+    expect(gearStatsOf(empowered).attack).toBe(150);
+  });
+
+  it("writes the picked set for each troop type as fractions", () => {
+    const base = withGear([plain, empowered]);
+    const saved = withBearExport(base, {
+      gearSets: { infantry: "empowered", lancer: null },
+    });
+    const gear = bearCalcProfileOf(saved).gear_stats;
+    expect(gear.InfantryAttack).toBe(1.5);
+    expect(gear.InfantryLethality).toBe(
+      Math.round(gearStatsOf(empowered).lethality * 100) / 10_000,
+    );
+    expect(gear.LancerAttack).toBe(0);
+    expect(gear.LancerLethality).toBe(0);
+    expect(Object.keys(gear).sort()).toEqual([
+      "InfantryAttack",
+      "InfantryLethality",
+      "LancerAttack",
+      "LancerLethality",
+      "MarksmanAttack",
+      "MarksmanLethality",
+    ]);
+  });
+
+  it("starts with the set the starter hero wears, else the strongest set", () => {
+    const worn = { ...plain, id: "worn", heroId: "natalia" };
+    const strong = withGear([{ ...empowered, heroId: undefined }, worn]);
+    expect(bearCalcOptionsOf(strong).gearSets.infantry).toBe("worn");
+    const noWearer = withGear([plain, empowered]);
+    expect(bearCalcOptionsOf(noWearer).gearSets.infantry).toBe("empowered");
+  });
+
+  it("writes zero when the chief has no gear sets", () => {
+    const gear = bearCalcProfileOf(chief).gear_stats;
+    expect(Object.values(gear).every((value) => value === 0)).toBe(true);
+  });
+
+  it("reads a set that was deleted as the default", () => {
+    const stale = withBearExport(withGear([plain]), {
+      gearSets: { infantry: "gone" },
+    });
+    expect(bearCalcOptionsOf(stale).gearSets.infantry).toBe("plain");
   });
 });
 

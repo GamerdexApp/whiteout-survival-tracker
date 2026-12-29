@@ -6,6 +6,7 @@ import type { TroopId } from "./troops";
  */
 export interface BearExportState {
   starters?: Partial<Record<TroopId, string | null>>;
+  gearSets?: Partial<Record<TroopId, string | null>>;
   minister?: string;
   deployBoost?: string;
 }
