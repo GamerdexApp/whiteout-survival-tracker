@@ -12,7 +12,8 @@
             "preferences": "偏好設定",
             "data": "備份與資料",
             "sync": "雲端同步",
-            "about": "關於"
+            "about": "關於",
+            "export": "匯出 (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "用於日期和時間，以及活動頁面的「我的時間」。範例：UTC 14:05 會顯示為 {example}。",
             "auto": "自動，跟隨你的裝置（{zone}）"
         }
+    },
+    "wosNerds": {
+        "description": "把英雄、寵物、兵種和加成下載成一個檔案，再用計算器裡的匯入按鈕載入。",
+        "summaryTitle": "檔案內容",
+        "heroes": "已擁有英雄",
+        "lethality": "全部兵種殺傷",
+        "attack": "全部兵種攻擊",
+        "troops": "{type}兵種",
+        "pets": "寵物技能",
+        "none": "無",
+        "missingTitle": "請在計算器中設定",
+        "missing": "陷阱等級加成、裝備差值和 Rosarion 模式不在檔案中。計算器會對這些項保留自己的數值。",
+        "download": "下載檔案",
+        "downloaded": "檔案已下載",
+        "chief": "要匯出的首領",
+        "noChief": "新增首領後才能匯出。",
+        "minister": "大臣加成",
+        "ministerRegular": "{name}，普通",
+        "ministerSupreme": "{name}，最高",
+        "deployBoost": "部署容量增益",
+        "squadSize": "小隊規模",
+        "starterHeroes": "首發英雄",
+        "starter": "{type}首發",
+        "startersTitle": "首發英雄",
+        "buffsTitle": "加成"
     }
 }

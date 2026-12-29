@@ -12,7 +12,8 @@
             "preferences": "Tercihler",
             "data": "Yedek ve veri",
             "sync": "Bulut senkronu",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "export": "Dışa aktar (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Tarihler ve saatler için ve Etkinlikler'deki Benim saatim için kullanılır. Örnek: 14:05 UTC şöyle görünür: {example}.",
             "auto": "Otomatik, cihazını izler ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Kahramanlarını, evcil hayvanlarını, birliklerini ve bonuslarını tek bir dosya olarak indir. Hesaplayıcıdaki İçe aktar düğmesiyle yükle.",
+        "summaryTitle": "Dosyanın içeriği",
+        "heroes": "Sahip olunan kahramanlar",
+        "lethality": "Tüm birliklerin öldürücülüğü",
+        "attack": "Tüm birliklerin saldırısı",
+        "troops": "{type} birlikleri",
+        "pets": "Evcil hayvan becerileri",
+        "none": "Yok",
+        "missingTitle": "Hesaplayıcıda ayarla",
+        "missing": "Tuzak seviyesi bonusu, ekipman farkı ve Rosarion modu dosyada yok. Hesaplayıcı bunlar için kendi değerlerini korur.",
+        "download": "Dosyayı indir",
+        "downloaded": "Dosya indirildi",
+        "chief": "Dışa aktarılacak şef",
+        "noChief": "Dışa aktarmak için bir şef ekle.",
+        "minister": "Bakan bonusu",
+        "ministerRegular": "{name}, normal",
+        "ministerSupreme": "{name}, üstün",
+        "deployBoost": "Konuşlandırma Kapasitesi artışı",
+        "squadSize": "Takım boyutu",
+        "starterHeroes": "Başlangıç kahramanları",
+        "starter": "{type} başlangıcı",
+        "startersTitle": "Başlangıç kahramanları",
+        "buffsTitle": "Bonuslar"
     }
 }

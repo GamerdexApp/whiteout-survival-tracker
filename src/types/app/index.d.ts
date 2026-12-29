@@ -3,6 +3,7 @@ import type {
   AllianceState,
   AllianceTechNodeState,
 } from "./alliance";
+import type { BearExportState } from "./bearExport";
 import type {
   BeastPlanState,
   CoreEventsImports,
@@ -246,6 +247,7 @@ export interface Playthrough {
   daybreak?: DaybreakState;
   tundraAlbum?: Record<string, TundraAlbumState>;
   labyrinth?: LabyrinthState;
+  bearExport?: BearExportState;
   skins?: Record<string, SkinState>;
   vip?: VipState;
   allianceTech?: Record<string, AllianceTechNodeState>;
@@ -284,3 +286,4 @@ export type * from "./unlocks";
 export type * from "./vip";
 export type * from "./experts";
 export type * from "./pets";
+export type * from "./bearExport";

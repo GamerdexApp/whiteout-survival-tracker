@@ -12,7 +12,8 @@
             "preferences": "Tùy chọn",
             "data": "Sao lưu và dữ liệu",
             "sync": "Đồng bộ đám mây",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "export": "Xuất (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Dùng cho ngày và giờ, và cho Giờ của tôi trong Sự kiện. Ví dụ: 14:05 UTC hiển thị là {example}.",
             "auto": "Tự động, theo thiết bị của bạn ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Tải anh hùng, thú cưng, quân và điểm thưởng của bạn về trong một tệp. Nạp tệp bằng nút Nhập trên máy tính.",
+        "summaryTitle": "Nội dung tệp",
+        "heroes": "Anh hùng đang có",
+        "lethality": "Sát thương của mọi quân",
+        "attack": "Tấn công của mọi quân",
+        "troops": "Quân {type}",
+        "pets": "Kỹ năng thú cưng",
+        "none": "Không có",
+        "missingTitle": "Đặt trên máy tính",
+        "missing": "Thưởng cấp bẫy, chênh lệch trang bị và chế độ Rosarion không có trong tệp. Máy tính giữ giá trị riêng cho các mục này.",
+        "download": "Tải tệp về",
+        "downloaded": "Đã tải tệp về",
+        "chief": "Thủ lĩnh cần xuất",
+        "noChief": "Thêm một thủ lĩnh để xuất.",
+        "minister": "Thưởng bộ trưởng",
+        "ministerRegular": "{name}, thường",
+        "ministerSupreme": "{name}, tối cao",
+        "deployBoost": "Tăng sức chứa triển khai",
+        "squadSize": "Quy mô đội",
+        "starterHeroes": "Anh hùng mở đầu",
+        "starter": "Mở đầu {type}",
+        "startersTitle": "Anh hùng mở đầu",
+        "buffsTitle": "Hiệu ứng tăng"
     }
 }

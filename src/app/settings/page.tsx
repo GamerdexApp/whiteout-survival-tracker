@@ -9,9 +9,10 @@ import { AboutTab } from "@/comps/settings/AboutTab";
 import { DataTab } from "@/comps/settings/DataTab";
 import { PreferencesTab } from "@/comps/settings/PreferencesTab";
 import { SyncTab } from "@/comps/settings/SyncTab";
+import { WosNerdsExportTab } from "@/comps/settings/WosNerdsExportTab";
 import { Tabs } from "@/comps/ui/Tabs";
 
-const tabIds = ["sync", "preferences", "data", "about"] as const;
+const tabIds = ["sync", "preferences", "data", "export", "about"] as const;
 
 function SettingsContent() {
 	const t = useTranslations("settings.page");
@@ -29,6 +30,7 @@ function SettingsContent() {
 			>
 				{activeTab === "preferences" && <PreferencesTab />}
 				{activeTab === "data" && <DataTab />}
+				{activeTab === "export" && <WosNerdsExportTab />}
 				{activeTab === "sync" && <SyncTab />}
 				{activeTab === "about" && <AboutTab />}
 			</Tabs>

@@ -12,7 +12,8 @@
             "preferences": "環境設定",
             "data": "バックアップとデータ",
             "sync": "クラウド同期",
-            "about": "このアプリについて"
+            "about": "このアプリについて",
+            "export": "エクスポート (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "日付と時刻、およびイベントのマイタイムに使用します。例: 14:05 UTCは{example}と表示されます。",
             "auto": "自動（デバイスに合わせる）（{zone}）"
         }
+    },
+    "wosNerds": {
+        "description": "英雄、ペット、兵士、ボーナスを1つのファイルにしてダウンロードします。計算機のインポートボタンで読み込みます。",
+        "summaryTitle": "ファイルの内容",
+        "heroes": "所持英雄",
+        "lethality": "全兵士の殺傷力",
+        "attack": "全兵士の攻撃",
+        "troops": "{type}の兵士",
+        "pets": "ペットのスキル",
+        "none": "なし",
+        "missingTitle": "計算機で設定してください",
+        "missing": "罠レベルボーナス、装備の差、Rosarion モードはファイルに含まれません。これらは計算機の値がそのまま使われます。",
+        "download": "ファイルをダウンロード",
+        "downloaded": "ファイルをダウンロードしました",
+        "chief": "エクスポートするチーフ",
+        "noChief": "エクスポートするにはチーフを追加してください。",
+        "minister": "大臣ボーナス",
+        "ministerRegular": "{name}（通常）",
+        "ministerSupreme": "{name}（最上位）",
+        "deployBoost": "派遣容量ブースト",
+        "squadSize": "部隊サイズ",
+        "starterHeroes": "開始英雄",
+        "starter": "{type}の開始英雄",
+        "startersTitle": "開始英雄",
+        "buffsTitle": "ボーナス"
     }
 }

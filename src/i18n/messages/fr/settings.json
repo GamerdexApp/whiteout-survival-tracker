@@ -12,7 +12,8 @@
             "preferences": "Préférences",
             "data": "Sauvegarde et données",
             "sync": "Synchro cloud",
-            "about": "À propos"
+            "about": "À propos",
+            "export": "Exporter (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Utilisé pour les dates et heures, et pour Mon heure dans Événements. Exemple : 14:05 UTC s'affiche {example}.",
             "auto": "Automatique, suit votre appareil ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Téléchargez vos héros, familiers, troupes et bonus dans un seul fichier. Chargez-le avec le bouton Importer du calculateur.",
+        "summaryTitle": "Contenu du fichier",
+        "heroes": "Héros possédés",
+        "lethality": "Létalité de toutes les troupes",
+        "attack": "Attaque de toutes les troupes",
+        "troops": "Troupes de {type}",
+        "pets": "Compétences des familiers",
+        "none": "Aucun",
+        "missingTitle": "À régler dans le calculateur",
+        "missing": "Le bonus de niveau du piège, la différence d'équipement et le mode Rosarion ne sont pas dans le fichier. Le calculateur garde ses propres valeurs.",
+        "download": "Télécharger le fichier",
+        "downloaded": "Fichier téléchargé",
+        "chief": "Chef à exporter",
+        "noChief": "Ajoutez un chef pour l'exporter.",
+        "minister": "Bonus de ministre",
+        "ministerRegular": "{name}, normal",
+        "ministerSupreme": "{name}, suprême",
+        "deployBoost": "Boost de capacité de déploiement",
+        "squadSize": "Taille d'escouade",
+        "starterHeroes": "Héros de départ",
+        "starter": "Héros de départ {type}",
+        "startersTitle": "Héros de départ",
+        "buffsTitle": "Bonus"
     }
 }

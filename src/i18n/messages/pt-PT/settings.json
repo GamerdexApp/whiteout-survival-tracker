@@ -12,7 +12,8 @@
             "preferences": "Preferências",
             "data": "Cópia de segurança e dados",
             "sync": "Sincronização na nuvem",
-            "about": "Sobre"
+            "about": "Sobre",
+            "export": "Exportar (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Usado para datas e horas e para A minha hora em Eventos. Exemplo: 14:05 UTC aparece como {example}.",
             "auto": "Automático, segue o dispositivo ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Transfira os seus heróis, mascotes, tropas e bónus num único ficheiro. Carregue-o com o botão Importar da calculadora.",
+        "summaryTitle": "O que o ficheiro contém",
+        "heroes": "Heróis obtidos",
+        "lethality": "Letalidade de todas as tropas",
+        "attack": "Ataque de todas as tropas",
+        "troops": "Tropas de {type}",
+        "pets": "Habilidades dos mascotes",
+        "none": "Nenhum",
+        "missingTitle": "Defina na calculadora",
+        "missing": "O bónus de nível da armadilha, a diferença de equipamento e o modo Rosarion não estão no ficheiro. A calculadora mantém os seus próprios valores.",
+        "download": "Transferir ficheiro",
+        "downloaded": "Ficheiro transferido",
+        "chief": "Chefe a exportar",
+        "noChief": "Adicione um chefe para o exportar.",
+        "minister": "Bónus de ministro",
+        "ministerRegular": "{name}, normal",
+        "ministerSupreme": "{name}, supremo",
+        "deployBoost": "Reforço de capacidade de destacamento",
+        "squadSize": "Tamanho do esquadrão",
+        "starterHeroes": "Heróis iniciais",
+        "starter": "Inicial de {type}",
+        "startersTitle": "Heróis iniciais",
+        "buffsTitle": "Bónus"
     }
 }

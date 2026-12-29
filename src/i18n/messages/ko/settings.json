@@ -12,7 +12,8 @@
             "preferences": "환경설정",
             "data": "백업과 데이터",
             "sync": "클라우드 동기화",
-            "about": "정보"
+            "about": "정보",
+            "export": "내보내기 (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "날짜와 시간, 이벤트의 내 시간에 사용해요. 예: 14:05 UTC는 {example}로 표시돼요.",
             "auto": "자동, 기기를 따름 ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "영웅, 펫, 병력, 보너스를 파일 하나로 내려받습니다. 계산기의 가져오기 버튼으로 불러오세요.",
+        "summaryTitle": "파일 내용",
+        "heroes": "보유 영웅",
+        "lethality": "전체 병력 치명",
+        "attack": "전체 병력 공격",
+        "troops": "{type} 병력",
+        "pets": "펫 스킬",
+        "none": "없음",
+        "missingTitle": "계산기에서 설정하세요",
+        "missing": "함정 레벨 보너스, 장비 차이, Rosarion 모드는 파일에 없습니다. 계산기가 자체 값을 그대로 씁니다.",
+        "download": "파일 다운로드",
+        "downloaded": "파일을 내려받았습니다",
+        "chief": "내보낼 치프",
+        "noChief": "내보내려면 치프를 추가하세요.",
+        "minister": "장관 보너스",
+        "ministerRegular": "{name}, 일반",
+        "ministerSupreme": "{name}, 최상위",
+        "deployBoost": "파견 수용량 부스트",
+        "squadSize": "분대 크기",
+        "starterHeroes": "시작 영웅",
+        "starter": "{type} 시작 영웅",
+        "startersTitle": "시작 영웅",
+        "buffsTitle": "버프"
     }
 }

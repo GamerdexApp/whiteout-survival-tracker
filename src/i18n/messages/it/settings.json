@@ -12,7 +12,8 @@
             "preferences": "Preferenze",
             "data": "Backup e dati",
             "sync": "Sync nel cloud",
-            "about": "Informazioni"
+            "about": "Informazioni",
+            "export": "Esporta (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Usato per date e orari e per Il mio orario in Eventi. Esempio: 14:05 UTC appare come {example}.",
             "auto": "Automatico, segue il tuo dispositivo ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Scarica eroi, animali, truppe e bonus in un unico file. Caricalo con il pulsante Importa del calcolatore.",
+        "summaryTitle": "Cosa contiene il file",
+        "heroes": "Eroi posseduti",
+        "lethality": "Letalità di tutte le truppe",
+        "attack": "Attacco di tutte le truppe",
+        "troops": "Truppe di {type}",
+        "pets": "Abilità degli animali",
+        "none": "Nessuno",
+        "missingTitle": "Da impostare nel calcolatore",
+        "missing": "Il bonus livello trappola, la differenza di equipaggiamento e la modalità Rosarion non sono nel file. Il calcolatore tiene i suoi valori.",
+        "download": "Scarica il file",
+        "downloaded": "File scaricato",
+        "chief": "Capo da esportare",
+        "noChief": "Aggiungi un capo per esportarlo.",
+        "minister": "Bonus ministro",
+        "ministerRegular": "{name}, normale",
+        "ministerSupreme": "{name}, supremo",
+        "deployBoost": "Potenziamento capacità di schieramento",
+        "squadSize": "Dimensione della squadra",
+        "starterHeroes": "Eroi iniziali",
+        "starter": "Iniziale {type}",
+        "startersTitle": "Eroi iniziali",
+        "buffsTitle": "Bonus"
     }
 }

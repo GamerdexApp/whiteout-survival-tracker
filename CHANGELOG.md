@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Settings: an Export (WOS Nerds) tab downloads a file for the Import button of the Bear Hunt calculator. Pick the chief. A card lists what the file holds: the heroes you own with their star, tier and exclusive weapon level, All Troops Lethality and Attack, the highest troop tier of each type with the Fire Crystal level of its camp and the Cave Lion, Snow Ape, Saber-tooth Tiger and Frostscale Chameleon skills (a pet that is not unlocked writes 0), and the squad size. Pick a starter hero for each troop type, a minister buff and a Deployment Capacity boost item. The squad size is your Deployment Capacity plus the Troop Capacity that each starter gives at its level, and only the starters you pick are marked as starters in the file. The picks save on each chief, so the next export starts from them. The trap level buff, gear difference and rosarion mode are not in the file
+
 ### Fixed
 
 - Pets: a pet at level 10, 20 and so on that is not advanced yet keeps the skill tier of the level before. Before, it used the next tier. This changes the Snow Ape squad capacity in the export and the Cave Hyena construction speed in the Buildings plan

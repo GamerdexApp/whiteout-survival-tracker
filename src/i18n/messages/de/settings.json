@@ -12,7 +12,8 @@
             "preferences": "Optionen",
             "data": "Backup und Daten",
             "sync": "Cloud-Sync",
-            "about": "Info"
+            "about": "Info",
+            "export": "Export (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Wird für Datum und Uhrzeit genutzt und für Meine Zeit bei Events. Beispiel: 14:05 UTC wird als {example} angezeigt.",
             "auto": "Automatisch, folgt deinem Gerät ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Lade deine Helden, Haustiere, Truppen und Boni als eine Datei herunter. Lade sie mit der Schaltfläche Import im Rechner.",
+        "summaryTitle": "Das steht in der Datei",
+        "heroes": "Helden im Besitz",
+        "lethality": "Letalität aller Truppen",
+        "attack": "Angriff aller Truppen",
+        "troops": "{type}-Truppen",
+        "pets": "Haustier-Fähigkeiten",
+        "none": "Keine",
+        "missingTitle": "Im Rechner einstellen",
+        "missing": "Fallenstufen-Bonus, Ausrüstungsunterschied und Rosarion-Modus stehen nicht in der Datei. Der Rechner behält dafür seine eigenen Werte.",
+        "download": "Datei herunterladen",
+        "downloaded": "Datei heruntergeladen",
+        "chief": "Chef zum Exportieren",
+        "noChief": "Lege einen Chef an, um ihn zu exportieren.",
+        "minister": "Minister-Bonus",
+        "ministerRegular": "{name}, normal",
+        "ministerSupreme": "{name}, höchste Stufe",
+        "deployBoost": "Entsendekapazität-Boost",
+        "squadSize": "Truppengröße",
+        "starterHeroes": "Starter-Helden",
+        "starter": "{type}-Starter",
+        "startersTitle": "Starterhelden",
+        "buffsTitle": "Boni"
     }
 }

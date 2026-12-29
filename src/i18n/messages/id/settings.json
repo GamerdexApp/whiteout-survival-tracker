@@ -12,7 +12,8 @@
             "preferences": "Preferensi",
             "data": "Cadangan dan data",
             "sync": "Sinkronisasi cloud",
-            "about": "Tentang"
+            "about": "Tentang",
+            "export": "Ekspor (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Dipakai untuk tanggal dan waktu, dan untuk Waktuku di Event. Contoh: 14:05 UTC tampil sebagai {example}.",
             "auto": "Otomatis, mengikuti perangkatmu ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Unduh hero, pet, pasukan, dan bonus Anda dalam satu berkas. Muat dengan tombol Impor di kalkulator.",
+        "summaryTitle": "Isi berkas",
+        "heroes": "Hero dimiliki",
+        "lethality": "Letalitas semua pasukan",
+        "attack": "Serangan semua pasukan",
+        "troops": "Pasukan {type}",
+        "pets": "Skill pet",
+        "none": "Tidak ada",
+        "missingTitle": "Atur di kalkulator",
+        "missing": "Bonus level jebakan, selisih perlengkapan, dan mode Rosarion tidak ada di berkas. Kalkulator memakai nilainya sendiri untuk itu.",
+        "download": "Unduh berkas",
+        "downloaded": "Berkas diunduh",
+        "chief": "Kepala yang diekspor",
+        "noChief": "Tambahkan kepala untuk mengekspornya.",
+        "minister": "Bonus menteri",
+        "ministerRegular": "{name}, biasa",
+        "ministerSupreme": "{name}, tertinggi",
+        "deployBoost": "Boost Kapasitas Pengerahan",
+        "squadSize": "Ukuran skuad",
+        "starterHeroes": "Hero pembuka",
+        "starter": "Pembuka {type}",
+        "startersTitle": "Hero pembuka",
+        "buffsTitle": "Bonus"
     }
 }

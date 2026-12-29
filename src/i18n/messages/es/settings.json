@@ -12,7 +12,8 @@
             "preferences": "Preferencias",
             "data": "Copia y datos",
             "sync": "Sincronización en la nube",
-            "about": "Acerca de"
+            "about": "Acerca de",
+            "export": "Exportar (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Se usa para fechas y horas, y para Mi hora en Eventos. Ejemplo: las 14:05 UTC se muestran como {example}.",
             "auto": "Automático, según tu dispositivo ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Descarga tus héroes, mascotas, tropas y bonificaciones en un solo archivo. Cárgalo con el botón Importar de la calculadora.",
+        "summaryTitle": "Qué contiene el archivo",
+        "heroes": "Héroes obtenidos",
+        "lethality": "Letalidad de todas las tropas",
+        "attack": "Ataque de todas las tropas",
+        "troops": "Tropas de {type}",
+        "pets": "Habilidades de mascotas",
+        "none": "Ninguna",
+        "missingTitle": "Ajústalo en la calculadora",
+        "missing": "La bonificación de nivel de trampa, la diferencia de equipo y el modo Rosarion no están en el archivo. La calculadora conserva sus propios valores.",
+        "download": "Descargar archivo",
+        "downloaded": "Archivo descargado",
+        "chief": "Jefe a exportar",
+        "noChief": "Añade un jefe para exportarlo.",
+        "minister": "Bonificación de ministro",
+        "ministerRegular": "{name}, normal",
+        "ministerSupreme": "{name}, supremo",
+        "deployBoost": "Mejora de capacidad de despliegue",
+        "squadSize": "Tamaño de escuadra",
+        "starterHeroes": "Héroes iniciales",
+        "starter": "Inicial de {type}",
+        "startersTitle": "Héroes iniciales",
+        "buffsTitle": "Bonificaciones"
     }
 }

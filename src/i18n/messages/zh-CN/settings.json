@@ -12,7 +12,8 @@
             "preferences": "偏好设置",
             "data": "备份与数据",
             "sync": "云同步",
-            "about": "关于"
+            "about": "关于",
+            "export": "导出 (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "用于日期和时间，以及活动页的我的时间。示例：14:05 UTC 显示为{example}。",
             "auto": "自动，跟随你的设备（{zone}）"
         }
+    },
+    "wosNerds": {
+        "description": "把英雄、宠物、兵种和加成下载成一个文件，再用计算器里的导入按钮加载。",
+        "summaryTitle": "文件内容",
+        "heroes": "已拥有英雄",
+        "lethality": "全部兵种杀伤",
+        "attack": "全部兵种攻击",
+        "troops": "{type}兵种",
+        "pets": "宠物技能",
+        "none": "无",
+        "missingTitle": "请在计算器中设置",
+        "missing": "陷阱等级加成、装备差值和 Rosarion 模式不在文件中。计算器会对这些项保留自己的数值。",
+        "download": "下载文件",
+        "downloaded": "文件已下载",
+        "chief": "要导出的首领",
+        "noChief": "添加首领后才能导出。",
+        "minister": "大臣加成",
+        "ministerRegular": "{name}，普通",
+        "ministerSupreme": "{name}，最高",
+        "deployBoost": "部署容量增益",
+        "squadSize": "小队规模",
+        "starterHeroes": "首发英雄",
+        "starter": "{type}首发",
+        "startersTitle": "首发英雄",
+        "buffsTitle": "加成"
     }
 }

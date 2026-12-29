@@ -12,7 +12,8 @@
             "preferences": "Preferences",
             "data": "Backup and data",
             "sync": "Cloud sync",
-            "about": "About"
+            "about": "About",
+            "export": "Export (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Used for dates and times, and for My time on Events. Example: 14:05 UTC shows as {example}.",
             "auto": "Automatic, follows your device ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Download your heroes, pets, troops and bonuses as one file. Load it with the Import button on the calculator.",
+        "summaryTitle": "What the file holds",
+        "heroes": "Heroes owned",
+        "lethality": "All Troops Lethality",
+        "attack": "All Troops Attack",
+        "troops": "{type} troops",
+        "pets": "Pet skills",
+        "none": "None",
+        "missingTitle": "Set these on the calculator",
+        "missing": "Trap level buff, gear difference and rosarion mode are not in the file. The calculator keeps its own values for them.",
+        "download": "Download file",
+        "downloaded": "File downloaded",
+        "chief": "Chief to export",
+        "noChief": "Add a chief to export one.",
+        "minister": "Minister buff",
+        "ministerRegular": "{name}, regular",
+        "ministerSupreme": "{name}, supreme",
+        "deployBoost": "Deployment Capacity boost",
+        "squadSize": "Squad size",
+        "starterHeroes": "Starter heroes",
+        "starter": "{type} starter",
+        "startersTitle": "Starter heroes",
+        "buffsTitle": "Buffs"
     }
 }

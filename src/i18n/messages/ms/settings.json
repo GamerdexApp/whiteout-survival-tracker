@@ -12,7 +12,8 @@
             "preferences": "Keutamaan",
             "data": "Sandaran dan data",
             "sync": "Segerak awan",
-            "about": "Perihal"
+            "about": "Perihal",
+            "export": "Eksport (WOS Nerds)"
         }
     },
     "about": {
@@ -214,5 +215,30 @@
             "hint": "Digunakan untuk tarikh dan masa, dan untuk Masa saya pada Acara. Contoh: 14:05 UTC dipaparkan sebagai {example}.",
             "auto": "Automatik, ikut peranti anda ({zone})"
         }
+    },
+    "wosNerds": {
+        "description": "Muat turun wira, haiwan peliharaan, tentera dan bonus anda dalam satu fail. Muatkan dengan butang Import pada kalkulator.",
+        "summaryTitle": "Isi fail",
+        "heroes": "Wira dimiliki",
+        "lethality": "Kematian semua tentera",
+        "attack": "Serangan semua tentera",
+        "troops": "Tentera {type}",
+        "pets": "Kemahiran haiwan peliharaan",
+        "none": "Tiada",
+        "missingTitle": "Tetapkan pada kalkulator",
+        "missing": "Bonus tahap perangkap, beza peralatan dan mod Rosarion tiada dalam fail. Kalkulator mengekalkan nilainya sendiri untuk perkara ini.",
+        "download": "Muat turun fail",
+        "downloaded": "Fail dimuat turun",
+        "chief": "Ketua untuk dieksport",
+        "noChief": "Tambah ketua untuk mengeksportnya.",
+        "minister": "Bonus menteri",
+        "ministerRegular": "{name}, biasa",
+        "ministerSupreme": "{name}, tertinggi",
+        "deployBoost": "Peningkatan Kapasiti Penempatan",
+        "squadSize": "Saiz skuad",
+        "starterHeroes": "Wira permulaan",
+        "starter": "Permulaan {type}",
+        "startersTitle": "Hero permulaan",
+        "buffsTitle": "Bonus"
     }
 }
