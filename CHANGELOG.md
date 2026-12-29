@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Pets: a pet at level 10, 20 and so on that is not advanced yet keeps the skill tier of the level before. Before, it used the next tier. This changes the Snow Ape squad capacity in the export and the Cave Hyena construction speed in the Buildings plan
+
 ## [0.7.0] - 2026-12-29
 
 ### Added

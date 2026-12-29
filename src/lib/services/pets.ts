@@ -243,12 +243,21 @@ export const summarizePets = (views: PetView[]): PetsSummary => {
   };
 };
 
-export const skillTierOf = (pet: Pet, level: number) =>
+/**
+ * A pet at an advance level that is not advanced yet still has the skill tier of the level before.
+ */
+export const skillTierOf = (pet: Pet, level: number, advanced: boolean) =>
   clampInt(
-    Math.floor(level / PET_ADVANCEMENT_INTERVAL),
+    Math.floor(
+      (isAdvanceLevel(level) && !advanced ? level - 1 : level) /
+        PET_ADVANCEMENT_INTERVAL,
+    ),
     1,
     pet.skill.values.length,
   );
+
+export const skillValueOf = (view: PetView) =>
+  view.pet.skill.values[skillTierOf(view.pet, view.level, view.advanced) - 1];
 
 export const skillCooldownText = (pet: Pet) => {
   const t = translator("pets");
@@ -545,9 +554,7 @@ export const petPlanChecks = (
  */
 export const petSkillConstructionPercent = (chief: Playthrough) => {
   const view = buildPetView(chief, findPet(CONSTRUCTION_PET_ID) as Pet);
-  return view.unlocked
-    ? view.pet.skill.values[skillTierOf(view.pet, view.level) - 1]
-    : 0;
+  return view.unlocked ? skillValueOf(view) : 0;
 };
 
 /**
